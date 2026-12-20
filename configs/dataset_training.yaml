@@ -1,0 +1,56 @@
+schema_version: "1.0.0"
+dataset_version: "roadsense_pothole_v1"
+external_eval_version: "roadsense_external_eval_v1"
+random_seed: 42
+
+paths:
+  canonical_inventory: "data/quality/manifests/canonical_inventory.parquet"
+  canonical_boxes: "data/quality/manifests/annotations_canonical.parquet"
+  proposed_splits: "data/quality/manifests/proposed_split_plan.parquet"
+  proposed_repairs: "data/quality/manifests/proposed_box_repairs.json"
+  exact_dup_groups: "data/quality/manifests/exact_duplicate_groups.json"
+  near_dup_pairs: "data/quality/manifests/near_duplicate_pairs.parquet"
+  processed_root: "data/processed"
+  cloud_packages_dir: "data/cloud_packages"
+  reports_dir: "reports/model_training"
+  drive_destination: "/content/drive/MyDrive/RoadSense/datasets"
+
+canonical_classes:
+  0: "pothole"
+
+eligibility:
+  primary_sources: ["H4", "RDD20", "WET"]
+  external_eval_sources: ["COC", "IT", "BN"]
+  included_primary_statuses:
+    - "ELIGIBLE_POSITIVE"
+    - "ELIGIBLE_WITH_WARNING"
+    - "ELIGIBLE_NEGATIVE"
+    - "OFFICIAL_VALIDATION"
+    - "OFFICIAL_TEST"
+  # Explicit safety exclusions overriding eligibility status
+  exclude_exif_non_identity_mismatch: true
+  exclude_cross_repr_serious_mismatch: true
+  exclude_invalid_or_review_boxes: true
+  exclude_uncertain_negatives: true
+  include_hrp4k_author_negatives: true
+  # Deterministic repair policy (derived annotations only; originals never modified)
+  apply_deterministic_repairs: true
+  max_repair_overshoot_px: 2.0
+
+splits:
+  ratios:
+    RDD20: {train: 0.70, val: 0.15, test: 0.15}
+    WET: {train: 0.70, val: 0.15, test: 0.15}
+  preserve_official_splits: ["H4"]
+  group_by_conservative_near_dups: true
+
+export:
+  use_hardlinks_locally: true
+  bbox_clamp_eps: 0.0
+  min_box_side_px: 1.0
+  min_box_area_px2: 1.0
+  preview_tiles_per_split: 8
+
+packaging:
+  archive_format: "tar"  # uncompressed tar for fast pack & Colab extract on JPEG payload
+  include_external_eval_separately: true

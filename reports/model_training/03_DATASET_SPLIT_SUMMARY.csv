@@ -1,0 +1,10 @@
+dataset_id,partition,images,positive_images,author_negative_unaudited,pothole_boxes,license
+H4,test,900,600,300,921,CC BY 4.0
+H4,train,4202,2802,1400,5257,CC BY 4.0
+H4,val,899,599,300,1036,CC BY 4.0
+RDD20,test,228,228,0,481,CC BY-NC 3.0
+RDD20,train,1065,1065,0,2224,CC BY-NC 3.0
+RDD20,val,228,228,0,467,CC BY-NC 3.0
+WET,test,68,68,0,148,CC BY 4.0
+WET,train,319,319,0,501,CC BY 4.0
+WET,val,69,69,0,144,CC BY 4.0

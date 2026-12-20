@@ -1,0 +1,49 @@
+experiment_id: "EXP-002"
+model_family: "yolo"
+architecture: "YOLO11x"
+official_repo: "https://github.com/ultralytics/ultralytics"
+license_code: "AGPL-3.0 / Enterprise"
+license_weights: "AGPL-3.0 / Enterprise"
+dataset_format: "yolo"
+pretrained_checkpoint: "yolo11x.pt"
+requirements_file: "requirements/yolo.txt"
+seed: 42
+
+training:
+  epochs: 100
+  smoke_epochs: 2
+  imgsz: 960
+  follow_up_resolutions: [640, 1280]
+  batch_size: 8
+  grad_accum_steps: 4
+  optimizer: "auto"
+  lr0: 0.01
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  patience: 25
+  cos_lr: true
+  amp_t4_preferred: "fp16"
+  amp_ampere_preferred: "bf16"
+  close_mosaic: 15
+  workers: 2
+  save_period: 5
+  cache: false
+
+augmentation:
+  fliplr: 0.5
+  flipud: 0.0
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  perspective: 0.0002
+  hsv_h: 0.015
+  hsv_s: 0.5
+  hsv_v: 0.4
+  mosaic: 1.0
+  mixup: 0.1
+  erasing: 0.0
+
+oom_fallback_batches: [8, 4, 2, 1]
+export_formats: ["pt", "onnx"]
+notes: "High-capacity YOLO11x accuracy baseline; 960px targets small HRP4K potholes (use batch 4/2 on T4 if needed)."

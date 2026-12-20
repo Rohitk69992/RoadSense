@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "model_training",
+  "status": "LOCAL_INFRA_AND_CLOUD_DATASET_READY_AWAITING_USER_UPLOAD",
+  "updated_at": "2026-12-20T10:08:43+00:00",
+  "dataset_version": "roadsense_pothole_v1",
+  "dataset_fingerprint": "85e713a682206fd40f269ce6e5b7e5b75268115d69d84ad7af52abbea2885948",
+  "resume_instructions": "Upload data/cloud_packages/roadsense_pothole_v1.tar (+ .sha256 + extract_in_colab.py) to /content/drive/MyDrive/RoadSense/datasets/ and run notebooks/02_YOLO11n_Training.ipynb on Colab T4 GPU.",
+  "stages": {
+    "00": {
+      "state": "COMPLETE",
+      "name": "Repository handover and security preflight"
+    },
+    "01": {
+      "state": "COMPLETE",
+      "name": "Reconcile existing Phase 1.3 manifests"
+    },
+    "02": {
+      "state": "COMPLETE",
+      "name": "Freeze eligible training samples",
+      "output_fingerprint": "85e713a682206fd40f269ce6e5b7e5b75268115d69d84ad7af52abbea2885948"
+    },
+    "03": {
+      "state": "COMPLETE",
+      "name": "Finalize leakage-resistant partitions"
+    },
+    "04": {
+      "state": "COMPLETE",
+      "name": "Export YOLO and COCO annotations"
+    },
+    "05": {
+      "state": "COMPLETE",
+      "name": "Validate exported datasets"
+    },
+    "06": {
+      "state": "COMPLETE",
+      "name": "Package cloud dataset",
+      "output_fingerprint": "03a6b7610233e4ebc589714ea6cbfbd145008137d0fd042476b02877eb4ef756"
+    },
+    "07": {
+      "state": "COMPLETE",
+      "name": "Verify official model implementations"
+    },
+    "08": {
+      "state": "COMPLETE",
+      "name": "Implement reusable training infrastructure"
+    },
+    "09": {
+      "state": "COMPLETE",
+      "name": "Generate executable Colab notebooks"
+    },
+    "10": {
+      "state": "COMPLETE",
+      "name": "Execute local automated tests"
+    },
+    "11": {
+      "state": "BLOCKED_PENDING_USER_ACTION",
+      "name": "Synchronize dataset with Google Drive",
+      "blocker": "No local Google Drive mount; upload tar archive to /content/drive/MyDrive/RoadSense/datasets/"
+    },
+    "12": {
+      "state": "PENDING",
+      "name": "Verify cloud environment (Colab)"
+    },
+    "13": {
+      "state": "PENDING",
+      "name": "Execute YOLO11n smoke training"
+    },
+    "14": {
+      "state": "PENDING",
+      "name": "Execute YOLO11n baseline training"
+    },
+    "15": {
+      "state": "PENDING",
+      "name": "Execute remaining architecture experiments"
+    },
+    "16": {
+      "state": "PENDING",
+      "name": "Optimize strongest candidates"
+    },
+    "17": {
+      "state": "PENDING",
+      "name": "Perform comparative validation"
+    },
+    "18": {
+      "state": "PENDING",
+      "name": "Investigate ensembles"
+    },
+    "19": {
+      "state": "PENDING",
+      "name": "Freeze final model selection"
+    },
+    "20": {
+      "state": "PENDING",
+      "name": "Perform internal and independent evaluation"
+    },
+    "21": {
+      "state": "PENDING",
+      "name": "Export selected models"
+    },
+    "22": {
+      "state": "PENDING",
+      "name": "Execute video inference demonstration"
+    },
+    "23": {
+      "state": "COMPLETE",
+      "name": "Local final validation and security verification"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Isolated dependency manifest for RF-DETR Large (Apache 2.0) on Colab Linux GPU
+# Install in a clean runtime separate from rfdetr[plus] / D-FINE if version conflicts arise.
+rfdetr[train]>=1.2.0
+supervision>=0.23.0
+pycocotools>=2.0.7
+onnx>=1.16.0
+pyyaml>=6.0.1
+pandas>=2.1.0
+matplotlib>=3.8.0

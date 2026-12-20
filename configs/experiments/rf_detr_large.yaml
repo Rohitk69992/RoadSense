@@ -1,0 +1,33 @@
+experiment_id: "EXP-004"
+model_family: "rfdetr"
+architecture: "RF-DETR Large"
+model_class: "RFDETRLarge"
+official_repo: "https://github.com/roboflow/rf-detr"
+license_code: "Apache 2.0"
+license_weights: "Apache 2.0"
+dataset_format: "rfdetr_coco"
+pretrained_checkpoint: "official_rfdetr_large_auto"
+requirements_file: "requirements/rfdetr.txt"
+seed: 42
+
+training:
+  epochs: 50
+  smoke_epochs: 2
+  resolution: 704      # Official native default for RFDETRLarge (multiple of patch_size=16)
+  patch_size: 16
+  follow_up_resolutions: [896, 1024]
+  batch_size: 4
+  grad_accum_steps: 4  # Effective batch size = 16
+  lr: 0.0001
+  lr_encoder: 0.00015
+  weight_decay: 0.0001
+  amp_t4_preferred: "fp16"
+  amp_ampere_preferred: "bf16"
+  early_stopping: true
+  use_ema: true
+  checkpoint_interval: 5
+  workers: 2
+
+oom_fallback_batches: [4, 2, 1]
+export_formats: ["pth", "onnx"]
+notes: "Apache 2.0 transformer detector (code & weights commercially usable out of the box, subject to RDD2020 dataset terms)."

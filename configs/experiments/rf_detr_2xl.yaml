@@ -1,0 +1,33 @@
+experiment_id: "EXP-006"
+model_family: "rfdetr"
+architecture: "RF-DETR 2XL"
+model_class: "RFDETR2XLarge"
+official_repo: "https://github.com/roboflow/rf-detr"
+license_code: "Apache 2.0 (core) / PML 1.0 (plus)"
+license_weights: "PML 1.0 (Roboflow Platform Model License 1.0)"
+dataset_format: "rfdetr_coco"
+pretrained_checkpoint: "official_rfdetr_2xlarge_plus_auto"
+requirements_file: "requirements/rfdetr_plus.txt"
+seed: 42
+
+training:
+  epochs: 40
+  smoke_epochs: 2
+  resolution: 880      # Official native default for RFDETR2XLarge
+  patch_size: 16
+  follow_up_resolutions: [704, 1024]
+  batch_size: 2
+  grad_accum_steps: 8  # Effective batch size = 16
+  lr: 0.0001
+  lr_encoder: 0.0001
+  weight_decay: 0.0001
+  amp_t4_preferred: "fp16"
+  amp_ampere_preferred: "bf16"
+  early_stopping: true
+  use_ema: true
+  checkpoint_interval: 2
+  workers: 2
+
+oom_fallback_batches: [2, 1]
+export_formats: ["pth", "onnx"]
+notes: "Maximum-accuracy candidate via pip install 'rfdetr[plus]'. NOTE: PML 1.0 restricts commercial self-hosting (requires Roboflow Enterprise add-on); very heavy on 14.56 GiB T4 VRAM — prefer A100/L4 if OOM at batch_size=1."

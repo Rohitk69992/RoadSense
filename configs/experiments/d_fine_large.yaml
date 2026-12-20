@@ -1,0 +1,29 @@
+experiment_id: "EXP-005"
+model_family: "dfine"
+architecture: "D-FINE Large"
+official_repo: "https://github.com/Peterande/D-FINE"
+config_in_repo: "configs/dfine/custom/dfine_hgnetv2_l_custom.yml"
+license_code: "Apache 2.0"
+license_weights: "Apache 2.0"
+dataset_format: "coco"
+pretrained_checkpoint: "dfine_l_obj2coco_official_release"
+requirements_file: "requirements/dfine.txt"
+seed: 42
+
+training:
+  epochs: 60
+  smoke_epochs: 2
+  imgsz: 640
+  follow_up_resolutions: [960, 1280]
+  batch_size: 8
+  grad_accum_steps: 2  # Effective batch size = 16
+  lr: 0.00025
+  weight_decay: 0.000125
+  use_amp: true
+  amp_t4_preferred: "fp16"
+  amp_ampere_preferred: "bf16"
+  workers: 2
+
+oom_fallback_batches: [8, 4, 2, 1]
+export_formats: ["pth", "onnx"]
+notes: "Official Peterande/D-FINE repository (Apache 2.0). Fine-grained distribution refinement excels on precise pothole box localization; verify exact Objects365->COCO checkpoint filename inside official GitHub release at Colab runtime."

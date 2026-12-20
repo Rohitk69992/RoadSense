@@ -48,3 +48,16 @@ personal/
 .idea/
 Thumbs.db
 desktop.ini
+
+# Training telemetry, local state, databases, and personal documents
+.local/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+events.out.tfevents*
+*.bak
+*.pdf
+*.docx
+*.xlsx

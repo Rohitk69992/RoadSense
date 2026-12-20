@@ -1,0 +1,1 @@
+experiment_id,architecture,status,epochs_completed,val_ap50,val_ap75,val_map50_95,val_ap_small,val_ap_medium,val_ap_large,val_precision,val_recall,val_f1,val_fnr,neg_image_fpr,ece,mean_latency_ms,fps,peak_vram_gib

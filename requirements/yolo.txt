@@ -1,0 +1,14 @@
+# Isolated dependency manifest for Ultralytics YOLO11n / YOLO11x / YOLO26x (Colab Linux GPU)
+# Do NOT reinstall torch/torchvision if Colab CUDA build is already working.
+ultralytics>=8.3.0
+pycocotools>=2.0.7
+albumentations>=1.4.0
+optuna>=3.6.0
+ensemble-boxes>=1.0.9
+onnx>=1.16.0
+onnxruntime-gpu>=1.19.0
+supervision>=0.23.0
+pyyaml>=6.0.1
+pandas>=2.1.0
+scipy>=1.12.0
+matplotlib>=3.8.0
