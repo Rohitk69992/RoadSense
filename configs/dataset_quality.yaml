@@ -1,0 +1,276 @@
+schema_version: "1.3.0"
+random_seed: 20261220
+project_name: "RoadSense"
+phase: "1.3"
+
+paths:
+  data_root: "data"
+  quality_root: "data/quality"
+  manifests_dir: "data/quality/manifests"
+  fingerprints_dir: "data/quality/fingerprints"
+  review_dir: "data/quality/review"
+  cache_dir: "data/quality/cache"
+  quarantine_dir: "data/quality/quarantine"
+  checkpoints_dir: "data/quality/checkpoints"
+  logs_dir: "data/quality/logs"
+  reports_dir: "reports/dataset_quality"
+  acquisition_progress: "reports/dataset_acquisition/progress.json"
+  acquisition_sources: "scripts/data/sources.json"
+  phase11_sample_hashes: "reports/dataset_research/sample_hashes.csv"
+
+resources:
+  max_workers_4k: 6
+  max_workers_standard: 8
+  chunk_size_4k: 12
+  chunk_size_standard: 32
+  min_free_disk_bytes: 5000000000
+  max_retries: 2
+  ssim_verify_size: 256
+  ssim_max_pairs_total: 25000
+  ssim_always_verify_cross_boundary: true
+
+sources:
+  H4:
+    name: "HRP4K"
+    version: "V1.01"
+    role: "primary_development"
+    directory: "data/raw/hrp4k"
+    images_subdir: "HRP4K"
+    expected_images: 6003
+    annotation_format: "yolo_txt_and_coco_json"
+    primary_annotation: "coco_json"
+    secondary_annotation: "yolo_txt"
+    license: "CC BY 4.0"
+    country: "China (Zhejiang)"
+    camera: "Vehicle-mounted mirrorless (forward)"
+    lighting_note: "Daylight, mostly dry (author-reported)"
+    author_negatives_exhaustive: true
+    class_map:
+      "0": "pothole"
+    pothole_classes: ["0"]
+    non_pothole_classes: []
+    ambiguous_classes: []
+    has_official_splits: true
+
+  RDD20:
+    name: "RDD2020 India"
+    version: "1"
+    role: "primary_development"
+    directory: "data/raw/rdd2020"
+    images_subdir: "train/India/images"
+    annotations_subdir: "train/India/annotations/xmls"
+    label_map_path: "train/label_map.pbtxt"
+    expected_images: 7706
+    annotation_format: "pascal_voc_xml"
+    primary_annotation: "pascal_voc_xml"
+    secondary_annotation: null
+    license: "CC BY-NC 3.0"
+    country: "India (Delhi, Gurugram, Haryana)"
+    camera: "Vehicle smartphone (Samsung Galaxy J6, 1 Hz)"
+    lighting_note: "Daylight, varying illumination (author-reported)"
+    author_negatives_exhaustive: false
+    class_map:
+      D00: "longitudinal_crack"
+      D01: "longitudinal_crack_construction_joint_legacy_rdd2018"
+      D10: "transverse_crack"
+      D11: "transverse_crack_construction_joint_legacy_rdd2018"
+      D20: "alligator_crack"
+      D40: "pothole"
+      D43: "crosswalk_blur_legacy_rdd2018"
+      D44: "white_line_blur_legacy_rdd2018"
+    pothole_classes: ["D40"]
+    non_pothole_classes: ["D00", "D01", "D10", "D11", "D20", "D43", "D44"]
+    ambiguous_classes: []
+    has_official_splits: false
+
+  WET:
+    name: "Kent Wet/Dry Potholes"
+    version: "1"
+    role: "primary_development"
+    directory: "data/raw/kent_potholes"
+    images_subdir: "IMG"
+    xml_subdir: "XML"
+    txt_subdir: "TXT"
+    expected_images: 713
+    annotation_format: "pascal_voc_xml_and_yolo_txt"
+    primary_annotation: "pascal_voc_xml"
+    secondary_annotation: "yolo_txt"
+    license: "CC BY 4.0"
+    country: "United Kingdom (Kent)"
+    camera: "Samsung Galaxy Note 8 (low/close views)"
+    lighting_note: "Real day, night, rain, reflection, standing water (author-reported; per-image tags unavailable)"
+    author_negatives_exhaustive: false
+    class_map:
+      "0": "pothole"
+      "pothole": "pothole"
+    pothole_classes: ["0", "pothole"]
+    non_pothole_classes: []
+    ambiguous_classes: []
+    has_official_splits: false
+
+  COC:
+    name: "CoGRCDD"
+    version: "1"
+    role: "external_evaluation"
+    directory: "data/external_evaluation/cogrdd"
+    images_subdir: "images"
+    coco_json_path: "annotations/instances.json"
+    additional_info_path: "annotations/additional_info.json"
+    expected_images: 2110
+    annotation_format: "coco_json"
+    primary_annotation: "coco_json"
+    secondary_annotation: null
+    license: "CC BY 4.0"
+    country: "Poland"
+    camera: "Grille-mounted Logitech Brio (road video)"
+    lighting_note: "Daytime road drives, shadows tagged in additional_info.json"
+    author_negatives_exhaustive: true
+    class_map:
+      "1": "C01_crack"
+      "2": "C02_crack"
+      "3": "C03_crack"
+      "4": "C04_holes_and_erosion"
+      "C01": "C01_crack"
+      "C02": "C02_crack"
+      "C03": "C03_crack"
+      "C04": "C04_holes_and_erosion"
+    pothole_classes: []
+    non_pothole_classes: ["C01", "C02", "C03", "1", "2", "3"]
+    ambiguous_classes: ["C04", "4"]
+    has_official_splits: false
+
+  IT:
+    name: "Italian Road Damage Dataset"
+    version: "0.1.0"
+    role: "external_evaluation"
+    directory: "data/external_evaluation/italian_road"
+    images_subdir: "data/images"
+    txt_subdir: "data/labels"
+    expected_images: 2009
+    annotation_format: "yolo_polygon_9field"
+    primary_annotation: "yolo_polygon_9field"
+    secondary_annotation: null
+    license: "CC BY 4.0"
+    country: "Italy (Rome and Sacrofano)"
+    camera: "GoPro HERO7 (moving, vlcsnap_*) and Samsung Galaxy A14 (stationary, date prefix)"
+    lighting_note: "Dry and wet; night and heavy rain excluded (author-reported)"
+    author_negatives_exhaustive: false
+    class_map:
+      "0": "pothole"
+      "1": "crack"
+      "2": "manhole"
+    pothole_classes: ["0"]
+    non_pothole_classes: ["1", "2"]
+    ambiguous_classes: []
+    has_official_splits: false
+
+  BN:
+    name: "Bengkulu Nighttime Pothole Dataset"
+    version: "800cc335276bfe4ba6dc939d96ab01dad32ace24"
+    role: "external_evaluation"
+    directory: "data/external_evaluation/bengkulu_nighttime"
+    inner_dir: "Bengkulu-Nighttime-Pothole-Dataset-800cc335276bfe4ba6dc939d96ab01dad32ace24"
+    images_subdir: "images"
+    txt_subdir: "labels"
+    validation_gt_csv: "validation_gt.csv"
+    src_pts_csv: "src_pts.csv"
+    expected_images: 70
+    annotation_format: "yolo_txt"
+    primary_annotation: "yolo_txt"
+    secondary_annotation: null
+    license: "CC BY 4.0"
+    country: "Indonesia (Bengkulu, Jl. Bencoolen 2 km)"
+    camera: "Tripod at 145 cm, front-facing"
+    lighting_note: "Real nighttime, well-lit streetlights to completely dark (author-reported)"
+    author_negatives_exhaustive: false
+    class_map:
+      "0": "pothole"
+    pothole_classes: ["0"]
+    non_pothole_classes: []
+    ambiguous_classes: []
+    has_official_splits: true
+
+image_quality:
+  min_dimension_px: 100
+  max_aspect_ratio: 4.0
+  uniform_std_threshold: 2.0
+  blank_range_threshold: 4.0
+  dark_luma_mean_threshold: 50.0
+  very_dark_luma_mean_threshold: 25.0
+  bright_luma_mean_threshold: 200.0
+  underexposed_dark_frac_threshold: 0.60
+  overexposed_bright_frac_threshold: 0.30
+  low_entropy_threshold: 3.5
+  low_contrast_std_threshold: 20.0
+  high_saturation_mean_threshold: 140.0
+  blur_norm_long_side: 640
+  blur_laplacian_var_abs_low: 45.0
+  blur_laplacian_var_percentile_warn: 2.0
+  motion_blur_anisotropy_ratio: 3.5
+  jpeg_blockiness_ratio_warn: 1.8
+  jpeg_low_bpp_warn: 0.08
+  letterbox_bar_std_threshold: 3.0
+  letterbox_bar_min_frac: 0.04
+  corner_edge_watermark_ratio: 3.0
+  wet_glare_specular_thresh: 235
+  wet_glare_sat_max: 45
+  wet_glare_dark_luma_max: 95
+  wet_glare_min_frac: 0.004
+  shadow_bimodal_dark_thresh: 60
+  shadow_bimodal_bright_thresh: 155
+  shadow_min_dark_frac: 0.12
+  shadow_min_bright_frac: 0.12
+
+annotation_validation:
+  out_of_bounds_tolerance_px: 0.5
+  repair_clamp_max_overshoot_px: 2.0
+  cross_repr_iou_match_threshold: 0.85
+  cross_repr_coord_tol_px: 3.0
+  duplicate_box_iou_threshold: 0.90
+  tiny_box_min_side_px: 8.0
+  tiny_box_min_area_px2: 64.0
+  large_box_area_frac_warn: 0.60
+  extreme_aspect_ratio_warn: 12.0
+  min_area_px2: 1.0
+  polygon_rect_tol_norm: 0.001
+
+duplicates:
+  prefilter_dhash_max: 6
+  prefilter_phash_max: 6
+  prefilter_whash_max: 6
+  prefilter_hflip_dhash_max: 5
+  cross_source_dhash_max: 6
+  cross_source_phash_max: 6
+  prefilter_aspect_ratio_diff_max: 0.25
+  thumb_cosine_prefilter: 0.88
+  confirmed_ssim_min: 0.92
+  confirmed_mae_max: 12.0
+  confirmed_ncc_min: 0.97
+  suspected_ssim_min: 0.80
+  related_ssim_min: 0.65
+  dense_hash_entropy_check: true
+  conflict_box_iou_match: 0.50
+
+object_analysis:
+  candidate_resolutions: [640, 768, 960, 1024, 1280, 1536]
+  small_side_bins_px: [4, 8, 12, 16, 32]
+  coco_small_area_px2: 1024
+  coco_medium_area_px2: 9216
+  tile_sizes_4k: [640, 960, 1024, 1280]
+  tile_overlap_frac: 0.20
+
+visualization:
+  samples_per_sheet: 16
+  tile_width: 480
+  tile_height: 270
+  jpeg_quality: 85
+
+split_proposal:
+  rdd20_train_frac: 0.70
+  rdd20_val_frac: 0.15
+  rdd20_test_frac: 0.15
+  wet_train_frac: 0.70
+  wet_val_frac: 0.15
+  wet_test_frac: 0.15
+  rdd20_numeric_gap_block_threshold: 5
+  wet_numeric_gap_block_threshold: 2

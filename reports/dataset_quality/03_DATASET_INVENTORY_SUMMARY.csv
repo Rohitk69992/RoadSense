@@ -1,0 +1,7 @@
+dataset_id,name,version,role,license,images_total,bytes_extracted,valid_decoded,hard_failures,pothole_labeled_images,pothole_instances_canonical,ambiguous_pothole_instances,non_pothole_instances,author_designated_negatives,uncertain_negatives,eligible_positive,eligible_with_warning,eligible_negative_unaudited,official_validation,official_test,external_evaluation,requires_review,leakage_conflict,duplicate_noncanonical,invalid_image,invalid_annotation
+BN,Bengkulu Nighttime Pothole Dataset,800cc335276bfe4ba6dc939d96ab01dad32ace24,external_evaluation,CC BY 4.0,70,156722018,70,0,69,100,0,0,0,1,0,0,0,0,0,70,0,0,0,0,0
+COC,CoGRCDD,1,external_evaluation,CC BY 4.0,2110,1603599119,2110,0,0,0,1465,6257,325,0,0,0,0,0,0,2110,0,0,0,0,0
+H4,HRP4K,V1.01,primary_development,CC BY 4.0,6003,13030534440,6003,0,4003,7217,0,0,2000,0,2678,124,1400,900,900,0,1,0,0,0,0
+IT,Italian Road Damage Dataset,0.1.0,external_evaluation,CC BY 4.0,2009,193198949,2009,0,795,1261,0,3476,0,1214,0,0,0,0,0,2008,0,0,0,0,1
+RDD20,RDD2020 India,1,primary_development,CC BY-NC 3.0,7706,522941967,7706,0,1530,3187,0,4987,0,6176,1436,85,0,0,0,0,6156,0,0,0,29
+WET,Kent Wet/Dry Potholes,1,primary_development,CC BY 4.0,713,290559593,713,0,712,1156,0,0,0,1,452,4,0,0,0,0,220,0,36,0,1
