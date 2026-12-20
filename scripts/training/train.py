@@ -55,7 +55,13 @@ def run_experiment(
     if resume:
         if drive_ckpt_dir is None:
             raise RuntimeError("Cannot resume: persistent drive_ckpt_dir unavailable.")
-        ok, ckpt_p, reason = verify_resume_compatibility(drive_ckpt_dir, exp_cfg["architecture"], ds_fp, tag="latest")
+        ok, ckpt_p, reason = verify_resume_compatibility(
+            drive_ckpt_dir,
+            exp_cfg["architecture"],
+            ds_fp,
+            tag="latest",
+            expected_experiment_id=eid,
+        )
         if not ok or ckpt_p is None:
             raise RuntimeError(f"Resume compatibility check failed: {reason}")
         resume_ckpt = ckpt_p
@@ -79,7 +85,16 @@ def run_experiment(
 
     try:
         if family == "yolo":
-            res = train_yolo(exp_cfg, dataset_root / "yolo" / "data.yaml", output_root, drive_ckpt_dir, ds_fp, smoke=smoke, resume_ckpt=resume_ckpt)
+            res = train_yolo(
+                exp_cfg,
+                dataset_root / "yolo" / "data.yaml",
+                output_root,
+                drive_ckpt_dir,
+                ds_fp,
+                smoke=smoke,
+                resume_ckpt=resume_ckpt,
+                experiment_id=eid,
+            )
         elif family == "rfdetr":
             res = train_rfdetr(exp_cfg, dataset_root / "rfdetr", output_root, drive_ckpt_dir, ds_fp, smoke=smoke, resume_ckpt=resume_ckpt)
         elif family == "dfine":
@@ -90,6 +105,9 @@ def run_experiment(
             raise ValueError(f"Unsupported model_family: {family}")
         reg.upsert({"experiment_id": eid, **res})
         return res
+    except KeyboardInterrupt:
+        reg.upsert({"experiment_id": eid, "status": "INTERRUPTED", "failure_reason": "Interrupted (KeyboardInterrupt); latest callback checkpoint preserved if Drive mounted."})
+        raise
     except Exception as exc:
         msg = str(exc)
         status = "BLOCKED_PENDING_COMPUTE" if "BLOCKED_PENDING_COMPUTE" in msg else "BLOCKED" if "BLOCKED:" in msg else "FAILED"

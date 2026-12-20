@@ -28,6 +28,8 @@ training:
   close_mosaic: 10
   workers: 2
   save_period: 5
+  drive_persist_every_epochs: 2
+  smoke_drive_persist_every_epochs: 1
   cache: false
 
 augmentation:

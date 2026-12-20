@@ -73,7 +73,12 @@ sys.path.insert(0, str(REPO_DIR))
 REQ_PATH = REPO_DIR / "{req_file}"
 # Do NOT reinstall CUDA-enabled torch unless broken!
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(REQ_PATH)], check=True)
-print("Dependencies installed from:", REQ_PATH.name)"""),
+print("Dependencies installed from:", REQ_PATH.name)
+try:
+    import ultralytics
+    print("ultralytics version:", ultralytics.__version__)
+except ImportError:
+    pass"""),
         _code("""# 5. Synchronize & Verify roadsense_pothole_v1 Archive on Local Colab SSD
 ARCHIVE_PATH = DRIVE_ROOT / "datasets" / "roadsense_pothole_v1.tar"
 EXTRACTOR_PATH = DRIVE_ROOT / "datasets" / "extract_in_colab.py"
@@ -86,16 +91,19 @@ sha_sidecar = ARCHIVE_PATH.with_suffix(".tar.sha256")
 if not EXPECTED_SHA256 and sha_sidecar.is_file():
     EXPECTED_SHA256 = sha_sidecar.read_text(encoding="utf-8").split()[0].strip()
 
-extractor_script = EXTRACTOR_PATH if EXTRACTOR_PATH.is_file() else (REPO_DIR / "scripts" / "data" / "package_cloud_dataset.py")
-if EXTRACTOR_PATH.is_file():
-    subprocess.run([
-        sys.executable, str(EXTRACTOR_PATH),
-        "--archive", str(ARCHIVE_PATH),
-        "--dest", str(LOCAL_DATA_ROOT),
-        "--expected-sha256", EXPECTED_SHA256,
-    ], check=True)
+if not EXTRACTOR_PATH.is_file():
+    raise FileNotFoundError(
+        f"Missing extraction helper at {EXTRACTOR_PATH}. Upload data/cloud_packages/extract_in_colab.py alongside the .tar archive!"
+    )
+subprocess.run([
+    sys.executable, str(EXTRACTOR_PATH),
+    "--archive", str(ARCHIVE_PATH),
+    "--dest", str(LOCAL_DATA_ROOT),
+    "--expected-sha256", EXPECTED_SHA256,
+], check=True)
 DATASET_DIR = LOCAL_DATA_ROOT / "roadsense_pothole_v1"
 assert (DATASET_DIR / "manifests" / "dataset_version.json").is_file(), "Extracted dataset manifest missing!"
+assert (DATASET_DIR / "yolo" / "data.yaml").is_file() or (DATASET_DIR / "rfdetr" / "train" / "_annotations.coco.json").is_file(), "Exported annotation files missing!"
 dv_meta = json.loads((DATASET_DIR / "manifests" / "dataset_version.json").read_text(encoding="utf-8"))
 print("Verified dataset fingerprint:", dv_meta["dataset_fingerprint"])
 print("Partitions:", dv_meta["primary_by_partition"], "| Boxes:", dv_meta["primary_valid_pothole_boxes"])"""),
@@ -141,14 +149,28 @@ if RUN_FULL:
         resume=RESUME_RUN,{extra_args}
     )
     print("Full training complete:", json.dumps(full_res, indent=2))"""),
-        _code(f"""# 9. Verify Persisted Checkpoints & Training Artifacts on Google Drive
-ckpt_dir = DRIVE_ROOT / "checkpoints" / "{exp_id}"
-if ckpt_dir.exists():
-    for p in sorted(ckpt_dir.iterdir()):
-        print(f"  {{p.name}}: {{p.stat().st_size:,}} bytes")
-else:
-    print("No persisted checkpoint directory found yet at:", ckpt_dir)
+        _code(f"""# 9. Verify Persisted Checkpoints (Smoke & Full Separated) & Registry on Google Drive
+for sub_id in ("{exp_id}_SMOKE", "{exp_id}"):
+    cdir = DRIVE_ROOT / "checkpoints" / sub_id
+    print(f"--- Checkpoints: {{sub_id}} ---")
+    if cdir.exists():
+        for p in sorted(cdir.iterdir()):
+            print(f"  {{p.name}}: {{p.stat().st_size:,}} bytes")
+        for tag in ("latest", "best"):
+            mp = cdir / f"{{tag}}.meta.json"
+            if mp.is_file():
+                m = json.loads(mp.read_text(encoding="utf-8"))
+                print(f"  [{{tag}}.meta] exp={{m.get('experiment_id')}} epoch={{m.get('epoch')}} resumable={{m.get('resumable')}} has_opt={{m.get('has_optimizer')}} sha256={{str(m.get('sha256',''))[:16]}}...")
+    else:
+        print("  (not present yet)")
 
+reg_csv = DRIVE_ROOT / "experiments" / "registry.csv"
+if reg_csv.is_file():
+    import pandas as pd
+    print("--- Registry ---")
+    print(pd.read_csv(reg_csv)[["experiment_id", "model_architecture", "status", "epochs_completed", "val_map50_95"]].to_string(index=False))
+
+ckpt_dir = DRIVE_ROOT / "checkpoints" / "{exp_id}"
 # Optional learning-curve visualization (YOLO results.csv)
 res_csv = ckpt_dir / "results.csv"
 if res_csv.is_file():

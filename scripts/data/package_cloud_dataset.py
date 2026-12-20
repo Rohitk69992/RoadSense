@@ -44,7 +44,10 @@ def make_symlinks(src_dir: Path, dst_dir: Path) -> None:
         link = dst_dir / item.name
         if link.exists() or link.is_symlink():
             continue
-        os.symlink(item.resolve(), link)
+        try:
+            os.symlink(item.resolve(), link)
+        except OSError:
+            os.link(item.resolve(), link)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -69,7 +72,7 @@ def main():
         assert actual == args.expected_sha256, f"SHA-256 mismatch: {actual} != {args.expected_sha256}"
         print("SHA-256 verified OK.")
 
-    marker = dest / ".extracted_ok"
+    marker = dest / f".{arc.stem}.extracted_ok"
     ds_dir = dest / arc.stem
     if not marker.exists():
         print(f"Extracting {local_arc} -> {ds_dir}...")
@@ -83,6 +86,11 @@ def main():
                 make_symlinks(img_src, ds_dir / "yolo" / "images" / part)
                 make_symlinks(img_src, ds_dir / "coco" / "images" / part)
                 make_symlinks(img_src, ds_dir / "rfdetr" / rf_part)
+        # Write runtime-resolved YOLO data.yaml (without altering original archive data.yaml)
+        yolo_dir = ds_dir / "yolo"
+        if (yolo_dir / "data.yaml").is_file():
+            resolved_txt = f"path: {yolo_dir.resolve().as_posix()}\ntrain: images/train\nval: images/val\ntest: images/test\nnc: 1\nnames:\n  0: pothole\n"
+            (yolo_dir / "data_resolved.yaml").write_text(resolved_txt, encoding="utf-8")
         # Verify counts match manifest
         dv = json.loads((ds_dir / "manifests" / "dataset_version.json").read_text(encoding="utf-8"))
         for part, exp_n in dv["primary_by_partition"].items():
