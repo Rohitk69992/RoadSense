@@ -1,0 +1,7 @@
+id,extraction,inventory,directory,invalid_archive_entries,files,bytes,images,xml,txt,json,annotations,masks,videos,documentation,metadata,train,validation,test,other,empty,empty_labels,missing_pairs,duplicate_filename_candidates,unreadable,license_files
+H4,PASS,PASS,data/raw/hrp4k,0,12009,13030534440,6003,0,6003,3,6006,0,0,0,0,4203,900,900,0,2000,2000,0,0,0,0
+RDD20,PASS,PASS,data/raw/rdd2020,0,15413,522941967,7706,7706,0,0,7706,0,0,0,1,7706,0,0,0,0,0,0,0,0,0
+WET,PASS,PASS,data/raw/kent_potholes,0,2142,290559593,713,713,713,0,1426,0,2,1,0,0,0,0,0,0,0,0,0,0,0
+COC,PASS,PASS,data/external_evaluation/cogrdd,0,2112,1603599119,2110,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+IT,PASS,PASS,data/external_evaluation/italian_road,0,4018,193198949,2009,0,2009,0,2009,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+BN,PASS,PASS,data/external_evaluation/bengkulu_nighttime,0,145,156722018,70,0,70,0,70,0,0,2,2,0,0,70,0,1,1,0,0,0,1

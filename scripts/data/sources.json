@@ -1,0 +1,80 @@
+{
+  "H4": {
+    "folder": "hrp4k",
+    "role": "raw",
+    "source": "https://zenodo.org/records/21941931",
+    "version": "V1.01",
+    "authors": "Hanshen Chen, Zhoulin Tu, Yu Zhao, Jianfeng Ye (paper), Hanshen Chen (Zenodo)",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/api/records/21941931/files/HRP4K.zip/content",
+    "filename": "HRP4K.zip",
+    "size": 12795844822,
+    "checksum": "md5:b819f48e1abd90d1f9fef7acc6a2f69c",
+    "expected_images": 6003
+  },
+  "RDD20": {
+    "folder": "rdd2020",
+    "role": "raw",
+    "source": "https://data.mendeley.com/datasets/5ty2wb6gvg/1",
+    "version": "1",
+    "authors": "Arya, Deeksha; Maeda, Hiroya; Ghosh, Sanjay Kumar; Toshniwal, Durga ; Omata, Hiroshi ; Kashiyama, Takehiro ;  Seto, Toshikazu; Mraz, Alexander ; Sekimoto, Yoshihide",
+    "license": "CC BY-NC 3.0",
+    "url": "https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/0c2a01c2-b01d-41b4-908e-67fe5bfe7f91/file_downloaded",
+    "filename": "train.tar.gz",
+    "size": 1472626254,
+    "checksum": "e06f74463b2d7410fa7e02f478818025be9b051087f80e0c51631abb32c0af55",
+    "expected_images": 7706
+  },
+  "WET": {
+    "folder": "kent_potholes",
+    "role": "raw",
+    "source": "https://data.mendeley.com/datasets/tp95cdvgm8/1",
+    "version": "1",
+    "authors": "Dib, Jihad; Sirlantzis, Konstantinos; Howells, Gareth",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded",
+    "filename": "Potholes.zip",
+    "size": 290505592,
+    "checksum": "a154cab487415c02269041f674e9e790b6ca61afc1c9ac417e9f1aae3e283a22",
+    "expected_images": 713
+  },
+  "COC": {
+    "folder": "cogrdd",
+    "role": "external_evaluation",
+    "source": "https://data.mendeley.com/datasets/snyyfknw56/1",
+    "version": "1",
+    "authors": "Tomiło, Paweł",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded",
+    "filename": "CoGRCDD.zip",
+    "size": 1590596178,
+    "checksum": "8efc1bb7d09c1711069d92c74951908c23a33232028734a78e224ad1acf119e8",
+    "expected_images": 2110
+  },
+  "IT": {
+    "folder": "italian_road",
+    "role": "external_evaluation",
+    "source": "https://zenodo.org/records/17834373",
+    "version": "0.1.0",
+    "authors": "Giordani, Enrico, Arcioni, Lorenzo, Gil-Martín, Manuel, Marini, Marco Raoul",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/api/records/17834373/files/archive.zip/content",
+    "filename": "archive.zip",
+    "size": 193459929,
+    "checksum": "md5:ef8b402e9f7ee7d2e64919f21ad6ab6a",
+    "expected_images": 2009
+  },
+  "BN": {
+    "folder": "bengkulu_nighttime",
+    "role": "external_evaluation",
+    "source": "https://github.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset",
+    "version": "800cc335276bfe4ba6dc939d96ab01dad32ace24",
+    "authors": "Bumbii12",
+    "license": "CC BY 4.0",
+    "url": "https://codeload.github.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset/zip/800cc335276bfe4ba6dc939d96ab01dad32ace24",
+    "filename": "Bengkulu-800cc335276bfe4ba6dc939d96ab01dad32ace24.zip",
+    "size": null,
+    "checksum": null,
+    "expected_images": 70
+  }
+}
