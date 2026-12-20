@@ -15,6 +15,13 @@ from ..checkpointing import (
     sha256_file,
 )
 from ..environment import detect_runtime_environment
+from ..optimization.resource_monitor import (
+    SafetyThresholds,
+    append_telemetry_jsonl,
+    evaluate_safety,
+    sample_system_metrics,
+)
+from ..recovery.checkpoint_import import prepare_adapted_ultralytics_checkpoint
 
 
 def resolve_yolo_data_yaml(data_yaml: Path, out_dir: Path) -> Path:
@@ -48,10 +55,20 @@ class YoloDrivePersistenceCallback:
         drive_ckpt_dir: Path | None,
         base_metadata: dict[str, Any],
         persist_every_epochs: int = 2,
+        keep_previous_generation: bool = True,
+        min_free_disk_gb: float = 0.0,
+        stop_file: Path | None = None,
+        telemetry_jsonl: Path | None = None,
+        safety_thresholds: SafetyThresholds | None = None,
     ) -> None:
         self.drive_ckpt_dir = drive_ckpt_dir
         self.base_metadata = dict(base_metadata)
         self.persist_every_epochs = max(1, int(persist_every_epochs))
+        self.keep_previous_generation = keep_previous_generation
+        self.min_free_disk_gb = float(min_free_disk_gb)
+        self.stop_file = stop_file
+        self.telemetry_jsonl = telemetry_jsonl
+        self.safety_thresholds = safety_thresholds or SafetyThresholds()
         self.last_best_sha: str | None = None
         self.last_persisted_epoch: int = -1
         self.latest_saves_count: int = 0
@@ -60,6 +77,7 @@ class YoloDrivePersistenceCallback:
         self.best_path_persisted: str = ""
         self.latest_path_persisted: str = ""
         self.latest_resumable_saved: bool = False
+        self.stop_reason: str = ""
 
     def _safe_persist(self, src: Path, tag: str, extra_meta: dict[str, Any]) -> dict[str, Any] | None:
         assert self.drive_ckpt_dir is not None
@@ -67,13 +85,36 @@ class YoloDrivePersistenceCallback:
         last_err: Exception | None = None
         for attempt in range(2):
             try:
-                return atomic_persist_checkpoint(src, self.drive_ckpt_dir, tag, meta)
+                return atomic_persist_checkpoint(
+                    src,
+                    self.drive_ckpt_dir,
+                    tag,
+                    meta,
+                    keep_previous_generation=self.keep_previous_generation,
+                    min_free_disk_gb=self.min_free_disk_gb,
+                )
             except OSError as exc:
                 last_err = exc
                 if attempt == 0:
                     time.sleep(0.5)
         self.persist_errors.append(f"{tag}: {type(last_err).__name__}: {last_err}")
         return None
+
+    def on_fit_epoch_end(self, trainer: Any) -> None:
+        """Check graceful stop sentinel & laptop thermal/RAM/disk safety after each epoch."""
+        if self.stop_file is not None and self.stop_file.is_file():
+            self.stop_reason = f"Graceful stop requested via {self.stop_file.name}"
+            trainer.stop = True
+        if self.telemetry_jsonl is not None:
+            snap = sample_system_metrics(self.drive_ckpt_dir or Path.cwd())
+            snap["epoch"] = int(getattr(trainer, "epoch", -1))
+            snap["total_epochs"] = int(getattr(trainer, "epochs", 0) or 0)
+            snap["best_fitness"] = float(getattr(trainer, "best_fitness", 0.0) or 0.0)
+            level, msgs = evaluate_safety(snap, self.safety_thresholds)
+            append_telemetry_jsonl(self.telemetry_jsonl, snap, level=level, messages=msgs)
+            if level == "STOP":
+                self.stop_reason = "Safety stop triggered: " + "; ".join(msgs)
+                trainer.stop = True
 
     def on_model_save(self, trainer: Any) -> None:
         """Triggered by Ultralytics BaseTrainer.save_model() BEFORE strip_optimizer()."""
@@ -200,6 +241,17 @@ def train_yolo(
     smoke: bool = False,
     resume_ckpt: Path | None = None,
     experiment_id: str | None = None,
+    batch_override: int | None = None,
+    workers_override: int | None = None,
+    imgsz_override: int | None = None,
+    epochs_override: int | None = None,
+    nbs_override: int | None = None,
+    freeze_override: int | None = None,
+    adapt_resume_args: bool = False,
+    stop_file: Path | None = None,
+    telemetry_jsonl: Path | None = None,
+    safety_thresholds: SafetyThresholds | None = None,
+    min_free_disk_gb: float = 0.0,
 ) -> dict[str, Any]:
     """Train or resume YOLO11n / YOLO11x / YOLO26x via the official ultralytics API."""
     import torch
@@ -209,14 +261,20 @@ def train_yolo(
     tr = exp_cfg["training"]
     aug = exp_cfg.get("augmentation", {})
     use_amp = bool(env["cuda_available"])
-    epochs = int(tr["smoke_epochs"] if smoke else tr["epochs"])
-    imgsz = int(tr["imgsz"])
+    epochs = int(epochs_override if epochs_override is not None else (tr["smoke_epochs"] if smoke else tr["epochs"]))
+    imgsz = int(imgsz_override if imgsz_override is not None else tr["imgsz"])
+    workers_cfg = int(workers_override if workers_override is not None else tr.get("workers", 2))
     eid = experiment_id or f"{exp_cfg['experiment_id']}{'_SMOKE' if smoke else ''}"
-    run_name = f"{exp_cfg['experiment_id']}{'_smoke' if smoke else ''}"
+    run_name = f"{eid.lower()}" if (experiment_id and experiment_id != exp_cfg["experiment_id"]) else f"{exp_cfg['experiment_id']}{'_smoke' if smoke else ''}"
     persist_every = int(
-        tr.get("smoke_drive_persist_every_epochs", 1) if smoke else tr.get("drive_persist_every_epochs", 2)
+        tr.get("smoke_drive_persist_every_epochs", 1) if smoke else tr.get("drive_persist_every_epochs", 1)
     )
-    fallback_batches = [int(b) for b in exp_cfg.get("oom_fallback_batches", [tr["batch_size"], 4, 2, 1])]
+    primary_batch = int(batch_override if batch_override is not None else tr["batch_size"])
+    if batch_override is not None:
+        fallback_batches = [b for b in [primary_batch, 4, 2, 1] if b <= primary_batch]
+        fallback_batches = list(dict.fromkeys(fallback_batches))
+    else:
+        fallback_batches = [int(b) for b in exp_cfg.get("oom_fallback_batches", [tr["batch_size"], 4, 2, 1])]
 
     def _build_cb(batch_used: int) -> YoloDrivePersistenceCallback:
         meta = {
@@ -227,22 +285,58 @@ def train_yolo(
             "batch_size": batch_used,
             "smoke": smoke,
         }
-        return YoloDrivePersistenceCallback(drive_ckpt_dir, meta, persist_every_epochs=persist_every)
+        return YoloDrivePersistenceCallback(
+            drive_ckpt_dir,
+            meta,
+            persist_every_epochs=persist_every,
+            keep_previous_generation=True,
+            min_free_disk_gb=min_free_disk_gb,
+            stop_file=stop_file,
+            telemetry_jsonl=telemetry_jsonl,
+            safety_thresholds=safety_thresholds,
+        )
 
+    adapt_info: dict[str, Any] | None = None
     if resume_ckpt is not None:
-        # Stage Drive checkpoint onto local SSD before invoking official Ultralytics resume=True
+        # Stage persistent checkpoint onto local SSD run dir before invoking official Ultralytics resume=True
         stage_dir = local_output_dir / run_name / "weights"
         stage_dir.mkdir(parents=True, exist_ok=True)
         local_resume = stage_dir / f"resume_{resume_ckpt.name}"
-        shutil.copy2(resume_ckpt, local_resume)
+        resolved_data_yaml = resolve_yolo_data_yaml(data_yaml, local_output_dir / run_name)
+        if adapt_resume_args:
+            adapt_info = prepare_adapted_ultralytics_checkpoint(
+                resume_ckpt,
+                local_resume,
+                data_yaml=resolved_data_yaml,
+                project_dir=local_output_dir,
+                run_name=run_name,
+                batch_size=primary_batch,
+                workers=workers_cfg,
+                device=0 if env["cuda_available"] else "cpu",
+                amp=use_amp,
+                nbs=nbs_override,
+                seed=int(exp_cfg.get("seed", 42)),
+            )
+            # Also copy cloud results.csv into run_dir if absent so curves continue seamlessly
+            if drive_ckpt_dir is not None:
+                cloud_csv = drive_ckpt_dir / "cloud_results.csv"
+                target_csv = local_output_dir / run_name / "results.csv"
+                if cloud_csv.is_file() and not target_csv.is_file():
+                    shutil.copy2(cloud_csv, target_csv)
+            # Clear stale optimizer/device cache warnings cleanly before resume
+            if env["cuda_available"]:
+                torch.cuda.empty_cache()
+        else:
+            shutil.copy2(resume_ckpt, local_resume)
         model = YOLO(str(local_resume))
-        cb = _build_cb(int(tr["batch_size"]))
+        cb = _build_cb(primary_batch)
+        model.add_callback("on_fit_epoch_end", cb.on_fit_epoch_end)
         model.add_callback("on_model_save", cb.on_model_save)
         model.add_callback("on_train_end", cb.on_train_end)
         t0 = time.monotonic()
         results = model.train(resume=True)
         elapsed = time.monotonic() - t0
-        used_batch = int(getattr(getattr(model, "trainer", None), "batch_size", tr["batch_size"]))
+        used_batch = int(getattr(getattr(model, "trainer", None), "batch_size", primary_batch))
         save_dir = Path(model.trainer.save_dir)
     else:
         resolved_data_yaml = resolve_yolo_data_yaml(data_yaml, local_output_dir / run_name)
@@ -254,8 +348,15 @@ def train_yolo(
         last_oom: Exception | None = None
         for bsz in fallback_batches:
             try:
-                model = YOLO(str(exp_cfg["pretrained_checkpoint"]))
+                ckpt_ref = str(exp_cfg["pretrained_checkpoint"])
+                ckpt_p = Path(ckpt_ref)
+                if not ckpt_p.is_absolute() and len(ckpt_p.parts) == 1 and drive_ckpt_dir is not None:
+                    pre_dir = drive_ckpt_dir.parent.parent / "pretrained"
+                    pre_dir.mkdir(parents=True, exist_ok=True)
+                    ckpt_ref = str((pre_dir / ckpt_p.name).resolve())
+                model = YOLO(ckpt_ref)
                 cb = _build_cb(bsz)
+                model.add_callback("on_fit_epoch_end", cb.on_fit_epoch_end)
                 model.add_callback("on_model_save", cb.on_model_save)
                 model.add_callback("on_train_end", cb.on_train_end)
                 kwargs: dict[str, Any] = {
@@ -272,7 +373,7 @@ def train_yolo(
                     "cos_lr": bool(tr.get("cos_lr", True)),
                     "amp": use_amp,
                     "close_mosaic": int(tr.get("close_mosaic", 10)),
-                    "workers": int(tr.get("workers", 2)),
+                    "workers": workers_cfg,
                     "save_period": int(tr.get("save_period", 5)),
                     "cache": bool(tr.get("cache", False)),
                     "seed": int(exp_cfg.get("seed", 42)),
@@ -293,6 +394,10 @@ def train_yolo(
                     "mixup": float(aug.get("mixup", 0.0)),
                     "erasing": float(aug.get("erasing", 0.0)),
                 }
+                if nbs_override is not None:
+                    kwargs["nbs"] = int(nbs_override)
+                if freeze_override is not None:
+                    kwargs["freeze"] = int(freeze_override)
                 if exp_cfg["architecture"] == "YOLO26x" and "end2end" in tr:
                     kwargs["end2end"] = bool(tr["end2end"])
                 if torch.cuda.is_available():
@@ -347,13 +452,25 @@ def train_yolo(
             )
             cb.latest_path_persisted = str(drive_ckpt_dir / sc["filename"])
 
+    trainer_obj = getattr(model, "trainer", None)
+    trainer_epochs = int(getattr(trainer_obj, "epochs", epochs) or epochs)
+    trainer_args = getattr(trainer_obj, "args", None)
+    trainer_nbs = int(getattr(trainer_args, "nbs", nbs_override if nbs_override is not None else 64) or 64)
+    final_status = "INTERRUPTED" if cb.stop_reason else "COMPLETE"
+    eff_batch = used_batch * max(1, round(trainer_nbs / max(1, used_batch)))
+    epochs_done = int(getattr(trainer_obj, "epoch", trainer_epochs - 1)) + 1 if cb.stop_reason else trainer_epochs
+
     return {
-        "status": "COMPLETE",
+        "status": final_status,
+        "failure_reason": cb.stop_reason,
         "experiment_id": eid,
         "architecture": exp_cfg["architecture"],
         "physical_batch_size": used_batch,
-        "effective_batch_size": used_batch,
-        "epochs_completed": epochs,
+        "effective_batch_size": eff_batch,
+        "image_resolution": imgsz,
+        "precision": "fp16" if use_amp else "fp32",
+        "epochs_completed": epochs_done,
+        "epochs_target": trainer_epochs,
         "training_duration_sec": round(elapsed, 2),
         "gpu_model": env.get("gpu_name") or "UNKNOWN",
         "peak_gpu_memory_gib": peak_vram_gib,
@@ -366,6 +483,7 @@ def train_yolo(
             "drive_last_persisted_epoch": cb.last_persisted_epoch,
             "drive_persist_errors": cb.persist_errors,
             "resumed_from": str(resume_ckpt) if resume_ckpt else None,
+            "adapt_info": adapt_info,
         },
         **metrics,
     }

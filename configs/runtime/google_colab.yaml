@@ -1,0 +1,38 @@
+# RoadSense Optional Google Colab Runtime Configuration (preserved for future cloud use)
+schema_version: "1.0.0"
+backend: "GOOGLE_COLAB"
+workspace_root: "/content/RoadSense"
+dataset:
+  version: "roadsense_pothole_v1"
+  expected_fingerprint: "85e713a682206fd40f269ce6e5b7e5b75268115d69d84ad7af52abbea2885948"
+  processed_root: "/content/roadsense_data/roadsense_pothole_v1"
+  archive_path: "/content/drive/MyDrive/RoadSense/datasets/roadsense_pothole_v1.tar"
+  never_extract_cloud_archive: false
+
+artifacts:
+  root: "/content/drive/MyDrive/RoadSense"
+  checkpoint_imports: "/content/drive/MyDrive/RoadSense/checkpoint_imports"
+  checkpoints: "/content/drive/MyDrive/RoadSense/checkpoints"
+  pretrained: "/content/drive/MyDrive/RoadSense/pretrained"
+  experiments: "/content/drive/MyDrive/RoadSense/experiments"
+  logs: "/content/drive/MyDrive/RoadSense/logs"
+  evaluation: "/content/drive/MyDrive/RoadSense/evaluation"
+  exports: "/content/drive/MyDrive/RoadSense/exports"
+  profiling: "/content/drive/MyDrive/RoadSense/profiling"
+  temporary: "/content/runs"
+
+reports:
+  dir: "/content/drive/MyDrive/RoadSense/reports"
+  progress_json: "/content/drive/MyDrive/RoadSense/reports/progress.json"
+
+registry:
+  db_path: "/content/drive/MyDrive/RoadSense/experiments/registry.sqlite"
+  csv_mirror: "/content/drive/MyDrive/RoadSense/experiments/registry.csv"
+  json_mirror: "/content/drive/MyDrive/RoadSense/experiments/registry.json"
+
+checkpointing:
+  keep_previous_generation: true
+  min_free_disk_gb: 2.0
+  verify_sha256_after_write: true
+  persist_every_epochs_yolo: 2
+  persist_every_epochs_transformer: 1

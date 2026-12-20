@@ -1,0 +1,33 @@
+# Hardware Profile — Observed Local Laptop GPU (reference profile; runtime always re-detects!)
+# Actual hardware specs are detected dynamically by scripts/training/hardware.py.
+profile_id: "rtx3050_4gb"
+description: "Reference profile for 4 GB dedicated VRAM Ampere laptop GPU (sm_86) with 16 GB system RAM"
+constraints:
+  dedicated_vram_gib_nominal: 4.0
+  vram_safety_margin_mib: 384
+  effective_training_vram_budget_mib: 3584
+  ram_budget_gb: 10.0
+  never_cache_full_dataset_in_ram: true
+  never_run_concurrent_gpu_experiments: true
+precision:
+  preferred_amp: "fp16"  # Safe default on 4 GB VRAM (BF16 also supported on sm_86; verified via profiler)
+  allow_bf16_if_supported: true
+  fp32_fallback_for_instability: true
+profiling:
+  candidate_batches_yolo_nano: [16, 8, 4, 2, 1]
+  candidate_batches_yolo_xl: [4, 2, 1]
+  candidate_batches_transformer: [2, 1]
+  candidate_effective_batches: [32, 16, 8]
+  candidate_resolutions:
+    YOLO11n: [640, 768, 960, 512, 416, 320]
+    YOLO11x: [960, 768, 640, 512, 416, 320]
+    YOLO26x: [960, 768, 640, 512, 416, 320]
+    "RF-DETR Large": [704, 576, 512, 448, 384]
+    "D-FINE Large": [640, 512, 448, 384, 320]
+    "RF-DETR 2XL": [880, 704, 576, 448, 384]
+  steps_per_probe: 3
+  warmup_steps: 1
+windows_notes:
+  - "Shared Windows GPU memory is NOT dedicated VRAM and must not be treated as equivalent."
+  - "Keep thermal throttling and OEM laptop power/fan protections untouched."
+  - "Prefer workers=0 or 2 on Windows to prevent RAM duplication under 13.86 GiB usable RAM."

@@ -1,0 +1,11 @@
+experiment_id,architecture,resolution,physical_batch_size,epochs_target,epochs_remaining,batches_per_epoch,step_duration_ms,measured_vs_estimated,epoch_sec,total_hours,feasibility_band,notes
+EXP-001-LOCAL-CONT,YOLO11n,640,16,100,63,350,158.39,MEASURED_REAL_EPOCH,208.54,3.65,PRACTICALLY_FEASIBLE,"Real Epoch 2 smoke measured 208.54s (workers=2); 1.64x faster than Colab T4 (342s). Remaining 63 epochs ~3.65-4.4 hrs (workers=1)."
+EXP-002,YOLO11x,960,1,100,100,5586,246.99,COMPUTE_PROFILE_ESTIMATE,1485.08,41.25,TECHNICALLY_FEASIBLE_SLOW,"GPU compute only; real 4K JPEG I/O may overlap well because GPU step >> decode."
+EXP-002,YOLO11x,768,2,100,100,2793,295.97,COMPUTE_PROFILE_ESTIMATE,891.0,24.75,TECHNICALLY_FEASIBLE_SLOW,"Recommended BatchNorm-safe YOLO11x option (~1.0 day)."
+EXP-002,YOLO11x,640,2,100,100,2793,229.06,COMPUTE_PROFILE_ESTIMATE,690.0,19.17,TECHNICALLY_FEASIBLE_SLOW,"Comparable 640px vs YOLO11n (<1 day)."
+EXP-003,YOLO26x,960,1,100,100,5586,285.28,COMPUTE_PROFILE_ESTIMATE,1714.99,47.64,TECHNICALLY_FEASIBLE_SLOW,"Dual-head E2E; BatchNorm batch=1 caveat at b=1."
+EXP-003,YOLO26x,768,2,100,100,2793,328.26,COMPUTE_PROFILE_ESTIMATE,988.0,27.44,TECHNICALLY_FEASIBLE_SLOW,"Tight 3390 MiB reserved margin; monitor desktop VRAM."
+EXP-003,YOLO26x,640,2,100,100,2793,251.72,COMPUTE_PROFILE_ESTIMATE,758.0,21.06,TECHNICALLY_FEASIBLE_SLOW,"Comparable 640px vs YOLO11n/YOLO11x (<1 day)."
+EXP-004,RF-DETR Large,704,PENDING,50,50,PENDING,PENDING,PENDING,PENDING,PENDING,PENDING,"Awaiting isolated .venv_rfdetr provisioning & profiling."
+EXP-005,D-FINE Large,640,PENDING,60,60,PENDING,PENDING,PENDING,PENDING,PENDING,PENDING,"Awaiting isolated .venv_dfine provisioning & profiling."
+EXP-006,RF-DETR 2XL,880,PENDING,40,40,PENDING,PENDING,PENDING,PENDING,PENDING,PENDING,"Awaiting isolated .venv_rfdetr_plus provisioning & profiling."

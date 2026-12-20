@@ -1,8 +1,8 @@
 """Centralized SQLite + JSON + CSV experiment registry for RoadSense model training.
 
-Supports all required experiment lifecycle states:
-PENDING | READY | RUNNING | INTERRUPTED | COMPLETE | FAILED | BLOCKED |
-BLOCKED_PENDING_COMPUTE | BLOCKED_PENDING_USER_ACTION
+Backward-compatible with Phase 2 schema while supporting local Windows metadata,
+cloud-to-local continuation lineage, memory optimization attributes, and explicit
+feasibility statuses.
 """
 from __future__ import annotations
 
@@ -23,28 +23,49 @@ VALID_STATES = frozenset({
     "FAILED",
     "BLOCKED",
     "BLOCKED_PENDING_COMPUTE",
+    "BLOCKED_PENDING_MEMORY",
+    "BLOCKED_PENDING_COMPATIBILITY",
+    "BLOCKED_PENDING_STORAGE",
     "BLOCKED_PENDING_USER_ACTION",
+    "TRAINABLE_NATIVE",
+    "TRAINABLE_OPTIMIZED",
+    "TRAINABLE_PARTIAL_FINE_TUNING",
+    "TRAINABLE_CPU_OFFLOAD",
+    "TRAINABLE_CPU_ONLY",
 })
 
 CSV_COLUMNS = [
     "experiment_id",
+    "parent_experiment_id",
+    "runtime_backend",
     "model_architecture",
+    "training_mode",
     "implementation_version",
     "pretrained_checkpoint",
     "dataset_version",
     "dataset_fingerprint",
+    "hardware_profile",
     "git_commit",
     "seed",
     "image_resolution",
     "physical_batch_size",
     "effective_batch_size",
+    "precision",
+    "activation_checkpointing",
+    "offloading_mode",
+    "trainable_params",
+    "frozen_params",
     "optimizer",
     "lr_schedule",
     "epochs_target",
     "epochs_completed",
+    "current_step",
     "training_duration_sec",
+    "avg_epoch_duration_sec",
+    "estimated_remaining_sec",
     "gpu_model",
     "peak_gpu_memory_gib",
+    "peak_system_ram_gib",
     "val_map50",
     "val_map50_95",
     "val_precision",
@@ -55,6 +76,22 @@ CSV_COLUMNS = [
     "status",
     "failure_reason",
     "updated_at",
+]
+
+_EXTRA_MIGRATION_COLS: list[tuple[str, str]] = [
+    ("parent_experiment_id", "TEXT DEFAULT ''"),
+    ("runtime_backend", "TEXT DEFAULT 'UNKNOWN'"),
+    ("training_mode", "TEXT DEFAULT 'FULL_FINE_TUNE'"),
+    ("hardware_profile", "TEXT DEFAULT 'UNKNOWN'"),
+    ("precision", "TEXT DEFAULT 'UNKNOWN'"),
+    ("activation_checkpointing", "INTEGER DEFAULT 0"),
+    ("offloading_mode", "TEXT DEFAULT 'NONE'"),
+    ("trainable_params", "INTEGER"),
+    ("frozen_params", "INTEGER"),
+    ("current_step", "INTEGER"),
+    ("peak_system_ram_gib", "REAL"),
+    ("avg_epoch_duration_sec", "REAL"),
+    ("estimated_remaining_sec", "REAL"),
 ]
 
 
@@ -73,8 +110,9 @@ class ExperimentRegistry:
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path))
+        conn = sqlite3.connect(str(self.db_path), timeout=30.0)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL")
         return conn
 
     def _init_db(self) -> None:
@@ -83,11 +121,15 @@ class ExperimentRegistry:
                 """
                 CREATE TABLE IF NOT EXISTS experiments (
                     experiment_id TEXT PRIMARY KEY,
+                    parent_experiment_id TEXT DEFAULT '',
+                    runtime_backend TEXT DEFAULT 'UNKNOWN',
                     model_architecture TEXT NOT NULL,
+                    training_mode TEXT DEFAULT 'FULL_FINE_TUNE',
                     implementation_version TEXT DEFAULT 'UNKNOWN',
                     pretrained_checkpoint TEXT DEFAULT 'UNKNOWN',
                     dataset_version TEXT DEFAULT 'UNKNOWN',
                     dataset_fingerprint TEXT DEFAULT 'UNKNOWN',
+                    hardware_profile TEXT DEFAULT 'UNKNOWN',
                     git_commit TEXT DEFAULT 'UNKNOWN',
                     seed INTEGER DEFAULT 42,
                     training_config_json TEXT DEFAULT '{}',
@@ -95,13 +137,22 @@ class ExperimentRegistry:
                     image_resolution INTEGER,
                     physical_batch_size INTEGER,
                     effective_batch_size INTEGER,
+                    precision TEXT DEFAULT 'UNKNOWN',
+                    activation_checkpointing INTEGER DEFAULT 0,
+                    offloading_mode TEXT DEFAULT 'NONE',
+                    trainable_params INTEGER,
+                    frozen_params INTEGER,
                     optimizer TEXT DEFAULT 'UNKNOWN',
                     lr_schedule TEXT DEFAULT 'UNKNOWN',
                     epochs_target INTEGER,
                     epochs_completed INTEGER DEFAULT 0,
+                    current_step INTEGER,
                     training_duration_sec REAL,
+                    avg_epoch_duration_sec REAL,
+                    estimated_remaining_sec REAL,
                     gpu_model TEXT DEFAULT 'UNKNOWN',
                     peak_gpu_memory_gib REAL,
+                    peak_system_ram_gib REAL,
                     val_map50 REAL,
                     val_map50_95 REAL,
                     val_precision REAL,
@@ -117,6 +168,10 @@ class ExperimentRegistry:
                 )
                 """
             )
+            existing_cols = {r["name"] for r in conn.execute("PRAGMA table_info(experiments)").fetchall()}
+            for col_name, col_ddl in _EXTRA_MIGRATION_COLS:
+                if col_name not in existing_cols:
+                    conn.execute(f"ALTER TABLE experiments ADD COLUMN {col_name} {col_ddl}")
             conn.commit()
 
     def upsert(self, record: dict[str, Any]) -> None:
@@ -128,35 +183,61 @@ class ExperimentRegistry:
         existing = self.get(eid)
         created_at = existing["created_at"] if existing else now
 
+        def _val(key: str, default: Any = None) -> Any:
+            if key in record and record[key] is not None:
+                return record[key]
+            if existing is not None and key in existing:
+                return existing[key]
+            return default
+
         merged = {
             "experiment_id": eid,
-            "model_architecture": str(record.get("model_architecture", existing["model_architecture"] if existing else "UNKNOWN")),
-            "implementation_version": str(record.get("implementation_version", existing["implementation_version"] if existing else "UNKNOWN")),
-            "pretrained_checkpoint": str(record.get("pretrained_checkpoint", existing["pretrained_checkpoint"] if existing else "UNKNOWN")),
-            "dataset_version": str(record.get("dataset_version", existing["dataset_version"] if existing else "UNKNOWN")),
-            "dataset_fingerprint": str(record.get("dataset_fingerprint", existing["dataset_fingerprint"] if existing else "UNKNOWN")),
-            "git_commit": str(record.get("git_commit", existing["git_commit"] if existing else "UNKNOWN")),
-            "seed": int(record.get("seed", existing["seed"] if existing else 42)),
-            "training_config_json": json.dumps(record.get("training_config", json.loads(existing["training_config_json"]) if existing else {})),
-            "augmentation_config_json": json.dumps(record.get("augmentation_config", json.loads(existing["augmentation_config_json"]) if existing else {})),
-            "image_resolution": record.get("image_resolution", existing["image_resolution"] if existing else None),
-            "physical_batch_size": record.get("physical_batch_size", existing["physical_batch_size"] if existing else None),
-            "effective_batch_size": record.get("effective_batch_size", existing["effective_batch_size"] if existing else None),
-            "optimizer": str(record.get("optimizer", existing["optimizer"] if existing else "UNKNOWN")),
-            "lr_schedule": str(record.get("lr_schedule", existing["lr_schedule"] if existing else "UNKNOWN")),
-            "epochs_target": record.get("epochs_target", existing["epochs_target"] if existing else None),
-            "epochs_completed": int(record.get("epochs_completed", existing["epochs_completed"] if existing else 0)),
-            "training_duration_sec": record.get("training_duration_sec", existing["training_duration_sec"] if existing else None),
-            "gpu_model": str(record.get("gpu_model", existing["gpu_model"] if existing else "UNKNOWN")),
-            "peak_gpu_memory_gib": record.get("peak_gpu_memory_gib", existing["peak_gpu_memory_gib"] if existing else None),
-            "val_map50": record.get("val_map50", existing["val_map50"] if existing else None),
-            "val_map50_95": record.get("val_map50_95", existing["val_map50_95"] if existing else None),
-            "val_precision": record.get("val_precision", existing["val_precision"] if existing else None),
-            "val_recall": record.get("val_recall", existing["val_recall"] if existing else None),
-            "val_f1": record.get("val_f1", existing["val_f1"] if existing else None),
-            "extra_metrics_json": json.dumps(record.get("extra_metrics", json.loads(existing["extra_metrics_json"]) if existing else {})),
-            "best_checkpoint_path": str(record.get("best_checkpoint_path", existing["best_checkpoint_path"] if existing else "")),
-            "latest_checkpoint_path": str(record.get("latest_checkpoint_path", existing["latest_checkpoint_path"] if existing else "")),
+            "parent_experiment_id": str(_val("parent_experiment_id", "")),
+            "runtime_backend": str(_val("runtime_backend", "UNKNOWN")),
+            "model_architecture": str(_val("model_architecture", "UNKNOWN")),
+            "training_mode": str(_val("training_mode", "FULL_FINE_TUNE")),
+            "implementation_version": str(_val("implementation_version", "UNKNOWN")),
+            "pretrained_checkpoint": str(_val("pretrained_checkpoint", "UNKNOWN")),
+            "dataset_version": str(_val("dataset_version", "UNKNOWN")),
+            "dataset_fingerprint": str(_val("dataset_fingerprint", "UNKNOWN")),
+            "hardware_profile": str(_val("hardware_profile", "UNKNOWN")),
+            "git_commit": str(_val("git_commit", "UNKNOWN")),
+            "seed": int(_val("seed", 42)),
+            "training_config_json": json.dumps(
+                record.get("training_config", json.loads(existing["training_config_json"]) if existing else {})
+            ),
+            "augmentation_config_json": json.dumps(
+                record.get("augmentation_config", json.loads(existing["augmentation_config_json"]) if existing else {})
+            ),
+            "image_resolution": _val("image_resolution", None),
+            "physical_batch_size": _val("physical_batch_size", None),
+            "effective_batch_size": _val("effective_batch_size", None),
+            "precision": str(_val("precision", "UNKNOWN")),
+            "activation_checkpointing": int(bool(_val("activation_checkpointing", False))),
+            "offloading_mode": str(_val("offloading_mode", "NONE")),
+            "trainable_params": _val("trainable_params", None),
+            "frozen_params": _val("frozen_params", None),
+            "optimizer": str(_val("optimizer", "UNKNOWN")),
+            "lr_schedule": str(_val("lr_schedule", "UNKNOWN")),
+            "epochs_target": _val("epochs_target", None),
+            "epochs_completed": int(_val("epochs_completed", 0)),
+            "current_step": _val("current_step", None),
+            "training_duration_sec": _val("training_duration_sec", None),
+            "avg_epoch_duration_sec": _val("avg_epoch_duration_sec", None),
+            "estimated_remaining_sec": _val("estimated_remaining_sec", None),
+            "gpu_model": str(_val("gpu_model", "UNKNOWN")),
+            "peak_gpu_memory_gib": _val("peak_gpu_memory_gib", None),
+            "peak_system_ram_gib": _val("peak_system_ram_gib", None),
+            "val_map50": _val("val_map50", None),
+            "val_map50_95": _val("val_map50_95", None),
+            "val_precision": _val("val_precision", None),
+            "val_recall": _val("val_recall", None),
+            "val_f1": _val("val_f1", None),
+            "extra_metrics_json": json.dumps(
+                record.get("extra_metrics", json.loads(existing["extra_metrics_json"]) if existing else {})
+            ),
+            "best_checkpoint_path": str(_val("best_checkpoint_path", "")),
+            "latest_checkpoint_path": str(_val("latest_checkpoint_path", "")),
             "status": status,
             "failure_reason": str(record.get("failure_reason", existing["failure_reason"] if existing else "")),
             "created_at": created_at,

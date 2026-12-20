@@ -1,7 +1,9 @@
 """Official Peterande/D-FINE adapter (Apache 2.0) generating custom COCO config YAML and launching train.py."""
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -23,22 +25,22 @@ def write_dfine_dataset_config(
     """Write an override YAML extending the official D-FINE custom config for RoadSense 1-class COCO."""
     cfg = {
         "__include__": [base_config_in_repo],
-        "output_dir": str(output_dir),
+        "output_dir": output_dir.resolve().as_posix(),
         "num_classes": 1,
         "remap_mscoco_category": False,
         "epoches": int(epochs),
         "train_dataloader": {
             "total_batch_size": int(batch_size),
             "dataset": {
-                "img_folder": str(coco_root / "images" / "train"),
-                "ann_file": str(coco_root / "annotations" / "instances_train.json"),
+                "img_folder": (coco_root / "images" / "train").resolve().as_posix(),
+                "ann_file": (coco_root / "annotations" / "instances_train.json").resolve().as_posix(),
             },
         },
         "val_dataloader": {
             "total_batch_size": max(2, int(batch_size)),
             "dataset": {
-                "img_folder": str(coco_root / "images" / "val"),
-                "ann_file": str(coco_root / "annotations" / "instances_val.json"),
+                "img_folder": (coco_root / "images" / "val").resolve().as_posix(),
+                "ann_file": (coco_root / "annotations" / "instances_val.json").resolve().as_posix(),
             },
         },
     }
@@ -77,11 +79,19 @@ def train_dfine(
         output_dir=out_dir,
     )
 
-    cmd = [
-        "torchrun", "--master_port=7777", "--nproc_per_node=1",
-        "train.py", "-c", str(override_yaml),
-        "--seed", str(exp_cfg.get("seed", 42)),
-    ]
+    if os.name == "nt":
+        # On Windows single-GPU hosts, invoke train.py directly to avoid torchrun DDP/libuv issues.
+        cmd = [
+            sys.executable,
+            "train.py", "-c", str(override_yaml),
+            "--seed", str(exp_cfg.get("seed", 42)),
+        ]
+    else:
+        cmd = [
+            "torchrun", "--master_port=7777", "--nproc_per_node=1",
+            "train.py", "-c", str(override_yaml),
+            "--seed", str(exp_cfg.get("seed", 42)),
+        ]
     if tr.get("use_amp", True) and env["cuda_available"]:
         cmd.append("--use-amp")
     if resume_ckpt is not None:

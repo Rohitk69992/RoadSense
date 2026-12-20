@@ -1,0 +1,58 @@
+# RoadSense Local Windows Runtime Configuration
+schema_version: "1.0.0"
+backend: "LOCAL_WINDOWS"
+workspace_root: "."
+dataset:
+  version: "roadsense_pothole_v1"
+  expected_fingerprint: "85e713a682206fd40f269ce6e5b7e5b75268115d69d84ad7af52abbea2885948"
+  processed_root: "data/processed/roadsense_pothole_v1"
+  external_eval_root: "data/processed/roadsense_external_eval_v1"
+  # Never extract cloud archive when processed dataset exists locally
+  never_extract_cloud_archive: true
+  use_zero_copy_links_for_coco_rfdetr: true
+
+artifacts:
+  root: "artifacts"
+  checkpoint_imports: "artifacts/checkpoint_imports"
+  checkpoints: "artifacts/checkpoints"
+  pretrained: "artifacts/pretrained"
+  experiments: "artifacts/experiments"
+  logs: "artifacts/logs"
+  evaluation: "artifacts/evaluation"
+  exports: "artifacts/exports"
+  profiling: "artifacts/profiling"
+  temporary: "artifacts/temporary"
+
+reports:
+  dir: "reports/local_training"
+  progress_json: "reports/local_training/progress.json"
+
+registry:
+  db_path: "artifacts/experiments/registry.sqlite"
+  csv_mirror: "reports/local_training/09_EXPERIMENT_REGISTRY.csv"
+  json_mirror: "artifacts/experiments/registry.json"
+
+checkpointing:
+  keep_previous_generation: true
+  min_free_disk_gb: 5.0
+  verify_sha256_after_write: true
+  persist_every_epochs_yolo: 1
+  persist_every_epochs_transformer: 1
+
+safety:
+  gpu_temp_warn_c: 80
+  gpu_temp_stop_c: 87
+  ram_free_warn_gb: 1.0
+  ram_free_stop_gb: 0.4
+  disk_free_warn_gb: 8.0
+  disk_free_stop_gb: 3.0
+  vram_safety_margin_mib: 384
+  monitor_interval_sec: 15
+
+windows_dataloader:
+  benchmark_workers: [0, 2, 4]
+  default_workers: 2
+  pin_memory: true
+  cache_in_ram: false
+  prefetch_factor: 2
+  persistent_workers: true

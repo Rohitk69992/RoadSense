@@ -49,8 +49,9 @@ personal/
 Thumbs.db
 desktop.ini
 
-# Training telemetry, local state, databases, and personal documents
+# Training telemetry, local state, databases, artifacts, and personal documents
 .local/
+/artifacts/
 *.sqlite
 *.sqlite3
 *.sqlite-*
@@ -61,3 +62,13 @@ events.out.tfevents*
 *.pdf
 *.docx
 *.xlsx
+*.dump
+*.sql
+token*.json
+oauth*
+client_secret*
+*_credentials*
+backups/
+exports/
+pgdata/
+STOP.request

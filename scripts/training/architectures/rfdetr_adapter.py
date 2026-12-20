@@ -17,25 +17,31 @@ def train_rfdetr(
     dataset_fingerprint: str,
     smoke: bool = False,
     resume_ckpt: Path | None = None,
+    gradient_checkpointing: bool = False,
+    resolution_override: int | None = None,
 ) -> dict[str, Any]:
     """Train or resume RFDETRLarge / RFDETR2XLarge via the official rfdetr Python API.
 
     Expects `rfdetr_dataset_dir` with train/, valid/, test/ subfolders containing `_annotations.coco.json`.
+    Note: `gradient_checkpointing=True` is a constructor-only RF-DETR option.
     """
-    import rfdetr
+    try:
+        import rfdetr
+    except ImportError as exc:
+        raise RuntimeError(f"BLOCKED_PENDING_COMPATIBILITY: rfdetr not installed ({exc})") from exc
     import torch
 
     cls_name = str(exp_cfg["model_class"])
     if not hasattr(rfdetr, cls_name):
         raise RuntimeError(
-            f"BLOCKED: {cls_name} unavailable in installed rfdetr package. "
+            f"BLOCKED_PENDING_COMPATIBILITY: {cls_name} unavailable in installed rfdetr package. "
             "For RFDETR2XLarge install pip install 'rfdetr[plus,train]'."
         )
     model_cls = getattr(rfdetr, cls_name)
     env = detect_runtime_environment()
     tr = exp_cfg["training"]
     epochs = int(tr["smoke_epochs"] if smoke else tr["epochs"])
-    resolution = int(tr["resolution"])
+    resolution = int(resolution_override if resolution_override is not None else tr["resolution"])
     target_eff = int(tr["batch_size"]) * int(tr["grad_accum_steps"])
     fallback_batches = [int(b) for b in exp_cfg.get("oom_fallback_batches", [tr["batch_size"], 2, 1])]
     out_dir = local_output_dir / f"{exp_cfg['experiment_id']}{'_smoke' if smoke else ''}"
@@ -49,7 +55,10 @@ def train_rfdetr(
     for bsz in fallback_batches:
         accum = max(1, target_eff // bsz)
         try:
-            model = model_cls()
+            ctor_kwargs: dict[str, Any] = {}
+            if gradient_checkpointing:
+                ctor_kwargs["gradient_checkpointing"] = True
+            model = model_cls(**ctor_kwargs)
             if torch.cuda.is_available():
                 torch.cuda.reset_peak_memory_stats()
             kwargs: dict[str, Any] = {
@@ -113,6 +122,8 @@ def train_rfdetr(
     return {
         "status": "COMPLETE",
         "architecture": exp_cfg["architecture"],
+        "activation_checkpointing": bool(gradient_checkpointing),
+        "image_resolution": resolution,
         "physical_batch_size": used_batch,
         "effective_batch_size": used_batch * used_accum,
         "epochs_completed": epochs,
