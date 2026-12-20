@@ -1,0 +1,202 @@
+dataset_id,metric,value,source_url,source_type,verification_date,confidence,conflict_or_scope
+H4,total_reported_images,6003,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,verified_image_entries,6003,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP directory,2026-12-20,VERIFIED,"Human-reviewed, deduplication reported, no independent census"
+H4,pothole_positive_images,4003,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,verified_nonempty_target_label_files,4003,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP directory,2026-12-20,VERIFIED,"Human-reviewed, deduplication reported, no independent census"
+H4,pothole_instances,7217,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,pothole_boxes,7217,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,negative_images_reported,2000,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,train_images,4203,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,validation_images,900,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,test_images,900,https://www.nature.com/articles/s41597-026-07317-w,Paper,2026-12-20,HIGH CONFIDENCE,"Human-reviewed, deduplication reported, no independent census"
+H4,archive_bytes,12795844822,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,"Human-reviewed, deduplication reported, no independent census"
+H4,extracted_bytes_directory,13030534440,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP directory,2026-12-20,VERIFIED,"Human-reviewed, deduplication reported, no independent census"
+WET,total_reported_images,713,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,Paper,2026-12-20,HIGH CONFIDENCE,Reported positive set supported by 713 nonempty files
+WET,verified_image_entries,713,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Reported positive set supported by 713 nonempty files
+WET,pothole_positive_images,713,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,Paper,2026-12-20,HIGH CONFIDENCE,Reported positive set supported by 713 nonempty files
+WET,verified_nonempty_target_label_files,713,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Reported positive set supported by 713 nonempty files
+WET,pothole_instances,1157,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,Paper,2026-12-20,HIGH CONFIDENCE,Reported positive set supported by 713 nonempty files
+WET,pothole_boxes,1157,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,Paper,2026-12-20,HIGH CONFIDENCE,Reported positive set supported by 713 nonempty files
+WET,videos,2,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,Paper,2026-12-20,HIGH CONFIDENCE,Reported positive set supported by 713 nonempty files
+WET,archive_bytes,290505592,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,Reported positive set supported by 713 nonempty files
+WET,extracted_bytes_directory,290559593,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Reported positive set supported by 713 nonempty files
+RDD20,total_reported_images,26336,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD20,verified_image_entries,26336,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/7c8780cf-ee51-4880-96bc-3fbde24d1483/file_downloaded,File manifest,2026-12-20,VERIFIED,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD20,pothole_instances,5627,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD20,pothole_boxes,5627,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD20,train_images,21041,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD20,test_images,5295,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD20,archive_bytes,1472626254,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/0c2a01c2-b01d-41b4-908e-67fe5bfe7f91/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,"5,627 train D40 across three countries. India only 3,187 per RDD22 chart"
+RDD22,total_reported_images,47420,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,Only train boxes
+RDD22,pothole_instances,6544,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,Only train boxes
+RDD22,pothole_boxes,6544,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,Only train boxes
+RDD22,train_images,38385,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,Only train boxes
+RDD22,test_images,9035,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,Only train boxes
+RDD22,archive_bytes,13264172619,https://ndownloader.figshare.com/files/38030910,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,Only train boxes
+RDD18,total_reported_images,9053,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+RDD19,total_reported_images,13133,https://arxiv.org/pdf/2209.08538,Paper figure or difference,2026-12-20,MODERATE CONFIDENCE,13135 in 2008.13101 vs 13133 in 2209.08538
+IT,total_reported_images,2009,https://www.nature.com/articles/s41598-026-46679-4,Paper,2026-12-20,HIGH CONFIDENCE,"Paper totals, archive polygons"
+IT,verified_image_entries,2009,https://zenodo.org/api/records/17834373/files/archive.zip/content,ZIP directory,2026-12-20,VERIFIED,"Paper totals, archive polygons"
+IT,pothole_instances,1261,https://www.nature.com/articles/s41598-026-46679-4,Paper,2026-12-20,HIGH CONFIDENCE,"Paper totals, archive polygons"
+IT,archive_bytes,193459929,https://zenodo.org/api/records/17834373/files/archive.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,"Paper totals, archive polygons"
+IT,extracted_bytes_directory,193198949,https://zenodo.org/api/records/17834373/files/archive.zip/content,ZIP directory,2026-12-20,VERIFIED,"Paper totals, archive polygons"
+BN,verified_image_entries,70,https://api.github.com/repos/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset/git/trees/main?recursive=1,Git tree,2026-12-20,VERIFIED,"Image folder only, exclude map"
+COC,total_reported_images,2110,https://data.mendeley.com/datasets/snyyfknw56/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+COC,verified_image_entries,2110,https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+COC,negative_images_reported,325,https://data.mendeley.com/datasets/snyyfknw56/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+COC,annotated_video_frames,2110,https://data.mendeley.com/datasets/snyyfknw56/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+COC,archive_bytes,1590596178,https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+COC,extracted_bytes_directory,1603599119,https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+PDD,total_reported_images,2440,https://zenodo.org/api/records/8429208,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+PDD,verified_image_entries,2440,https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+PDD,archive_bytes,2122615013,https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+PDD,extracted_bytes_directory,2125481384,https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+UAV,total_reported_images,11024,https://data.mendeley.com/datasets/c6f2b7mx9t/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+UAV,verified_image_entries,11024,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+UAV,train_images,8306,https://data.mendeley.com/datasets/c6f2b7mx9t/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+UAV,validation_images,2012,https://data.mendeley.com/datasets/c6f2b7mx9t/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+UAV,test_images,706,https://data.mendeley.com/datasets/c6f2b7mx9t/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+UAV,archive_bytes,828059238,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+UAV,extracted_bytes_directory,822370006,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+RDV,total_reported_images,4845,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Paper record vs augmented ZIP
+RDV,verified_image_entries,4845,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Paper record vs augmented ZIP
+RDV,pothole_instances,3566,https://data.mendeley.com/datasets/ypm4h4z25c/3,Author record,2026-12-20,MODERATE CONFIDENCE,Paper record vs augmented ZIP
+RDV,pothole_boxes,3566,https://data.mendeley.com/datasets/ypm4h4z25c/3,Author record,2026-12-20,MODERATE CONFIDENCE,Paper record vs augmented ZIP
+RDV,train_images,3972,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Paper record vs augmented ZIP
+RDV,validation_images,584,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Paper record vs augmented ZIP
+RDV,test_images,289,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Paper record vs augmented ZIP
+RDV,archive_bytes,249674495,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,Paper record vs augmented ZIP
+RDV,extracted_bytes_directory,248490593,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Paper record vs augmented ZIP
+CRA,verified_image_entries,5059,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,ZIP directory,2026-12-20,VERIFIED,Image and label subtree only
+CRA,videos,65,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,ZIP directory,2026-12-20,VERIFIED,Image and label subtree only
+CRA,archive_bytes,1834460355,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,Image and label subtree only
+CRA,extracted_bytes_directory,1874772738,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,ZIP directory,2026-12-20,VERIFIED,Image and label subtree only
+PV,videos,619,https://data.mendeley.com/datasets/5bwfg4v4cd/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+PV,annotated_video_frames,29712,https://data.mendeley.com/datasets/5bwfg4v4cd/1,619 x 48 from record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+PV,archive_bytes,1025786813,https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+PV,extracted_bytes_directory,1123777021,https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+IS,total_reported_images,1000,https://zenodo.org/api/records/17194814,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+IS,verified_image_entries,1000,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+IS,pothole_positive_images,250,https://zenodo.org/api/records/17194814,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+IS,train_images,800,https://zenodo.org/api/records/17194814,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+IS,validation_images,100,https://zenodo.org/api/records/17194814,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+IS,test_images,100,https://zenodo.org/api/records/17194814,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+IS,archive_bytes,97916211,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+IS,extracted_bytes_directory,98716002,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+POZ,total_reported_images,99,https://zenodo.org/api/records/11473582,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+POZ,verified_image_entries,99,https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+POZ,archive_bytes,287404065,https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+POZ,extracted_bytes_directory,293502728,https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+sy,total_reported_images,11696,https://data.mendeley.com/datasets/sywswj7djj/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+sy,verified_image_entries,11696,https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+sy,archive_bytes,1704448333,https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+sy,extracted_bytes_directory,1725726711,https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,ZIP directory,2026-12-20,VERIFIED,UNKNOWN
+SPR,total_reported_images,3500,https://zenodo.org/api/records/22094315,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+SPR,archive_bytes,5180209197,https://zenodo.org/api/records/22094315/files/yolo.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+SSV,total_reported_images,9122,https://zenodo.org/api/records/11449977,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+SSV,archive_bytes,99052992,https://zenodo.org/api/records/11449977/files/s_256.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+SUD,archive_bytes,1220758837,https://zenodo.org/api/records/23528547/files/SUD_road.las/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+NP,total_reported_images,5000,https://zenodo.org/api/records/13334878,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+NP,pothole_positive_images,2500,https://zenodo.org/api/records/13334878,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+NP,negative_images_reported,2500,https://zenodo.org/api/records/13334878,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+NP,archive_bytes,493865092,https://zenodo.org/api/records/13334878/files/Normal%20pothole%20dataset.zip/content,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+G7,archive_bytes,218482910,https://data.mendeley.com/public-files/datasets/yb65trwbd8/files/cebc81ee-8f29-4ab0-95cd-188c35a090a7/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+IND,total_reported_images,38295,https://data.mendeley.com/datasets/jr3yv3wfhx/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+IND,archive_bytes,2546419031,https://data.mendeley.com/public-files/datasets/jr3yv3wfhx/files/5f4c7b2b-ca18-483c-8ecc-c73b256d0c03/file_downloaded,"Metadata size, checked against HEAD if available",2026-12-20,VERIFIED,UNKNOWN
+QR,total_reported_images,2966,https://data.mendeley.com/datasets/zndzygc3p3/2,Author record,2026-12-20,HIGH CONFIDENCE,Only road subset
+QR,pothole_positive_images,1004,https://data.mendeley.com/datasets/zndzygc3p3/2,Author record,2026-12-20,HIGH CONFIDENCE,Only road subset
+QR,negative_images_reported,1962,https://data.mendeley.com/datasets/zndzygc3p3/2,Author record,2026-12-20,HIGH CONFIDENCE,Only road subset
+BP,total_reported_images,50,https://data.mendeley.com/datasets/rgymy6dwdd/1,Author record,2026-12-20,HIGH CONFIDENCE,No count of empty labels
+MOR,total_reported_images,77,https://data.mendeley.com/datasets/cvpyh24mhk/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+MOR,pothole_positive_images,77,https://data.mendeley.com/datasets/cvpyh24mhk/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+MOR,train_images,54,https://data.mendeley.com/datasets/cvpyh24mhk/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+MOR,validation_images,8,https://data.mendeley.com/datasets/cvpyh24mhk/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+MOR,test_images,15,https://data.mendeley.com/datasets/cvpyh24mhk/1,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+SCO,total_reported_images,3427,https://zenodo.org/api/records/14583718,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+SCO,pothole_instances,1069,https://zenodo.org/api/records/14583718,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+SCO,pothole_boxes,1069,https://zenodo.org/api/records/14583718,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+P600,total_reported_images,600,https://github.com/large-road-damage-datalake/pothole600-segmentation,Derived package,2026-12-20,MODERATE CONFIDENCE,Count from independent package
+UDT,total_reported_images,1000,https://arxiv.org/abs/2304.08842,Paper,2026-12-20,HIGH CONFIDENCE,"Mask instances, no box credit"
+UDT,pothole_instances,1462,https://www.researchgate.net/publication/377204267_UDTIRI_An_Online_Open-Source_Intelligent_Road_Inspection_Benchmark_Suite,Indexed chart and sum,2026-12-20,MODERATE CONFIDENCE,"Mask instances, no box credit"
+UDT,train_images,600,https://www.researchgate.net/publication/377204267_UDTIRI_An_Online_Open-Source_Intelligent_Road_Inspection_Benchmark_Suite,Indexed chart and sum,2026-12-20,MODERATE CONFIDENCE,"Mask instances, no box credit"
+UDT,validation_images,100,https://www.researchgate.net/publication/377204267_UDTIRI_An_Online_Open-Source_Intelligent_Road_Inspection_Benchmark_Suite,Indexed chart and sum,2026-12-20,MODERATE CONFIDENCE,"Mask instances, no box credit"
+UDT,test_images,300,https://www.researchgate.net/publication/377204267_UDTIRI_An_Online_Open-Source_Intelligent_Road_Inspection_Benchmark_Suite,Indexed chart and sum,2026-12-20,MODERATE CONFIDENCE,"Mask instances, no box credit"
+UAPD,total_reported_images,3151,https://github.com/tantantetetao/UAPD-Pavement-Distress-Dataset,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+NPD,total_reported_images,3831,https://www.mdpi.com/2079-9292/13/19/3790,Paper,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GAP,total_reported_images,2468,https://www.tu-ilmenau.de/neurob/data-sets-code/german-asphalt-pavement-distress-dataset-gaps,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GAP,train_images,1417,https://www.tu-ilmenau.de/neurob/data-sets-code/german-asphalt-pavement-distress-dataset-gaps,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GAP,validation_images,51,https://www.tu-ilmenau.de/neurob/data-sets-code/german-asphalt-pavement-distress-dataset-gaps,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GAP,test_images,500,https://www.tu-ilmenau.de/neurob/data-sets-code/german-asphalt-pavement-distress-dataset-gaps,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+PB,total_reported_images,20124,https://huggingface.co/datasets/muqinglinq/PaveBench,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GEN,total_reported_images,2682,https://huggingface.co/datasets/STAM/genova-road-damage,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GEN,pothole_instances,38,https://huggingface.co/datasets/STAM/genova-road-damage,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GEN,pothole_boxes,38,https://huggingface.co/datasets/STAM/genova-road-damage,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GEN,videos,2,https://huggingface.co/datasets/STAM/genova-road-damage,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GEN,annotated_video_frames,2682,https://huggingface.co/datasets/STAM/genova-road-damage,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+GEN,test_images,534,https://huggingface.co/datasets/STAM/genova-road-damage,Author record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+HRP,total_reported_images,6003,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,pothole_positive_images,4003,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,pothole_instances,7217,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,pothole_boxes,7217,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,negative_images_reported,2000,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,train_images,4203,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,validation_images,900,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+HRP,test_images,900,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+UNI,total_reported_images,30186,https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+UNI,pothole_instances,12784,https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+UNI,pothole_boxes,12784,https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+UNI,train_images,25677,https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+UNI,validation_images,4509,https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset,Platform record,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+KA,platform_bytes,204818065,https://www.kaggle.com/api/v1/datasets/view/atulyakumar98/pothole-detection-dataset,Platform record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+KS,platform_bytes,153024306,https://www.kaggle.com/api/v1/datasets/view/sachinpatel21/pothole-image-dataset,Platform record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+KX,platform_bytes,48447600,https://www.kaggle.com/api/v1/datasets/view/chitholian/annotated-potholes-dataset,Platform record,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+RF1,total_reported_images,9641,https://universe.roboflow.com/pothole-project-pfnji/bmc-z3tjq,Indexed project page,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+RF2,total_reported_images,413,https://universe.roboflow.com/potholesdata/all-pothole,Indexed project page,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+RI,total_reported_images,174,https://universe.roboflow.com/project-iqlva/indian-potholes,Indexed project page,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+RN,total_reported_images,264,https://universe.roboflow.com/potholesdata/night-pothole,Indexed project page,2026-12-20,MODERATE CONFIDENCE,UNKNOWN
+IRD,total_reported_images,1200,https://github.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset,Author record,2026-12-20,MODERATE CONFIDENCE,Readme counts vs 1049 available files
+IRD,verified_image_entries,1049,https://api.github.com/repos/ahs695/Indian-Road-Damage-Infrastructure-Dataset/git/trees/main?recursive=1,Git tree,2026-12-20,VERIFIED,Readme counts vs 1049 available files
+IRD,pothole_positive_images,200,https://github.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset,Author record,2026-12-20,MODERATE CONFIDENCE,Readme counts vs 1049 available files
+IRD,train_images,840,https://github.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset,Author record,2026-12-20,MODERATE CONFIDENCE,Readme counts vs 1049 available files
+IRD,validation_images,180,https://github.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset,Author record,2026-12-20,MODERATE CONFIDENCE,Readme counts vs 1049 available files
+IRD,test_images,180,https://github.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset,Author record,2026-12-20,MODERATE CONFIDENCE,Readme counts vs 1049 available files
+IDD,total_reported_images,10004,https://arxiv.org/abs/1811.10200,Paper,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+TD,total_reported_images,7088,https://arxiv.org/abs/2501.14302,Paper,2026-12-20,HIGH CONFIDENCE,UNKNOWN
+RDD20,India XML,7706,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/7c8780cf-ee51-4880-96bc-3fbde24d1483/file_downloaded,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+RDD20,India D40,3187,https://arxiv.org/pdf/2209.08538,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+RDD22,India D40,3187,https://arxiv.org/pdf/2209.08538,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+RDD19,alternative total,13135,https://arxiv.org/pdf/2008.13101,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+H4,positive source clips,170,https://www.nature.com/articles/s41597-026-07317-w,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+BN,physical targets,18,https://github.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+H4,train nonempty files,2803,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+WET,paper total,1157,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+RDD18,mixed D40,409,https://arxiv.org/pdf/2209.08538,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+RDD19,mixed D40,2798,https://arxiv.org/pdf/2209.08538,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+RDD22,train labels,55007,https://arxiv.org/pdf/2209.08538,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+IRD,pothole folder,200,https://api.github.com/repos/ahs695/Indian-Road-Damage-Infrastructure-Dataset/git/trees/main?recursive=1,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+PDD,all labels,11158,https://zenodo.org/api/records/8429208,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+sy,pit labels,1412,https://data.mendeley.com/datasets/sywswj7djj/1,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+IW,frame lower threshold,over 7000,https://arxiv.org/abs/2510.16375,Primary record or manifest,2026-12-20,HIGH CONFIDENCE,"Scope per metric, see 04"
+H4,train nonempty TXT count,2803,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP directory,2026-12-20,VERIFIED,Nonempty labels only
+H4,valid nonempty TXT count,600,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP directory,2026-12-20,VERIFIED,Nonempty labels only
+H4,test nonempty TXT count,600,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP directory,2026-12-20,VERIFIED,Nonempty labels only
+UAV,prefix groups across splits,523,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,ZIP directory,2026-12-20,VERIFIED,"Collision warning only, not duplicate count"
+IS,prefix groups across splits,43,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,ZIP directory,2026-12-20,VERIFIED,"Collision warning only, not duplicate count"
+RDV,prefix groups across splits,0,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,"Collision warning only, not duplicate count"
+CRA,prefix groups across splits,0,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,ZIP directory,2026-12-20,VERIFIED,"Collision warning only, not duplicate count"
+H4,training boxes per export,5259,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,Derivative record,2026-12-20,MODERATE CONFIDENCE,"Clipping reported, match with v1.01 pending"
+PV,RGB clips checked,619,https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,ZIP directory,2026-12-20,VERIFIED,Mask MP4 count also 619
+RDD22,India train images,7706,https://arxiv.org/pdf/2209.08538,Paper figure,2026-12-20,HIGH CONFIDENCE,Shared RDD pool
+RDD20,India total JPG,9665,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/7c8780cf-ee51-4880-96bc-3fbde24d1483/file_downloaded,File manifest,2026-12-20,VERIFIED,Includes unlabeled test
+H4,ZIP entries by extension,"{'.jpg': 6003, '.json': 3, '.txt': 6003}",https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+IT,ZIP entries by extension,"{'.jpg': 2009, '.txt': 2009}",https://zenodo.org/api/records/17834373/files/archive.zip/content,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+WET,ZIP entries by extension,"{'.jpg': 713, '.xml': 713, '.txt': 714, '.mp4': 2}",https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+PDD,ZIP entries by extension,"{'.jpg': 2440, '.xml': 2440, '.txt': 5}",https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+COC,ZIP entries by extension,"{'.jpg': 2110, '.json': 2}",https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+UAV,ZIP entries by extension,"{'.jpg': 11024, '.txt': 11026}",https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+RDV,ZIP entries by extension,"{'.jpg': 4845, '.json': 3, '.txt': 2}",https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+PV,ZIP entries by extension,{'.mp4': 1242},https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+CRA,ZIP entries by extension,"{'.jpg': 5070, '.txt': 5059, '.mp4': 65}",https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+IS,ZIP entries by extension,"{'.jpg': 1000, '.txt': 1002}",https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+POZ,ZIP entries by extension,"{'.jpg': 99, '.xml': 16, '.json': 1, '.txt': 99}",https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"
+sy,ZIP entries by extension,"{'.jpg': 11696, '.txt': 11696}",https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,ZIP manifest,2026-12-20,VERIFIED,"Includes ancillary files, see 05"

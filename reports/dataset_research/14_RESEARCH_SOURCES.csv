@@ -1,0 +1,117 @@
+dataset_id,source_type,url,tier,verification_date,confidence,evidence
+H4,Author record,https://zenodo.org/api/records/21941931,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+H4,Paper,https://www.nature.com/articles/s41597-026-07317-w,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+H4,File check,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+WET,Author record,https://data.mendeley.com/datasets/tp95cdvgm8/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+WET,Paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC10197008/,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+WET,File index,https://data.mendeley.com/public-api/datasets/tp95cdvgm8/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+WET,File check,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+RDD20,Author record,https://data.mendeley.com/datasets/5ty2wb6gvg/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+RDD20,Paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC8166755/,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+RDD20,Paper,https://arxiv.org/pdf/2209.08538,1,2026-12-20,HIGH CONFIDENCE,"Figures 1 to 4, class totals and genealogy"
+RDD20,Paper,https://arxiv.org/pdf/2008.13101,1,2026-12-20,HIGH CONFIDENCE,"Japan expansion, Indian acquisition, ambiguous D40"
+RDD20,Author record,https://github.com/sekilab/RoadDamageDetector,1,2026-12-20,HIGH CONFIDENCE,Project structure and image license wording
+RDD20,File manifest,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/7c8780cf-ee51-4880-96bc-3fbde24d1483/file_downloaded,1,2026-12-20,VERIFIED,Count by country and file type
+RDD20,File index,https://data.mendeley.com/public-api/datasets/5ty2wb6gvg/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+RDD20,File check,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/0c2a01c2-b01d-41b4-908e-67fe5bfe7f91/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+RDD22,Author record,https://api.figshare.com/v2/articles/21431547,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+RDD22,Paper,https://arxiv.org/pdf/2209.08538,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+RDD22,Author record,https://github.com/sekilab/RoadDamageDetector,1,2026-12-20,HIGH CONFIDENCE,Project structure and image license wording
+RDD22,Challenge,https://orddc2024.sekilab.global/data/,1,2026-12-20,HIGH CONFIDENCE,ORDDC references same release
+RDD22,File check,https://ndownloader.figshare.com/files/38030910,2,2026-12-20,VERIFIED,HEAD 403 landing or unavailable
+RDD18,Author record,https://github.com/sekilab/RoadDamageDetector,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+RDD18,Paper,https://arxiv.org/pdf/1801.09454,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+RDD18,Paper,https://arxiv.org/pdf/2209.08538,1,2026-12-20,HIGH CONFIDENCE,"Figures 1 to 4, class totals and genealogy"
+RDD18,File check,https://mycityreport.s3-ap-northeast-1.amazonaws.com/02_RoadDamageDataset/public_data/Japan/CACAIE2018/RoadDamageDataset.tar.gz,2,2026-12-20,VERIFIED,HEAD 403 landing or unavailable
+RDD19,Paper,https://arxiv.org/pdf/2209.08538,1,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+RDD19,Paper,https://arxiv.org/pdf/2008.13101,1,2026-12-20,HIGH CONFIDENCE,"Japan expansion, Indian acquisition, ambiguous D40"
+IT,Author record,https://zenodo.org/api/records/17834373,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+IT,Paper,https://www.nature.com/articles/s41598-026-46679-4,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+IT,File check,https://zenodo.org/api/records/17834373/files/archive.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+BN,Author record,https://github.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+BN,Tree,https://api.github.com/repos/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset/git/trees/main?recursive=1,1,2026-12-20,VERIFIED,GitHub tree count excluding route map
+BN,License,https://raw.githubusercontent.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset/main/LICENSE,1,2026-12-20,VERIFIED,Specific dataset file
+COC,Author record,https://data.mendeley.com/datasets/snyyfknw56/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+COC,File index,https://data.mendeley.com/public-api/datasets/snyyfknw56/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+COC,File check,https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+PDD,Author record,https://zenodo.org/api/records/8429208,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+PDD,Paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC10630617/,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+PDD,File check,https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+UAV,Author record,https://data.mendeley.com/datasets/c6f2b7mx9t/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+UAV,File index,https://data.mendeley.com/public-api/datasets/c6f2b7mx9t/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+UAV,File check,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+RDV,Author record,https://data.mendeley.com/datasets/ypm4h4z25c/3,1,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+RDV,File index,https://data.mendeley.com/public-api/datasets/ypm4h4z25c/files?folder_id=root&version=3,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+RDV,File check,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+CRA,Author record,https://zenodo.org/api/records/13832363,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+CRA,File check,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+PV,Author record,https://data.mendeley.com/datasets/5bwfg4v4cd/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+PV,File index,https://data.mendeley.com/public-api/datasets/5bwfg4v4cd/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+PV,File check,https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+IS,Author record,https://zenodo.org/api/records/17194814,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+IS,File check,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+POZ,Author record,https://zenodo.org/api/records/11473582,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+POZ,File check,https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+sy,Author record,https://data.mendeley.com/datasets/sywswj7djj/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+sy,File index,https://data.mendeley.com/public-api/datasets/sywswj7djj/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+sy,File check,https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match + HTTP 206 ZIP index
+SPR,Author record,https://zenodo.org/api/records/22094315,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+SPR,File check,https://zenodo.org/api/records/22094315/files/yolo.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+SSV,Author record,https://zenodo.org/api/records/11449977,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+SSV,File check,https://zenodo.org/api/records/11449977/files/s_256.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+SUD,Author record,https://zenodo.org/api/records/23528547,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+SUD,File check,https://zenodo.org/api/records/23528547/files/SUD_road.las/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+NP,Author record,https://zenodo.org/api/records/13334878,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+NP,File check,https://zenodo.org/api/records/13334878/files/Normal%20pothole%20dataset.zip/content,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+G7,Author record,https://data.mendeley.com/datasets/yb65trwbd8/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+G7,File index,https://data.mendeley.com/public-api/datasets/yb65trwbd8/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+G7,File check,https://data.mendeley.com/public-files/datasets/yb65trwbd8/files/cebc81ee-8f29-4ab0-95cd-188c35a090a7/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+IND,Author record,https://data.mendeley.com/datasets/jr3yv3wfhx/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+IND,File index,https://data.mendeley.com/public-api/datasets/jr3yv3wfhx/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+IND,File check,https://data.mendeley.com/public-files/datasets/jr3yv3wfhx/files/5f4c7b2b-ca18-483c-8ecc-c73b256d0c03/file_downloaded,2,2026-12-20,VERIFIED,HEAD 200 binary and size match
+QR,Author record,https://data.mendeley.com/datasets/zndzygc3p3/2,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+QR,File index,https://data.mendeley.com/public-api/datasets/zndzygc3p3/files?folder_id=root&version=2,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+BP,Author record,https://data.mendeley.com/datasets/rgymy6dwdd/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+BP,File index,https://data.mendeley.com/public-api/datasets/rgymy6dwdd/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+MOR,Author record,https://data.mendeley.com/datasets/cvpyh24mhk/1,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+MOR,File index,https://data.mendeley.com/public-api/datasets/cvpyh24mhk/files?folder_id=root&version=1,2,2026-12-20,VERIFIED,"Root listing, empty does not exclude folders"
+NR,Author record,https://data.mendeley.com/datasets/27c8pwsd6v/5,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+CAM,Author record,https://zenodo.org/api/records/18704114,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+SCO,Author record,https://zenodo.org/api/records/14583718,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+GIS,Author record,https://zenodo.org/api/records/22647917,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+P600,Author record,https://sites.google.com/view/pothole-600/dataset,1,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+P600,Derivative record,https://github.com/large-road-damage-datalake/pothole600-segmentation,3,2026-12-20,MODERATE CONFIDENCE,600 paired masks
+P600,File check,https://drive.google.com/file/d/1c5fl0ktFnF4LBP0CDZD76_4ec_bg78Cz/view?usp=sharing,2,2026-12-20,VERIFIED,HEAD 200 landing or unavailable
+UDT,Paper,https://arxiv.org/abs/2304.08842,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+UDT,Paper copy,https://www.researchgate.net/publication/377204267_UDTIRI_An_Online_Open-Source_Intelligent_Road_Inspection_Benchmark_Suite,1,2026-12-20,MODERATE CONFIDENCE,Indexed chart with split totals
+UAPD,Author record,https://github.com/tantantetetao/UAPD-Pavement-Distress-Dataset,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+UAPD,Paper citation only,https://doi.org/10.1016/j.autcon.2021.103991,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+UAPD,File check,https://drive.google.com/file/d/1yQ0GMXFwwM5qdYY_5HzJBQqqjNtWJxEc/view?usp=sharing,2,2026-12-20,VERIFIED,HEAD 200 landing or unavailable
+NPD,Author record,https://github.com/hhaozhang/NPD,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+NPD,Paper,https://www.mdpi.com/2079-9292/13/19/3790,1,2026-12-20,HIGH CONFIDENCE,"Study methods, quantity or abstract. NPD via indexed text. UAPD citation only."
+NPD,File check,https://drive.google.com/file/d/1F7IBMEwf25ZVgJC2RrqbCbiuZM-wc1f0/view?usp=sharing,2,2026-12-20,VERIFIED,HEAD 404 landing or unavailable
+GAP,Author record,https://www.tu-ilmenau.de/neurob/data-sets-code/german-asphalt-pavement-distress-dataset-gaps,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+PB,Author record,https://huggingface.co/datasets/muqinglinq/PaveBench,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+GEN,Author record,https://huggingface.co/datasets/STAM/genova-road-damage,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+HRP,Platform record,https://huggingface.co/datasets/ashmeera/hrp4k-yolo,2,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+UNI,Platform record,https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset,2,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+KA,Platform record,https://www.kaggle.com/api/v1/datasets/view/atulyakumar98/pothole-detection-dataset,2,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+KS,Platform record,https://www.kaggle.com/api/v1/datasets/view/sachinpatel21/pothole-image-dataset,2,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+KX,Platform record,https://www.kaggle.com/api/v1/datasets/view/chitholian/annotated-potholes-dataset,2,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+RF1,Indexed project page,https://universe.roboflow.com/pothole-project-pfnji/bmc-z3tjq,2,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+RF2,Indexed project page,https://universe.roboflow.com/potholesdata/all-pothole,2,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+RI,Indexed project page,https://universe.roboflow.com/project-iqlva/indian-potholes,2,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+RN,Indexed project page,https://universe.roboflow.com/potholesdata/night-pothole,2,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+IRD,Author record,https://github.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset,1,2026-12-20,MODERATE CONFIDENCE,"Identity, release description and terms where present"
+IRD,Tree,https://api.github.com/repos/ahs695/Indian-Road-Damage-Infrastructure-Dataset/git/trees/main?recursive=1,1,2026-12-20,VERIFIED,GitHub tree count excluding route map
+IRD,License,https://raw.githubusercontent.com/ahs695/Indian-Road-Damage-Infrastructure-Dataset/main/LICENSE,1,2026-12-20,VERIFIED,Specific dataset file
+IDD,Paper,https://arxiv.org/abs/1811.10200,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+IW,Paper,https://arxiv.org/abs/2510.16375,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+IW,Project,https://github.com/smlab-niser/iWatchRoad,1,2026-12-20,HIGH CONFIDENCE,Project code page only
+TD,Paper,https://arxiv.org/abs/2501.14302,1,2026-12-20,HIGH CONFIDENCE,"Identity, release description and terms where present"
+ALL,License,https://creativecommons.org/licenses/by/4.0/,1,2026-12-20,HIGH CONFIDENCE,Rights summary
+ALL,License,https://creativecommons.org/licenses/by-nc/3.0/,1,2026-12-20,HIGH CONFIDENCE,Rights summary
+ALL,License,https://creativecommons.org/licenses/by-sa/4.0/,1,2026-12-20,HIGH CONFIDENCE,Rights summary
+ALL,License,https://creativecommons.org/licenses/by-nc-sa/4.0/,1,2026-12-20,HIGH CONFIDENCE,Rights summary
+KX,License,https://opendatacommons.org/licenses/odbl/1-0/,1,2026-12-20,HIGH CONFIDENCE,"Database terms reference, applicability must be checked"
+RDD22,File check,https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_India.zip,2,2026-12-20,VERIFIED,India HEAD 403

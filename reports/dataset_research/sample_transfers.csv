@@ -1,0 +1,45 @@
+id,purpose,url,byte_range,http_status,bytes,verified_on
+IT,zip footer,https://zenodo.org/api/records/17834373/files/archive.zip/content,193459673-193459928,206,256,2026-12-20
+H4,zip footer,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,12795844566-12795844821,206,256,2026-12-20
+WET,zip footer,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,290505336-290505591,206,256,2026-12-20
+IT,directory metadata,https://zenodo.org/api/records/17834373/files/archive.zip/content,193016761-193459906,206,443146,2026-12-20
+WET,directory metadata,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,290366354-290505569,206,139216,2026-12-20
+H4,directory metadata,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,12794474364-12795844723,206,1370360,2026-12-20
+COC,zip footer,https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,1590595922-1590596177,206,256,2026-12-20
+PV,zip footer,https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,1025786557-1025786812,206,256,2026-12-20
+RDV,zip footer,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,249674239-249674494,206,256,2026-12-20
+PV,directory metadata,https://data.mendeley.com/public-files/datasets/5bwfg4v4cd/files/3ca42bc8-8852-47ae-adb6-c1df78e6277e/file_downloaded,1025647339-1025786790,206,139452,2026-12-20
+COC,directory metadata,https://data.mendeley.com/public-files/datasets/snyyfknw56/files/c4a886de-ebd2-4ddb-912d-8c813ac63d13/file_downloaded,1590386557-1590596155,206,209599,2026-12-20
+PDD,zip footer,https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,2122614757-2122615012,206,256,2026-12-20
+UAV,zip footer,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,828058982-828059237,206,256,2026-12-20
+PDD,directory metadata,https://zenodo.org/api/records/8429208/files/UAV-PDD2023.zip/content,2122042176-2122614990,206,572815,2026-12-20
+IS,zip footer,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,97915955-97916210,206,256,2026-12-20
+RDV,directory metadata,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,248956355-249674472,206,718118,2026-12-20
+IS,directory metadata,https://zenodo.org/api/records/17194814/files/RoadDefects-ISeg.zip/content,97655611-97916188,206,260578,2026-12-20
+CRA,zip footer,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,1834460099-1834460354,206,256,2026-12-20
+POZ,zip footer,https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,287403809-287404064,206,256,2026-12-20
+UAV,directory metadata,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,824431395-828059215,206,3627821,2026-12-20
+POZ,directory metadata,https://zenodo.org/api/records/11473582/files/road_damage_detection_data.zip/content,287375786-287404042,206,28257,2026-12-20
+sy,zip footer,https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,1704448077-1704448332,206,256,2026-12-20
+CRA,directory metadata,https://zenodo.org/api/records/13832363/files/Road_Anomaly_Dataset.zip/content,1832541653-1834460332,206,1918680,2026-12-20
+sy,directory metadata,https://data.mendeley.com/public-files/datasets/sywswj7djj/files/518cfb67-17f4-44a9-92a4-6d9d64cf8b83/file_downloaded,1701600839-1704448310,206,2847472,2026-12-20
+H4,ZIP64 extended offsets and lengths,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,12794474364-12795844723,206,1370360,2026-12-20
+IT,ZIP64 extended offsets and lengths,https://zenodo.org/api/records/17834373/files/archive.zip/content,193016761-193459906,206,443146,2026-12-20
+WET,IMG/Pothole-002.jpg,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,70289-245146,206,174858,2026-12-20
+WET,IMG/Pothole-001.jpg,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,0-70288,206,70289,2026-12-20
+WET,TXT/Pothole-002.txt,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,100160720-100160803,206,84,2026-12-20
+WET,TXT/Pothole-001.txt,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,100160636-100160719,206,84,2026-12-20
+WET,XML/Pothole-002.xml,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,100228144-100228439,206,296,2026-12-20
+H4,HRP4K/train/images/1.jpg,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,8325931046-8328495998,206,2564953,2026-12-20
+WET,XML/Pothole-001.xml,https://data.mendeley.com/public-files/datasets/tp95cdvgm8/files/6eb812d0-cf9b-46ec-bcd7-6d9fe1b8d768/file_downloaded,100227846-100228143,206,298,2026-12-20
+H4,HRP4K/train/labels/1.txt,https://zenodo.org/api/records/21941931/files/HRP4K.zip/content,10927191078-10927191216,206,139,2026-12-20
+IT,data/images/20250216_164325.jpg,https://zenodo.org/api/records/17834373/files/archive.zip/content,0-125720,206,125721,2026-12-20
+BN,images/20260530_230110_jpg.rf.c333d711d6a5e63ca8077f47d35b50fe.jpg,https://raw.githubusercontent.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset/800cc335276bfe4ba6dc939d96ab01dad32ace24/images/20260530_230110_jpg.rf.c333d711d6a5e63ca8077f47d35b50fe.jpg,single,200,1632371,2026-12-20
+IT,data/labels/20250216_164325.txt,https://zenodo.org/api/records/17834373/files/archive.zip/content,192690330-192690609,206,280,2026-12-20
+BN,labels/20260530_230110_jpg.rf.c333d711d6a5e63ca8077f47d35b50fe.txt,https://raw.githubusercontent.com/Bumbii12/Bengkulu-Nighttime-Pothole-Dataset/800cc335276bfe4ba6dc939d96ab01dad32ace24/labels/20260530_230110_jpg.rf.c333d711d6a5e63ca8077f47d35b50fe.txt,single,200,145,2026-12-20
+RDV,README.dataset.txt,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,0-225,206,226,2026-12-20
+RDV,README.roboflow.txt,https://data.mendeley.com/public-files/datasets/ypm4h4z25c/files/9181ea60-13dc-498a-b806-1a95629f000e/file_downloaded,223-1355,206,1133,2026-12-20
+UAV,README.dataset.txt,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,0-180,206,181,2026-12-20
+UAV,README.roboflow.txt,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,178-779,206,602,2026-12-20
+UAV,export metadata and class map,https://data.mendeley.com/public-files/datasets/c6f2b7mx9t/files/b7b5cc14-18ca-411a-8dd1-2313fe95df04/file_downloaded,0-1130,206,1131,2026-12-20
+RDD20,FileStructure.txt manifest,https://data.mendeley.com/public-files/datasets/5ty2wb6gvg/files/7c8780cf-ee51-4880-96bc-3fbde24d1483/file_downloaded,0-1696105,206,1696106,2026-12-20
