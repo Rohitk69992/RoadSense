@@ -1,0 +1,72 @@
+/* Reveal already measured bar shapes without interpolating the data or labels. */
+@keyframes grow-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.owner-chart .recharts-bar-rectangle {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: grow-bar var(--chart-duration) var(--curve) both;
+}
+.owner-grid.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.owner-grid > :first-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1280px) {
+  .owner-grid.stack {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.owner-build > .panel {
+  animation: assemble var(--long) var(--curve) both;
+}
+.owner-build > .panel + .panel {
+  animation-delay: 120ms;
+}
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.93rem;
+}
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 15px;
+  min-width: 130px;
+  padding-inline: 10px;
+  vertical-align: top;
+}
+th {
+  text-transform: capitalize;
+  background: var(--dim);
+}
+th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 130px;
+}
+.highlight {
+  background: var(--tint);
+}
