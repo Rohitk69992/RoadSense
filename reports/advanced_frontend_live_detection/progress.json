@@ -1,0 +1,60 @@
+{
+  "project": "RoadSense — Advanced 3D Frontend, Real-Time Pothole Detection & Live Geospatial Intelligence",
+  "worktree": "C:/Users/rohit/.gemini/antigravity/worktrees/final_year_project/advanced_3d_frontend_roadsense",
+  "branch": "advanced_3d_frontend_roadsense",
+  "base_commit": "cfd91ca",
+  "reference_branch": "phase2-webapp (cfd91ca at C:/RoadSense-WebApp — untouched by this session)",
+  "main_ml_worktree": "C:/final_year_project (main at b52942a — READ ONLY, UNTOUCHED)",
+  "active_training_detected": {
+    "experiment_id": "EXP-002",
+    "architecture": "YOLO11x",
+    "observed_epoch_progression": "23 -> 24",
+    "policy": "UNTOUCHED; backend runs CPU-only via .venv_backend"
+  },
+  "current_phase": "Complete (awaiting user review & manual webcam/GPS check; no commit/push performed)",
+  "completed_phases": [
+    "Phase A — Repository inspection",
+    "Phase B — Design system",
+    "Phase C — Genuine 3D and animation",
+    "Phase D — Live Detection frontend",
+    "Phase E — Backend inference",
+    "Phase F — Tracking and GPS",
+    "Phase G — Mapping and persistence",
+    "Phase H — Integration",
+    "Phase I — Optimization",
+    "Phase J — Validation and security"
+  ],
+  "pending_phases": [],
+  "dependency_changes": {
+    "frontend_added": [
+      "three@0.188.0",
+      "@react-three/fiber@9.8.2",
+      "@react-three/drei@10.7.9",
+      "gsap@3.15.1",
+      "maplibre-gl@6.23.0",
+      "@fontsource-variable/space-grotesk@5.3.1",
+      "@fontsource/ibm-plex-mono@5.3.2",
+      "@types/three@0.187.0 (dev)"
+    ],
+    "backend_venv": ".venv_backend (Python 3.11.9, torch 2.16.0+cpu, ultralytics 8.4.251, fastapi 0.168.3, uvicorn 0.58.0, websockets 17.4, sqlalchemy 2.1.10, scipy 1.17.1, pytest 9.2.0)"
+  },
+  "test_results": {
+    "backend_pytest": "6 passed in 25.06s",
+    "frontend_typecheck": "PASS (exit 0)",
+    "frontend_lint": "PASS (exit 0)",
+    "frontend_build": "PASS (2.33s, Public artifact audit passed for 68 files)",
+    "frontend_vitest": "4/4 files, 30/30 tests passed",
+    "playwright_e2e_dev": "15/15 passed (1.9m)",
+    "playwright_e2e_preview": "15/15 passed (2.0m)",
+    "gitleaks_history": "0 leaks (10 commits)",
+    "gitleaks_backend": "0 leaks",
+    "gitleaks_frontend_src": "0 leaks",
+    "npm_audit_prod": "0 vulnerabilities"
+  },
+  "known_failures": [],
+  "manual_verification_required": [
+    "Physical webcam capture via browser permission prompt on /live",
+    "Outdoor mobile GPS watchPosition accuracy and route tracking",
+    "CUDA GPU inference mode after EXP-002 training finishes and releases VRAM"
+  ]
+}

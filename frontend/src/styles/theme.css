@@ -1,51 +1,76 @@
 @import 'tailwindcss' source('../');
 @import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, 'Liberation Mono', monospace;
 }
 :root {
-  --black: #080808;
+  /* Core Monochromatic Scale */
+  --black: #060606;
+  --carbon: #0d0d0d;
+  --graphite: #161616;
+  --charcoal: #242424;
+  --night-line: #313131;
+  --night-dim: #1d1d1d;
+  --grey-type: #9a9a95;
+  --steel: #c2c2bd;
+  --silver: #d4d4cf;
+  --paper: #f4f4f1;
   --white: #fafaf8;
-  --paper: #f5f5f2;
-  --steel: #bcbcbc;
-  --graphite: #181818;
-  --night-line: #353535;
-  --night-dim: #222;
-  --grey-type: #a5a5a5;
-  --grid-line: #ffffff0d;
-  --shade-solid: #080808f7;
-  --shade-dense: #080808e8;
-  --shade-middle: #080808bc;
-  --shade-foot: #080808df;
-  --shade-mobile: #080808d9;
-  --stroke-on-dark: #666;
-  --inverse-hover: #ddd;
-  --stroke-control: #626262;
-  --print-muted: #51514f;
-  --print-line: #ccc;
-  --print-dim: #e6e6e4;
-  --print-fill: #6a6a68;
-  --beam: #ffffff23;
+  --pure-white: #ffffff;
+
+  /* Atmospheric / Overlay Tokens */
+  --grid-line: #ffffff0e;
+  --shade-solid: #060606f7;
+  --shade-dense: #060606e6;
+  --shade-middle: #060606b8;
+  --shade-foot: #060606e2;
+  --shade-mobile: #060606dc;
+  --stroke-on-dark: #5e5e5a;
+  --inverse-hover: #deded9;
+  --stroke-control: #5c5c58;
+  --print-muted: #4f4f4b;
+  --print-line: #cbcbc6;
+  --print-dim: #e7e7e3;
+  --print-fill: #696964;
+  --beam: #ffffff26;
+
+  /* Light Theme Surface Tokens */
   --page: var(--paper);
-  --ink: #121212;
-  --surface: #fff;
-  --muted: #565653;
-  --line: #cdcdca;
-  --dim: #eaeae7;
-  --tint: #e2e2df;
-  --rule: #777773;
-  --danger: #972032;
+  --ink: #101010;
+  --surface: #fcfcfa;
+  --elevated: #ffffff;
+  --muted: #52524e;
+  --line: #cdcdc8;
+  --dim: #eaeae5;
+  --tint: #e1e1dc;
+  --rule: #747470;
+
+  /* Restrained Semantic Tokens (genuine state only) */
+  --ok: #1d6b43;
+  --warn: #8c5a08;
+  --danger: #991f30;
+  --ok-soft: #1d6b4316;
+  --warn-soft: #8c5a0816;
+  --danger-soft: #991f3016;
+
   --focus: var(--ink);
   --accent: var(--ink);
-  --radius: 4px;
-  --gutter: clamp(20px, 5vw, 110px);
-  --gap: clamp(24px, 4vw, 72px);
+  --radius: 2px;
+  --gutter: clamp(18px, 4.5vw, 96px);
+  --gap: clamp(20px, 3.2vw, 60px);
   --unit: 8px;
-  --mono: ui-monospace, Consolas, 'Liberation Mono', monospace;
-  --display: clamp(2.6rem, 5.1vw, 6.4rem);
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, 'Liberation Mono', monospace;
+  --display-font: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --display: clamp(2.4rem, 4.8vw, 5.8rem);
   --curve: cubic-bezier(0.22, 1, 0.36, 1);
-  --short: 220ms;
+  --short: 200ms;
   --long: 760ms;
+  color-scheme: light;
   font: 14px/1.55 var(--font-sans);
   color: var(--ink);
   background: var(--page);
@@ -54,15 +79,21 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #0d0d0d;
-  --ink: #f5f5f3;
-  --muted: #b5b5b2;
-  --surface: #171717;
-  --line: #383838;
-  --dim: #1e1e1e;
-  --tint: #292929;
-  --danger: #ffa4ae;
-  --rule: #919191;
+  --page: #0b0b0b;
+  --ink: #f4f4f1;
+  --muted: #b1b1ac;
+  --surface: #141414;
+  --elevated: #1b1b1b;
+  --line: #313130;
+  --dim: #1c1c1c;
+  --tint: #272726;
+  --rule: #8d8d88;
+  --ok: #79d29c;
+  --warn: #eab963;
+  --danger: #ff9ea9;
+  --ok-soft: #79d29c1c;
+  --warn-soft: #eab9631c;
+  --danger-soft: #ff9ea91c;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -18,7 +18,7 @@ for (const entry of entries) {
   if (entry.isDirectory() && path === 'assets') continue
   if (
     !entry.isFile() ||
-    !/^(index\.html|assets\/mark-[\w-]+\.svg|assets\/[\w.-]+\.(js|css|woff2))$/.test(path)
+    !/^(index\.html|assets\/mark-[\w-]+\.svg|assets\/[\w.-]+\.(js|css|woff2?))$/.test(path)
   ) {
     throw Error('Unexpected public artifact')
   }

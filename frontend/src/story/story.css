@@ -6,6 +6,7 @@ html:has(.story) {
   min-height: 100svh;
   background: var(--black);
   color: var(--white);
+  overflow-x: clip;
 }
 .story {
   --enter: 1;
@@ -18,16 +19,30 @@ html:has(.story) {
   --dim: var(--night-dim);
   --grey: var(--grey-type);
   --grid: var(--grid-line);
-  --heading: clamp(3.6rem, 6.1vw, 9rem);
+  --heading: clamp(2.8rem, 5.2vw, 7.2rem);
   background: var(--black);
   color: var(--white);
+  overflow-x: clip;
+}
+.story h1,
+.story h2 {
+  font-family: var(--display-font);
 }
 .story .drawer {
   background: var(--black);
   color: var(--white);
+  border-left: 1px solid var(--night-line);
 }
+.drawer-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Opening Hero */
 .opening {
-  min-height: max(700px, 100svh);
+  min-height: max(720px, 100svh);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -35,6 +50,7 @@ html:has(.story) {
   overflow: hidden;
 }
 .scene,
+.surface-3d,
 .surface,
 .fallback,
 .scene:after {
@@ -54,28 +70,31 @@ html:has(.story) {
       90deg,
       var(--black) 1%,
       var(--shade-solid) 20%,
-      var(--shade-dense) 37%,
-      var(--shade-middle) 47%,
-      transparent 65%
+      var(--shade-dense) 38%,
+      var(--shade-middle) 50%,
+      transparent 72%
     ),
-    linear-gradient(0deg, var(--black) 1%, var(--shade-foot) 6%, transparent 19%);
+    linear-gradient(0deg, var(--black) 1%, var(--shade-foot) 7%, transparent 22%);
 }
 .scene canvas {
   opacity: 0;
+  transition: opacity 420ms var(--curve);
 }
 .scene canvas[data-ready] {
   opacity: 1;
 }
 .fallback {
-  width: 55%;
-  height: 95%;
-  left: 47%;
-  top: 12%;
-  opacity: 0.6;
+  width: 58%;
+  height: 92%;
+  left: 44%;
+  top: 10%;
+  opacity: 0.65;
 }
 .fallback .wipe {
   display: none;
 }
+
+/* Masthead */
 .mast,
 .mast nav,
 .how,
@@ -92,7 +111,7 @@ html:has(.story) {
   margin-inline: var(--gutter);
 }
 .mast {
-  padding-block: 24px;
+  padding-block: 22px;
   border-bottom: 1px solid var(--line);
   position: relative;
   animation: load var(--long) var(--curve);
@@ -101,15 +120,15 @@ html:has(.story) {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  gap: clamp(22px, 3vw, 50px);
+  gap: clamp(18px, 2.4vw, 40px);
 }
 .mast nav a,
 .how {
-  font-weight: 490;
+  font-weight: 500;
   color: var(--steel);
-  padding-block: 12px;
+  padding-block: 10px;
+  font-size: 0.94rem;
 }
-.mast nav a:first-child,
 .mast nav a:hover,
 .how:hover,
 .scene-foot > a:hover {
@@ -121,94 +140,84 @@ html:has(.story) {
 .launch {
   background: var(--white);
   color: var(--black);
-  gap: 24px;
+  gap: 20px;
   border-color: transparent;
-  transition: background var(--short);
+  transition: background var(--short), transform var(--short);
 }
 .mast .launch {
   background: transparent;
   color: var(--white);
   border-color: var(--stroke-on-dark);
-  gap: 16px;
-  padding: 11px 18px;
+  gap: 14px;
+  padding: 10px 18px;
 }
 .story .launch:hover {
   background: var(--inverse-hover);
   color: var(--black);
 }
+
+/* Hero Copy */
 .lead {
   margin: auto var(--gutter);
-  padding-block: 60px 82px;
-  max-width: 68%;
+  padding-block: 56px 76px;
+  max-width: 66%;
 }
 .lead .caption {
   gap: 14px;
-  letter-spacing: 0.145em;
+  letter-spacing: 0.14em;
   color: var(--steel);
   animation: load var(--long) var(--curve) both;
 }
 .stripes {
   display: inline-block;
-  width: 33px;
-  height: 12px;
+  width: 30px;
+  height: 11px;
   transform: skewX(-24deg);
   background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
 }
 .lead h1 {
-  font-size: clamp(4rem, 6.9vw, 10.8rem);
-  font-weight: 510;
-  letter-spacing: -0.066em;
-  line-height: 1.015;
-  margin: 32px 0 27px -0.055em;
+  font-size: clamp(3.6rem, 6.8vw, 9.6rem);
+  font-weight: 520;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  margin: 28px 0 24px -0.04em;
   animation: load var(--long) 0.08s var(--curve) both;
 }
 .lead h1 span {
   color: var(--grey);
 }
 .intro,
-.problem > p:last-child,
 .copy > p:not(.caption) {
-  font-size: clamp(1.15rem, 1.3vw, 1.55rem);
-  line-height: 1.6;
-  letter-spacing: -0.018em;
+  font-size: clamp(1.06rem, 1.2vw, 1.38rem);
+  line-height: 1.62;
+  letter-spacing: -0.012em;
   color: var(--muted);
-  max-width: 26em;
+  max-width: 32em;
 }
 .intro {
   animation: load var(--long) 0.16s var(--curve) both;
 }
 .lead .row {
-  gap: 32px;
-  margin-top: 36px;
+  gap: 28px;
+  margin-top: 34px;
   animation: load var(--long) 0.22s var(--curve) both;
 }
 .lead .launch {
-  padding: 17px 24px;
-  font-size: 1.08rem;
-  gap: 30px;
+  padding: 16px 24px;
+  font-size: 1rem;
+  gap: 24px;
 }
 .how {
-  gap: 12px;
+  gap: 8px;
   color: var(--white);
 }
-.how svg,
-.scene-foot > a svg {
-  transition: transform var(--short);
-}
-.how:hover svg,
-.scene-foot > a:hover svg {
-  transform: translateY(4px);
-}
 .scene-foot {
-  padding: 18px 0 32px;
+  padding: 16px 0 28px;
   gap: 16px;
 }
 .scene-foot > a {
-  gap: 14px;
+  gap: 12px;
   min-height: 44px;
-}
-.scene-foot > a svg {
-  width: 17px;
 }
 .studies {
   gap: 8px;
@@ -217,12 +226,13 @@ html:has(.story) {
   border: 1px solid var(--stroke-control);
 }
 .studies > span {
-  margin-right: 16px;
+  margin-right: 12px;
   letter-spacing: 0.08em;
 }
 .study-title {
   color: var(--grey);
 }
+
 @keyframes load {
   from {
     opacity: 0;
@@ -233,6 +243,8 @@ html:has(.story) {
     transform: none;
   }
 }
+
+/* Section 2 — Problem (Paper Light Contrast) */
 .problem,
 .product {
   --page: var(--paper);
@@ -243,25 +255,28 @@ html:has(.story) {
   position: relative;
   background: var(--paper);
   color: var(--ink);
-  padding: clamp(80px, 11vw, 190px) var(--gutter);
+  padding: clamp(72px, 10vw, 160px) var(--gutter);
   overflow: clip;
 }
-.problem h2,
-.copy h2,
-.product > div:first-child h2 {
-  font-weight: 500;
-  letter-spacing: -0.065em;
-  font-size: var(--heading);
-  line-height: 1.01;
+.section-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
 }
 .problem h2 {
-  font-size: clamp(3rem, 8.6vw, 13rem);
-  margin: 60px 0;
+  font-size: clamp(2.8rem, 7.6vw, 10.8rem);
+  font-weight: 510;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+  margin: clamp(40px, 5vw, 72px) 0;
 }
 .problem h2 span {
   display: block;
   width: fit-content;
-  transform: translateX(calc((1 - var(--enter)) * -7vw));
+  transform: translateX(calc((1 - var(--enter)) * -6vw));
   background: linear-gradient(
     to right,
     var(--ink) calc(var(--enter) * 125% - 20%),
@@ -273,42 +288,131 @@ html:has(.story) {
 }
 .problem h2 span + span {
   margin-left: auto;
-  transform: translateX(calc((1 - var(--enter)) * 7vw));
+  transform: translateX(calc((1 - var(--enter)) * 6vw));
 }
-.problem > p:last-child {
-  margin-left: auto;
-  width: 48%;
+.problem-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 4vw, 56px);
 }
+.problem .statement {
+  font-size: clamp(1.2rem, 1.55vw, 1.8rem);
+  line-height: 1.48;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 28em;
+}
+.principle-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.principle-list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  color: var(--muted);
+}
+.principle-list b {
+  font: 500 0.85rem var(--mono);
+  color: var(--ink);
+}
+
+/* Section 3 — Horizontal Pipeline + Synchronized 3D Stage */
 .workflow {
-  height: 300vh;
   position: relative;
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
 }
 .pin-stage {
-  height: 100vh;
+  height: 100svh;
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  position: sticky;
-  top: 0;
+  position: relative;
+}
+.pipeline-hud {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 340px);
+  align-items: center;
+  gap: 24px;
+  padding: 20px var(--gutter) 0;
+  border-bottom: 1px solid var(--night-line);
+  z-index: 2;
+}
+.pipeline-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+.pipeline-dots {
+  display: flex;
+  gap: 8px;
+}
+.pipeline-dots .dot {
+  width: 28px;
+  height: 4px;
+  background: var(--night-line);
+  border: 0;
+  padding: 0;
+  transition: background var(--short), width var(--short);
+}
+.pipeline-dots .dot.active {
+  background: var(--white);
+  width: 48px;
+}
+.pipeline-canvas-wrap {
+  height: 130px;
+  position: relative;
+}
+.pipeline-3d,
+.pipeline-fallback {
+  width: 100%;
+  height: 100%;
 }
 .track {
   display: flex;
-  height: 100%;
-  transform: translateX(calc(-200% * var(--progress)));
-}
-.track article,
-.mapping {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 6vw;
+  flex: 1;
   align-items: center;
-  flex: 0 0 100%;
-  min-width: 0;
-  padding: 6vw var(--gutter);
+  width: max-content;
+}
+.track article {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(300px, 1.1fr);
+  gap: 5vw;
+  align-items: center;
+  width: 100vw;
+  flex: 0 0 100vw;
+  padding: clamp(24px, 4vw, 56px) var(--gutter);
+}
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.stage-tag {
+  font: 500 0.72rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border: 1px solid var(--stroke-on-dark);
+  color: var(--steel);
 }
 .copy h2 {
-  margin: 36px 0 24px;
-}
-.copy {
-  transform: translateY(calc((1 - var(--enter)) * 5vw));
+  font-size: var(--heading);
+  font-weight: 510;
+  letter-spacing: -0.052em;
+  line-height: 1.02;
+  margin: 22px 0 18px;
 }
 .plate {
   position: relative;
@@ -319,151 +423,247 @@ html:has(.story) {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 10% 10%;
   color: var(--steel);
+  border: 1px solid var(--night-line);
 }
 .plate svg {
   display: block;
   width: 100%;
-  max-height: 78vh;
-  transform: translateX(calc((1 - var(--enter)) * 5vw));
-  filter: blur(calc((1 - var(--enter)) * 4px));
+  max-height: 54vh;
 }
 .plate:after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, transparent, var(--beam), transparent);
-  width: 16%;
-  transform: translateX(calc(var(--flow) * 750% - 100%));
+  width: 18%;
+  transform: translateX(calc(var(--flow) * 650% - 100%));
 }
 .wipe {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
+  pointer-events: none;
 }
 .wipe i {
   background: var(--black);
-  transform: scale(clamp(0, (1 + var(--phase) - var(--enter) * 2.1) * 2, 1.03));
+  transform: scale(clamp(0, (1 + var(--phase) - var(--enter) * 2.15) * 2, 1.03));
 }
-.product {
-  padding-block: 6vw;
-  min-height: 88svh;
+
+/* Section 4 — Interactive 3D Pothole Geometry Inspector */
+.technology {
+  background: var(--carbon);
+  color: var(--white);
+  padding: clamp(72px, 9vw, 140px) var(--gutter);
+  border-top: 1px solid var(--night-line);
+}
+.tech-grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 7vw;
+  grid-template-columns: minmax(290px, 0.9fr) minmax(320px, 1.25fr);
+  gap: clamp(32px, 5vw, 80px);
   align-items: center;
 }
-.product > div:first-child h2 {
-  margin-block: 30px;
+.tech-copy h2 {
+  font-size: clamp(2.4rem, 4.6vw, 5.8rem);
+  font-weight: 510;
+  letter-spacing: -0.052em;
+  line-height: 1.02;
+  margin: 22px 0 18px;
 }
-.sample {
-  background: var(--page);
-  transform: translateY(calc((1 - var(--enter)) * 12vw));
+.tech-copy p {
+  color: var(--steel);
+  max-width: 34em;
+  font-size: 1.06rem;
+  line-height: 1.62;
 }
-.sample .panel {
-  width: 76%;
-  margin: -26px 0 0 auto;
-  background: var(--page);
-  border: 1px solid var(--line);
-  padding: 8px 24px 16px;
-  transform: translateY(calc((1 - var(--enter)) * 8vw));
+.caveat {
+  margin-top: 16px;
+  font: 400 0.84rem/1.5 var(--mono);
+  color: var(--grey-type) !important;
+  border-left: 2px solid var(--stroke-on-dark);
+  padding-left: 14px;
 }
-.mapping {
-  grid-template-columns: 1.1fr 1fr;
-  overflow: clip;
-  padding-block: 9vw;
-  background: var(--black);
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+.mode-btn {
+  padding: 10px 16px;
+  min-height: 42px;
+  border: 1px solid var(--stroke-on-dark);
+  background: transparent;
+  color: var(--steel);
+  font: 500 0.82rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background var(--short), color var(--short), border-color var(--short);
+}
+.mode-btn:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+.mode-btn.active {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+.inspector-stage {
+  height: clamp(320px, 50vh, 520px);
+  background: var(--carbon);
+  border: 1px solid var(--night-line);
   position: relative;
-}
-.sphere {
-  position: relative;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  border: 1px solid var(--line);
-  background: repeating-radial-gradient(
-    ellipse 50% 100%,
-    transparent 0 16%,
-    var(--line) 16.15%,
-    transparent 16.4%
-  );
-  transform: rotate(-17deg);
   overflow: hidden;
 }
-.sphere canvas {
+.inspector-fallback {
   width: 100%;
   height: 100%;
   color: var(--steel);
 }
-.mapping a {
-  margin-top: 18px;
+
+/* Section 5 — Product Experience */
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
 }
+.product-copy h2 {
+  font-size: clamp(2.4rem, 4.4vw, 5.2rem);
+  font-weight: 510;
+  letter-spacing: -0.052em;
+  margin: 22px 0 18px;
+}
+.product-copy p {
+  color: var(--muted);
+  max-width: 30em;
+  font-size: 1.06rem;
+}
+.entry-links {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sample {
+  transform: translateY(calc((1 - var(--enter)) * 5vw));
+}
+.sample .panel {
+  width: 78%;
+  margin: -22px 0 0 auto;
+  background: var(--page);
+  border: 1px solid var(--line);
+  padding: 8px 24px 16px;
+}
+
+/* Section 6 — 3D Globe Mapping */
+.mapping {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(72px, 9vw, 140px) var(--gutter);
+  background: var(--black);
+  border-top: 1px solid var(--night-line);
+  overflow: clip;
+}
+.sphere {
+  aspect-ratio: 1;
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 1px solid var(--night-line);
+  overflow: hidden;
+  position: relative;
+}
+.globe-3d,
+.globe-fallback {
+  width: 100%;
+  height: 100%;
+  color: var(--steel);
+}
+.mapping .row {
+  margin-top: 26px;
+  gap: 24px;
+}
+
+/* Footer */
 .story footer {
   padding: 0 var(--gutter) 36px;
+  background: var(--black);
 }
 .story footer > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: clamp(2.4rem, 9.7vw, 15rem);
+  font-family: var(--display-font);
+  font-size: clamp(2.2rem, 8.2vw, 11.4rem);
   line-height: 1;
-  letter-spacing: -0.08em;
-  font-weight: 490;
+  letter-spacing: -0.06em;
+  font-weight: 500;
   border-block: 1px solid var(--line);
-  padding-block: 6vw;
-  margin-bottom: 32px;
+  padding-block: 5vw;
+  margin-bottom: 28px;
 }
 .story footer > a svg {
-  height: 1em;
-  width: 1em;
-  stroke-width: 1.2;
+  height: 0.9em;
+  width: 0.9em;
+  stroke-width: 1.25;
   transition: transform var(--short);
 }
 .story footer > a:hover svg {
   transform: translate(4%, -4%);
 }
-@media (min-width: 901px) and (min-height: 680px) {
-  [data-quality]:not([data-quality='reduced']) .problem {
-    position: sticky;
-    top: min(0px, 100vh - 65vw);
-  }
-  [data-quality]:not([data-quality='reduced']) .workflow {
-    background: var(--black);
-  }
-  [data-quality]:not([data-quality='reduced']) .product {
-    position: sticky;
-    top: min(0px, 100vh - 800px);
-  }
-  .story footer {
-    position: relative;
-    background: var(--black);
-  }
+.foot-note {
+  font-size: 0.78rem;
 }
-[data-quality='reduced'] .workflow {
-  height: auto;
-}
+
+/* Reduced motion & mobile linear stacking */
 [data-quality='reduced'] .pin-stage {
   height: auto;
+  min-height: 0;
   position: static;
 }
 [data-quality='reduced'] .track {
   display: block;
-  transform: none;
+  width: 100%;
+  transform: none !important;
 }
-[data-quality='reduced'] .wipe {
+[data-quality='reduced'] .track article {
+  width: 100%;
+  flex: none;
+  border-bottom: 1px solid var(--night-line);
+}
+[data-quality='reduced'] .wipe,
+[data-quality='reduced'] .plate:after {
   display: none;
 }
-@media (max-width: 900px), (max-height: 660px) {
-  .workflow,
+
+@media (max-width: 900px), (max-height: 679px) {
   .pin-stage {
     height: auto;
+    min-height: 0;
     position: static;
+  }
+  .pipeline-hud {
+    grid-template-columns: 1fr;
+  }
+  .pipeline-canvas-wrap {
+    display: none;
   }
   .track {
     display: block;
-    transform: none;
+    width: 100%;
+    transform: none !important;
   }
   .track article {
-    padding-block: 70px;
+    width: 100%;
+    flex: none;
+    grid-template-columns: 1fr;
+    border-bottom: 1px solid var(--night-line);
+    padding-block: 48px;
   }
   .mast nav {
     display: none;
@@ -473,192 +673,81 @@ html:has(.story) {
   }
   .mast .launch {
     margin-left: auto;
-    margin-right: 16px;
+    margin-right: 12px;
   }
   .lead {
-    max-width: 80%;
+    max-width: 88%;
   }
-  .lead h1 {
-    font-size: 8.5vw;
+  .problem-split,
+  .tech-grid,
+  .product,
+  .mapping {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .intro {
-    max-width: 54%;
+  .pipeline-hud {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .product {
-    grid-template-columns: 1fr;
-    min-height: auto;
+  .track article {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .product > div:first-child h2 {
-    margin-block: 18px;
+  .sample .panel {
+    width: 94%;
   }
-  .product .sample {
-    width: 90%;
-    margin-left: auto;
+  .sphere {
+    max-width: 340px;
   }
 }
-@media (max-width: 700px) {
-  .story {
-    --heading: clamp(3rem, 10vw, 5.5rem);
-  }
+
+@media (max-width: 640px) {
   .mast {
     padding-block: 14px;
   }
   .mast .launch {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    padding: 8px 12px;
     gap: 8px;
-    min-height: 40px;
-    padding: 9px 11px;
-    margin-right: 5px;
-  }
-  .mast .launch svg {
-    width: 15px;
-  }
-  .opening {
-    min-height: max(740px, 100svh);
   }
   .lead {
-    padding: clamp(54px, 8svh, 94px) 0 0;
     max-width: 100%;
-    margin-block: 0 auto;
+    padding-block: 44px 36px;
   }
   .lead h1 {
-    font-size: 11.55vw;
-    margin: 24px 0 18px;
-  }
-  .lead .caption,
-  .caption {
-    font-size: 0.75rem;
-  }
-  .intro {
-    max-width: 34ch;
-    font-size: 1.05rem;
-  }
-  .lead .row {
-    margin-top: 24px;
-    gap: 20px;
-  }
-  .lead .launch {
-    padding: 13px 16px;
-    gap: 14px;
-    font-size: 1rem;
+    font-size: 11.4vw;
   }
   .scene {
-    inset: auto auto 0 -55%;
-    width: 164%;
-    height: 56%;
+    inset: auto auto 0 -40%;
+    width: 150%;
+    height: 55%;
   }
   .scene:after {
     background: linear-gradient(
       0deg,
-      var(--black) 3%,
-      var(--shade-mobile) 11%,
-      transparent 32%,
-      transparent 70%,
-      var(--black) 96%
+      var(--black) 4%,
+      var(--shade-mobile) 16%,
+      transparent 40%,
+      var(--black) 98%
     );
-  }
-  .scene-foot {
-    padding-bottom: 18px;
   }
   .scene-foot > a {
     font-size: 0;
-    gap: 0;
-    justify-content: center;
     width: 44px;
+    justify-content: center;
   }
   .study-title {
     display: none;
   }
-  .studies .icon {
-    background: var(--black);
-  }
-  .studies > span {
-    margin-right: 6px;
-  }
   .problem h2 {
-    font-size: 10.65vw;
-    margin: 36px 0;
+    font-size: 10.6vw;
   }
-  .problem > p:last-child {
-    width: 100%;
-  }
-  .track article,
-  .mapping {
-    grid-template-columns: 1fr;
-    gap: 38px;
-    padding-block: 60px;
-  }
-  .track article + article {
-    border-top: 1px solid var(--line);
-  }
-  .copy h2 {
-    margin: 24px 0 16px;
-  }
-  .product {
-    padding-block: 70px;
-  }
-  .product .sample {
-    width: 100%;
-    margin: 0;
-  }
-  .sample .panel {
-    width: 95%;
-    padding: 0 14px 14px;
-    margin-top: -12px;
-  }
-  .sphere {
-    width: 88%;
-    margin: auto;
-  }
-}
-@media (max-width: 380px) {
-  .mast .launch svg {
-    display: none;
-  }
-  .mast .brand {
-    font-size: 1.16rem;
-  }
-  .mast .brand > span {
-    width: 23px;
-  }
-  .mast .launch {
-    padding: 8px;
-  }
-  .lead .row {
-    gap: 15px;
-  }
-  .how {
-    font-size: 0.92rem;
-    gap: 5px;
-  }
-}
-@media (forced-colors: active) {
-  .problem h2 span {
-    color: CanvasText;
+  .story footer .between {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
   }
 }
 
-@media (min-width: 701px) and (max-width: 960px) {
-  .scene:after {
-    background:
-      linear-gradient(
-        90deg,
-        var(--black) 5%,
-        var(--shade-dense) 45%,
-        var(--shade-middle) 59%,
-        transparent 76%
-      ),
-      linear-gradient(0deg, var(--black), transparent 20%);
-  }
-  .lead h1 {
-    font-size: 7.85vw;
-  }
-}
-@media (min-width: 901px) and (max-height: 800px) {
-  .track article {
-    padding-block: 3vh;
-  }
-  .track h2 {
-    font-size: min(6.1vw, 10vh);
+@media (forced-colors: active) {
+  .problem h2 span {
+    color: CanvasText;
   }
 }

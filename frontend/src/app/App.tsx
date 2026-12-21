@@ -9,6 +9,7 @@ import { reveal, useQuality } from './motion'
 const Landing = lazy(() => import('../story/Landing'))
 const pages = [
   ['/workspace', 'Command Center', lazy(() => import('../features/Home'))],
+  ['/live', 'Live Detection', lazy(() => import('../features/LiveDetection'))],
   ['/video', 'Video Analysis', lazy(() => import('../features/Analysis'))],
   ['/map', 'Hazard Map', lazy(() => import('../features/MapPage'))],
   ['/trips', 'Trip History', lazy(() => import('../features/Trips'))],

@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 const routes = [
   'Command Center',
+  'Live Detection',
   'Video Analysis',
   'Hazard Map',
   'Trip History',

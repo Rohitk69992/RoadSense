@@ -53,12 +53,20 @@ export function VideoEntry() {
         ))}
       </svg>
       <div>
-        <h2>Video Analysis</h2>
-        <p>Preview a local recording. Processing requires a connected inference service.</p>
+        <h2>Live &amp; Recorded Analysis</h2>
+        <p>
+          Open your device camera for real-time detection, or preview a local MP4/WebM recording.
+          Inference requires a connected backend service.
+        </p>
       </div>
-      <Link className="btn primary" to="/video">
-        Open video analysis <ArrowUpRight />
-      </Link>
+      <div className="row">
+        <Link className="btn primary" to="/live">
+          Open live detection <ArrowUpRight />
+        </Link>
+        <Link className="btn" to="/video" style={{ color: 'var(--white)', borderColor: 'var(--stroke-on-dark)' }}>
+          Open video analysis <ArrowUpRight />
+        </Link>
+      </div>
     </section>
   )
 }
