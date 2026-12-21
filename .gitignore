@@ -72,3 +72,27 @@ backups/
 exports/
 pgdata/
 STOP.request
+
+# Web client, test output and private runtime data
+node_modules/
+dist/
+coverage/
+.vite/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+*.webm
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.gpx
+*.geojson
+recordings/
+trip-history/
+gps/
+*.har
+*.jwk
+*.keystore
+.npmrc
