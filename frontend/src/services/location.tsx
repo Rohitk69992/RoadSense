@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { LocateFixed } from 'lucide-react'
-import type { Point } from '../domain/contracts'
-export function Locate({ onLocate }: { onLocate?: (p: Point) => void }) {
-  const [message, set] = useState('')
+export function Locate() {
+  const [message, set] = useState('Location not checked')
   return (
-    <div className="row">
+    <div className="stack">
       <button
         className="btn"
         disabled={message === 'Locating…'}
@@ -15,17 +14,20 @@ export function Locate({ onLocate }: { onLocate?: (p: Point) => void }) {
           }
           set('Locating…')
           navigator.geolocation.getCurrentPosition(
-            ({ coords }) => {
-              set('Permission granted')
-              onLocate?.({ lat: coords.latitude, lng: coords.longitude })
-            },
-            (err) => set(err.code === 1 ? 'Location permission denied' : 'GPS unavailable'),
+            (p) =>
+              set(
+                'Device position obtained at ' +
+                  new Date(p.timestamp).toLocaleTimeString() +
+                  '. Coordinates discarded.',
+              ),
+            (err) =>
+              set(err.code === 1 ? 'Location permission denied' : 'Device location unavailable'),
             { timeout: 8000, maximumAge: 0 },
           )
         }}
       >
         <LocateFixed />
-        {onLocate ? 'Center on me' : 'Check location permission'}
+        Check device location
       </button>
       <span role="status">{message}</span>
     </div>

@@ -2,6 +2,7 @@ import { useState, useRef, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronRight, Download, TriangleAlert, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { severity, type Filter, type EventData, type Level } from '../domain/contracts'
+import { date, title, position, distance, confidence } from './format'
 import { useApp } from '../app/state'
 export function Panel({
   title,
@@ -29,19 +30,26 @@ export function Panel({
     </section>
   )
 }
-export function Empty({ children }: { children?: ReactNode }) {
-  const { loading, offline } = useApp()
+export function Empty({
+  children,
+  available = true,
+}: {
+  children?: ReactNode
+  available?: boolean
+}) {
+  const { overview } = useApp()
   return (
     <p className="empty" role="status">
-      {loading
-        ? 'Loading data…'
-        : offline
-          ? 'Unavailable while disconnected.'
+      {overview.state !== 'ready'
+        ? overview.label
+        : !available
+          ? 'Records unavailable'
           : (children ?? 'No records available.')}
     </p>
   )
 }
-export function Risk({ level }: { level: Level }) {
+export function Risk({ level }: { level?: Level }) {
+  if (!level) return <span className="muted">Risk unavailable</span>
   return (
     <span className={'risk ' + level}>
       <i />
@@ -63,37 +71,23 @@ export function Severity({ value, onChange }: { value: Filter; onChange: (v: Fil
     </select>
   )
 }
-export const date = (value: string) =>
-  new Date(value).toLocaleString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-export const clock = (s: number) =>
-  [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60]
-    .map((n) => String(n).padStart(2, '0'))
-    .join(':')
 export function Detail({ event: e }: { event: EventData }) {
-  const { prefs } = useApp()
   return (
     <div className="stack pad">
       <div className="row">
-        <Risk level={e.risk.level} />
+        <Risk level={e.risk?.level} />
         <strong>Pothole</strong>
       </div>
-      <h3>{e.location}</h3>
-      <p>{e.risk.reason}</p>
+      <h3>{title(e)}</h3>
+      <p>{e.risk?.reason}</p>
       <dl>
         {Object.entries({
-          Source: prefs.sim ? 'Simulation' : 'Detection service',
+          Source: e.source + ' · ' + e.sourceId,
           Time: date(e.at),
-          GPS: e.gps ? e.gps.lat.toFixed(5) + ', ' + e.gps.lng.toFixed(5) : 'Missing',
-          Confidence: Math.round(e.confidence * 100) + '%',
+          GPS: position(e),
+          Confidence: confidence(e.confidence),
           Track: e.tracking ? '#' + e.tracking.id : '—',
-          Distance: e.depth
-            ? e.depth.meters + ' m' + (e.depth.calibrated ? '' : ' (uncalibrated)')
-            : 'Unknown',
+          Distance: distance(e),
         }).map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
@@ -116,14 +110,14 @@ export function EventRow({ event: e, action }: { event: EventData; action?: Reac
           modal.current?.showModal()
         }}
       >
-        <span className={'symbol ' + e.risk.level}>
+        <span className={'symbol ' + (e.risk?.level ?? 'Unknown')}>
           <TriangleAlert />
         </span>
         <span className="grow text-left">
-          <b>{e.location}</b>
+          <b>{title(e)}</b>
           <small>Pothole · {date(e.at)}</small>
         </span>
-        <Risk level={e.risk.level} />
+        <Risk level={e.risk?.level} />
         <ChevronRight />
       </button>
       {action}
@@ -140,9 +134,8 @@ export function EventRow({ event: e, action }: { event: EventData; action?: Reac
   )
 }
 export function Export({ data, name }: { data: unknown; name: string }) {
-  const { prefs } = useApp()
   function save() {
-    const source = prefs.sim ? 'simulation' : 'api'
+    const source = 'api'
     const url = URL.createObjectURL(
       new Blob([JSON.stringify({ version: 1, source, data }, null, 2)], {
         type: 'application/json',

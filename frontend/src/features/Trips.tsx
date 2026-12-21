@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useApp } from '../app/state'
-import { Panel, Export, Empty, EventRow, clock, date } from '../shared/ui'
+import { clock, date } from '../shared/format'
+import { Panel, Export, Empty, EventRow } from '../shared/ui'
 export default function Trips() {
-  const { data } = useApp()
+  const {
+    overview: { data },
+  } = useApp()
   const [params] = useSearchParams()
   const [id, set] = useState(params.get('id'))
   const [term, search] = useState('')
@@ -17,12 +20,16 @@ export default function Trips() {
           .join(' ')
           .toLowerCase()
           .includes(term.trim().toLowerCase()) &&
-        (filter === 'All trips' || (filter === 'With hazards') === !!t.events.length),
+        (filter === 'All trips' || (t.events && (filter === 'With hazards') === !!t.events.length)),
     )
     .sort((a, b) =>
       sort === 'Longest'
-        ? b.seconds - a.seconds
-        : (sort === 'Oldest' ? 1 : -1) * a.started.localeCompare(b.started),
+        ? (b.seconds ?? -1) - (a.seconds ?? -1)
+        : !a.started
+          ? Number(!!b.started)
+          : !b.started
+            ? -1
+            : (sort === 'Oldest' ? 1 : -1) * (Date.parse(a.started) - Date.parse(b.started)),
     )
   const current = list.find((t) => t.id === id) ?? list[0]
   return (
@@ -57,7 +64,7 @@ export default function Trips() {
                 onClick={() => set(t.id)}
               >
                 <span className="grow text-left">
-                  <b>{t.title}</b>
+                  <b>{t.title ?? t.id}</b>
                   <small>{date(t.started)}</small>
                 </span>
                 {clock(t.seconds)}
@@ -65,11 +72,11 @@ export default function Trips() {
               </button>
             ))
           ) : (
-            <Empty>No matching sessions.</Empty>
+            <Empty available={!!data?.trips}>No matching sessions.</Empty>
           )}
         </Panel>
         {current && (
-          <Panel title={current.title} action={<Export name="trip" data={current} />}>
+          <Panel title={current.title ?? current.id} action={<Export name="trip" data={current} />}>
             <div className="pad">
               <dl>
                 <div>
@@ -82,15 +89,15 @@ export default function Trips() {
                 </div>
                 <div>
                   <dt>Distance</dt>
-                  <dd>{current.km === null ? 'Unavailable' : current.km + ' km'}</dd>
+                  <dd>{current.km == null ? 'Unavailable' : current.km + ' km'}</dd>
                 </div>
               </dl>
             </div>
             <h3 className="pad">Recorded hazards</h3>
-            {current.events.length ? (
+            {current.events?.length ? (
               current.events.map((e) => <EventRow key={e.id} event={e} />)
             ) : (
-              <Empty>No recorded hazards.</Empty>
+              <Empty available={!!current.events}>No recorded hazards.</Empty>
             )}
           </Panel>
         )}

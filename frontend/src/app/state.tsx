@@ -1,29 +1,38 @@
 import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react'
 import { useQuery, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
-import { rest, type Gateway } from '../api/client'
-import type { Snapshot } from '../domain/contracts'
+import { rest, isFresh, expiresMs, ServiceError, type Gateway } from '../api/client'
+import type { Overview, Health } from '../domain/contracts'
 
 const initial = {
   dark: false,
   reduced: false,
   large: false,
   visual: true,
-  audio: false,
-  buzzer: false,
-  confidence: 50,
-  device: '',
-  origin: location.origin,
-  sim: import.meta.env.DEV,
+  confidence: 0,
+  origin: '',
 }
 type Preferences = typeof initial
+const labels = {
+  unconfigured: 'Backend not configured',
+  loading: 'Loading…',
+  unavailable: 'Service unavailable',
+  failed: 'Unable to retrieve valid data',
+  stale: 'Data out of date',
+  ready: 'Connected',
+}
+type Resource<T> = {
+  state: keyof typeof labels
+  label: string
+  data: T | undefined
+  refresh: () => void
+}
 type State = {
   prefs: Preferences
   update: (p: Partial<Preferences>) => void
   api: Gateway
-  data?: Snapshot
-  loading: boolean
-  offline: boolean
+  health: Resource<Health>
+  overview: Resource<Overview>
   refresh: () => void
 }
 const Context = createContext<State | null>(null)
@@ -32,70 +41,90 @@ export function useApp() {
   if (!ctx) throw Error('Missing application state')
   return ctx
 }
-function Connected({
-  api,
-  prefs,
-  update,
-  children,
-}: {
-  api: Gateway
-  prefs: Preferences
-  update: State['update']
-  children: ReactNode
-}) {
+export function useResource<T extends { asOf: string }>(
+  origin: string,
+  name: string,
+  read: (s: AbortSignal) => Promise<T>,
+  enabled = true,
+): Resource<T> {
   const query = useQuery({
-    queryKey: ['overview', prefs.sim, prefs.origin],
-    queryFn: ({ signal }) => api.read(signal),
-    refetchInterval: prefs.sim ? false : 20000,
+    queryKey: [name, origin],
+    enabled: !!origin && enabled,
+    queryFn: ({ signal }) => read(signal),
+    refetchInterval: 20000,
     retry: false,
     networkMode: 'always',
   })
-  return (
-    <Context.Provider
-      value={{
-        prefs,
-        update,
-        api,
-        data: query.isError ? undefined : query.data,
-        loading: query.isPending,
-        offline: query.isError,
-        refresh: () => void query.refetch(),
-      }}
-    >
-      {children}
-    </Context.Provider>
-  )
-}
-export function Provider({ children }: { children: ReactNode }) {
-  const [prefs, set] = useState(initial)
-  const { origin, sim, dark, reduced, large } = prefs
-  const [simulation, ready] = useState<Gateway>()
+  const [, render] = useState(0)
+  const stamp = query.data?.asOf
   useEffect(() => {
-    if (import.meta.env.DEV)
-      void import('../development/fixtures')
-        .then((m) => ready(m.createSimulation()))
-        .catch(() => set((p) => ({ ...p, sim: false })))
-  }, [])
-  const api = useMemo(() => (sim ? simulation : rest(origin)), [origin, sim, simulation])
-  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { gcTime: 0 } } }))
+    if (!stamp || !isFresh(stamp)) return
+    const timer = setTimeout(
+      () => render((v) => v + 1),
+      Math.max(1, Date.parse(stamp) + expiresMs - Date.now() + 1),
+    )
+    return () => clearTimeout(timer)
+  }, [stamp])
+  const state = !origin
+    ? 'unconfigured'
+    : !enabled
+      ? 'unavailable'
+      : query.isError
+        ? query.error instanceof ServiceError
+          ? query.error.kind
+          : 'failed'
+        : !query.data
+          ? 'loading'
+          : isFresh(query.data.asOf)
+            ? 'ready'
+            : 'stale'
+  return {
+    state,
+    label: labels[state],
+    data: state === 'ready' ? query.data : undefined,
+    refresh: () => {
+      if (origin && enabled) void query.refetch()
+    },
+  }
+}
+function Connected({ children }: { children: ReactNode }) {
+  const [prefs, set] = useState(initial)
+  const { origin, dark, reduced, large } = prefs
+  const api = useMemo(() => rest(origin), [origin])
+  const health = useResource(origin, 'health', api.health)
+  const overview = useResource(origin, 'overview', api.overview)
   useEffect(() => {
     const root = document.documentElement
     root.dataset.theme = dark ? 'dark' : 'light'
     root.dataset.reduce = String(reduced)
     root.style.fontSize = large ? '16px' : '14px'
   }, [dark, reduced, large])
-  if (!api) return <p role="status">Preparing workspace…</p>
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'user'}>
-      <QueryClientProvider client={client} key={sim ? 'demo' : origin}>
-        <Connected
-          prefs={prefs}
-          update={(delta) => set((prev) => ({ ...prev, ...delta }))}
-          api={api}
-        >
-          {children}
-        </Connected>
-      </QueryClientProvider>
+      <Context.Provider
+        key={origin}
+        value={{
+          prefs,
+          update: (delta) => set((prev) => ({ ...prev, ...delta })),
+          api,
+          health,
+          overview,
+          refresh: () => {
+            health.refresh()
+            overview.refresh()
+          },
+        }}
+      >
+        {children}
+      </Context.Provider>
     </MotionConfig>
+  )
+}
+export function Provider({ children }: { children: ReactNode }) {
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { gcTime: 0 } } }))
+  return (
+    <QueryClientProvider client={client}>
+      <Connected>{children}</Connected>
+    </QueryClientProvider>
   )
 }

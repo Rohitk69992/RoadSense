@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useApp } from '../app/state'
+import { canAnalyze } from '../domain/contracts'
 import { validOrigin } from '../api/client'
 import { Toggle, Panel } from '../shared/ui'
 import { Preferences } from '../shared/Preferences'
-import { CameraSelect } from '../shared/CameraSelect'
 import { Locate } from '../services/location'
 export default function Settings() {
-  const { prefs, update, data, refresh, loading } = useApp()
+  const { prefs, update, health, overview, refresh } = useApp()
   const [origin, set] = useState(prefs.origin)
   const [error, fail] = useState('')
   return (
@@ -16,9 +16,9 @@ export default function Settings() {
       </p>
       <div className="columns even">
         <div className="stack">
-          <Panel title="Camera and detection">
+          <Panel title="Video and location">
             <div className="stack pad">
-              <CameraSelect />
+              <p>Location checks stay on this device and are separate from hazard coordinates.</p>
               <label className="field">
                 Display confidence threshold · {prefs.confidence}%
                 <input
@@ -56,13 +56,6 @@ export default function Settings() {
         <div className="stack">
           <Panel title="API connection">
             <div className="pad stack">
-              {import.meta.env.DEV && (
-                <Toggle
-                  label="Development simulation"
-                  checked={prefs.sim}
-                  onChange={(sim) => update({ sim })}
-                />
-              )}
               <label className="field">
                 FastAPI origin
                 <input value={origin} onChange={(e) => set(e.target.value)} type="url" />
@@ -79,12 +72,17 @@ export default function Settings() {
                     return
                   }
                   fail('')
-                  update({ origin, sim: false })
-                  if (!prefs.sim && origin === prefs.origin) refresh()
+                  update({ origin })
+                  if (origin === prefs.origin) refresh()
                 }}
               >
                 Connect to API
               </button>
+              {prefs.origin && (
+                <button className="btn" onClick={() => update({ origin: '' })}>
+                  Disconnect API
+                </button>
+              )}
               {error && <p role="alert">{error}</p>}
             </div>
           </Panel>
@@ -92,13 +90,11 @@ export default function Settings() {
             <div className="pad stack">
               <dl>
                 {Object.entries({
-                  Service: loading ? 'Checking' : (data?.health.status ?? 'Offline'),
-                  Source: prefs.sim ? 'Simulation' : 'FastAPI',
-                  Detector: data?.health.detector ?? 'Inactive',
+                  Service: health.data?.status ?? health.label,
+                  Records: overview.label,
+                  'Video analysis': canAnalyze(health.data) ? 'Ready' : 'Readiness unconfirmed',
                   'Secure context': window.isSecureContext ? 'Yes' : 'No',
-                  'Camera API': navigator.mediaDevices ? 'Supported' : 'Unavailable',
                   Geolocation: navigator.geolocation ? 'Supported' : 'Unavailable',
-                  'Event stream': data?.health.stream ? 'Available' : 'Unavailable',
                 }).map(([label, value]) => (
                   <div key={label}>
                     <dt>{label}</dt>
@@ -106,7 +102,7 @@ export default function Settings() {
                   </div>
                 ))}
               </dl>
-              <button className="btn" onClick={refresh}>
+              <button className="btn" disabled={!prefs.origin} onClick={refresh}>
                 Refresh status
               </button>
             </div>

@@ -125,18 +125,13 @@ header,
 .btn,
 .panel-head,
 .between,
-.mode,
 .text-link,
 .health > div,
 .trip,
 .event-main,
 .symbol,
 .risk,
-.ack,
-.kicker,
-.controls,
-.hud,
-.warning {
+.ack {
   display: flex;
   align-items: center;
 }
@@ -190,7 +185,7 @@ nav {
   text-transform: capitalize;
 }
 .connection svg {
-  color: #77dab8;
+  color: #bfcbdb;
 }
 .connection small {
   color: #9dadc4;
@@ -234,10 +229,7 @@ header > .icon:first-child {
 .icon[aria-pressed='true'] {
   color: var(--color-ember);
 }
-.mode,
-.risk,
-.map-label,
-.simulation-label {
+.risk {
   font-size: 0.85rem;
   gap: 7px;
   font-weight: 600;
@@ -246,10 +238,7 @@ header > .icon:first-child {
   background: var(--tint);
   color: var(--accent);
 }
-.mode {
-  margin-right: 6px;
-}
-.mode svg,
+
 .text-link svg {
   width: 16px;
   height: 16px;
@@ -292,8 +281,7 @@ header > .icon:first-child {
   grid-column: 1/-1;
 }
 .panel,
-.hero,
-.stage {
+.hero {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -384,40 +372,19 @@ select {
 .primary:hover {
   background: #ff8352;
 }
-.ghost {
-  background: #132437b8;
-  color: white;
-  border-color: #ffffff75;
-}
-.ghost:hover,
-.controls .icon:hover {
-  background: #35465c;
-}
+
 .hero {
   color: white;
   display: flex;
   flex-direction: column;
   align-items: start;
   justify-content: center;
-  background:
-    linear-gradient(90deg, #0e1c2f 0%, #11223bea 26%, #11213688 50%, #11213600 78%),
-    url('/pass.svg') 77% center/cover;
+  background: var(--nav);
   border: 0;
   padding: clamp(22px, 2.45vw, 44px);
-  min-height: 260px;
+  min-height: 212px;
 }
-.kicker {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  gap: 9px;
-  font-weight: 660;
-  color: #ffc1a2;
-}
-.kicker span {
-  width: 22px;
-  height: 2px;
-  background: var(--color-ember);
-}
+
 .hero h2 {
   font-size: clamp(1.95rem, 2.4vw, 2.7rem);
   letter-spacing: -0.05em;
@@ -452,7 +419,6 @@ select {
   min-height: 46px;
 }
 .health b {
-  text-transform: capitalize;
   color: var(--ink);
   margin-left: auto;
   max-width: 55%;
@@ -501,6 +467,11 @@ select {
   width: 38px;
   height: 38px;
 }
+.Unknown {
+  --mark: var(--muted);
+  --risk: var(--muted);
+  --bg: var(--dim);
+}
 .High {
   --risk: var(--high);
   --bg: var(--high-bg);
@@ -538,8 +509,7 @@ select {
   font-size: 0.85rem;
   color: var(--good);
 }
-.line[aria-pressed='true'],
-.highlight {
+.line[aria-pressed='true'] {
   background: var(--tint);
 }
 .empty {
@@ -608,32 +578,9 @@ input[type='checkbox']:checked {
 input[type='checkbox']:checked:before {
   margin-left: auto;
 }
-.table-scroll,
 .scroll-list {
   overflow: auto;
   max-height: 70vh;
-}
-table {
-  width: 100%;
-  text-align: left;
-  font-size: 0.93rem;
-}
-th,
-td {
-  border-bottom: 1px solid var(--line);
-  padding: 15px;
-  min-width: 130px;
-  padding-inline: 10px;
-  vertical-align: top;
-}
-th {
-  text-transform: capitalize;
-  background: var(--dim);
-}
-th:first-child {
-  position: sticky;
-  left: 0;
-  min-width: 130px;
 }
 .geo {
   position: relative;
@@ -661,9 +608,7 @@ th:first-child {
   border-radius: 50%;
   box-shadow: 0 2px 5px #111b3044;
 }
-.map-label,
-.map-error,
-.simulation-label {
+.map-error {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -696,17 +641,12 @@ th:first-child {
   border-color: var(--accent);
   background: var(--tint);
 }
-.stage,
 .player {
   background: #08101d;
   color: white;
   position: relative;
 }
-.stage {
-  display: flex;
-  flex-direction: column;
-}
-.viewport,
+
 .player {
   position: relative;
   aspect-ratio: 16/9;
@@ -716,15 +656,9 @@ th:first-child {
   display: grid;
   place-items: center;
 }
-.stage:fullscreen .viewport {
-  flex: 1;
-  max-height: none;
-  min-height: 0;
-}
-.stage video,
+
 .player video,
-.overlay,
-.curtain {
+.overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -740,8 +674,7 @@ th:first-child {
   border: 2px solid white;
   outline: 2px solid var(--mark);
 }
-.box span,
-.warning {
+.box span {
   position: absolute;
   white-space: nowrap;
   background: var(--mark);
@@ -750,77 +683,7 @@ th:first-child {
   padding: 3px 8px;
   font-size: 0.86rem;
 }
-.curtain {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #09122399;
-  gap: 12px;
-  font-weight: 580;
-}
-.curtain svg {
-  width: 32px;
-  height: 32px;
-}
-.hud {
-  position: absolute;
-  top: 14px;
-  inset-inline: 15px;
-  justify-content: space-between;
-  font: 600 0.85rem monospace;
-}
-.hud > * {
-  background: #0c1729d9;
-  padding: 6px 10px;
-  border-radius: 5px;
-}
-.warning {
-  gap: 9px;
-  top: 14%;
-  font-size: 1.05rem;
-  padding: 10px 16px;
-  border-radius: 6px;
-}
-.controls {
-  gap: 10px;
-  padding: 14px 18px;
-  background: #132135;
-}
-.controls .icon {
-  color: white;
-}
-.controls .icon:first-of-type,
-.controls .telemetry + .icon {
-  margin-left: auto;
-}
-.telemetry {
-  margin-left: 10px;
-  color: #becbde;
-  font-variant-numeric: tabular-nums;
-}
-.viewport {
-  container-type: size;
-}
-.road {
-  aspect-ratio: 16/9;
-  width: min(100%, 177.7778cqh);
-  background: url('/track.svg') center/contain;
-  position: relative;
-}
 
-.road i {
-  position: absolute;
-  top: 74%;
-  left: 44%;
-  width: 15%;
-  height: 7.5%;
-  background: #141f29;
-  border-radius: 43% 57% 40% 62%;
-  box-shadow:
-    inset 0 5px #0b1118,
-    0 3px #758296;
-}
 .timeline {
   height: 10px;
   border-radius: 8px;
@@ -923,7 +786,7 @@ progress {
     font-size: 1.25rem;
   }
   .hero {
-    min-height: 235px;
+    min-height: 190px;
   }
   .pad,
   .panel-head,
@@ -947,38 +810,13 @@ progress {
     width: auto;
     font-size: 0.84rem;
   }
-  .theme,
-  .telemetry {
+  .theme {
     display: none;
   }
   .geo {
     min-height: 340px;
   }
-  .controls {
-    gap: 6px;
-    padding: 10px;
-  }
-  .controls .btn {
-    padding-inline: 10px;
-  }
-  .mode {
-    padding: 6px 8px;
-    gap: 4px;
-    margin: 0;
-    font-size: 0.79rem;
-  }
-  .mode svg:last-child {
-    display: none;
-  }
-  .warning {
-    top: 26%;
-    font-size: 0.88rem;
-    padding: 5px 10px;
-  }
-  .hud {
-    top: 7px;
-    inset-inline: 7px;
-  }
+
   .hero p {
     max-width: 205px;
   }
@@ -996,7 +834,6 @@ progress {
   header h1 {
     font-size: 1.08rem;
   }
-  .mode svg,
   .event-main > svg {
     display: none;
   }
@@ -1018,12 +855,6 @@ progress {
   .trip span:nth-of-type(2) {
     display: none;
   }
-  .controls .btn svg {
-    display: none;
-  }
-  .controls .btn {
-    font-size: 0.87rem;
-  }
 }
 @media (max-width: 360px) {
   .bell {
@@ -1031,8 +862,5 @@ progress {
   }
   .hero .btn svg {
     display: none;
-  }
-  .mode {
-    font-size: 0.72rem;
   }
 }

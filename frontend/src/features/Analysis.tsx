@@ -2,21 +2,23 @@ import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
 import { UploadCloud, ScanLine, X } from 'lucide-react'
 import { useApp } from '../app/state'
 import { Overlay } from '../shared/Overlay'
-import { Panel, Export, clock, Risk } from '../shared/ui'
+import { clock } from '../shared/format'
+import { Panel, Export, Risk } from '../shared/ui'
 import { validateFile, waitForPoll } from '../services/video'
-import type { Job } from '../domain/contracts'
+import { canAnalyze, type Job } from '../domain/contracts'
 
 function timestamp(seconds: number) {
   return clock(seconds) + '.' + String(Math.floor((seconds % 1) * 1000)).padStart(3, '0')
 }
 export default function Analysis() {
-  const { prefs, api, data } = useApp()
+  const { prefs, api, health } = useApp()
+  const ready = canAnalyze(health.data)
   const [file, choose] = useState<File>()
   const [error, fail] = useState('')
   const [job, set] = useState<Job>()
   const [url, src] = useState('')
   const [time, tick] = useState(0)
-  const [duration, length] = useState(0)
+  const [duration, length] = useState<number>()
   const [drag, hover] = useState(false)
   const [busy, working] = useState(false)
   const video = useRef<HTMLVideoElement>(null)
@@ -48,12 +50,12 @@ export default function Analysis() {
     fail(message)
     set(undefined)
     choose(message ? undefined : next)
-    length(0)
+    length(undefined)
     tick(0)
     src('')
   }
   async function analyze() {
-    if (!file || !duration) return
+    if (!file || !duration || !ready) return
     const task: { controller: AbortController; id?: string } = { controller: new AbortController() }
     current.current = task
     const signal = task.controller.signal
@@ -61,8 +63,17 @@ export default function Analysis() {
     fail('')
     set(undefined)
     try {
-      let result = await api.analyze(file, duration, signal)
+      let result = await api.analyze(file, signal)
       while (!signal.aborted) {
+        if (result.status === 'complete' && result.processingRef !== health.data?.processingRef)
+          throw Error('Unexpected processing reference')
+        if (
+          result.status === 'complete' &&
+          result.events?.some(
+            (e) => e.offset > duration || (e.endOffset != null && e.endOffset > duration),
+          )
+        )
+          throw Error('Events outside recording')
         task.id = result.id
         set(result)
         if (result.status === 'complete' || result.status === 'cancelled') break
@@ -71,7 +82,10 @@ export default function Analysis() {
         result = await api.poll(result.id, signal)
       }
     } catch {
-      if (!signal.aborted) fail('Analysis failed. Check the connection and retry.')
+      if (!signal.aborted) {
+        set(undefined)
+        fail('Analysis failed or results were invalid. Check the service and retry.')
+      }
     } finally {
       if (!signal.aborted) {
         current.current = null
@@ -86,18 +100,31 @@ export default function Analysis() {
     player.currentTime = offset
     tick(offset)
   }
-  const complete = job?.status === 'complete'
+  const complete = !!duration && job?.status === 'complete'
   const events = useMemo(
     () =>
-      job?.status === 'complete'
+      job?.status === 'complete' && job.events && duration
         ? job.events
-            .filter((e) => e.offset <= duration && e.confidence * 100 >= prefs.confidence)
+            .filter(
+              (e) =>
+                e.offset <= duration &&
+                (e.confidence == null
+                  ? prefs.confidence === 0
+                  : e.confidence * 100 >= prefs.confidence),
+            )
             .sort((a, b) => a.offset - b.offset)
         : [],
     [job, duration, prefs.confidence],
   )
   return (
     <div className="stack">
+      <p role="status" className="muted">
+        {ready
+          ? 'Playback is local. Upload and analyze sends the selected video to ' +
+            prefs.origin +
+            '.'
+          : 'Local preview only. ' + (health.data ? 'Inference unavailable.' : health.label + '.')}
+      </p>
       {!file ? (
         <div
           className={'drop panel ' + (drag ? 'dragging' : '')}
@@ -156,21 +183,19 @@ export default function Analysis() {
                   if (url) {
                     cancel()
                     working(false)
-                    length(0)
+                    set(undefined)
+                    length(undefined)
                     fail('This video could not be decoded. Choose a different file.')
                   }
                 }}
               />
               <Overlay
                 events={events.filter(
-                  (e) =>
-                    time + Math.min(0.035, duration / 25) >= e.offset &&
-                    time < e.offset + Math.min(1, duration / 5),
+                  (e) => time + 0.035 >= e.offset && time < (e.endOffset ?? e.offset + 0.035),
                 )}
                 w={video.current?.videoWidth ?? 0}
                 h={video.current?.videoHeight ?? 0}
               />
-              {prefs.sim && <b className="simulation-label">SIMULATION · No inference</b>}
             </div>
             <div className="timeline">
               {events.map((e) => (
@@ -178,8 +203,8 @@ export default function Analysis() {
                   key={e.id}
                   title={timestamp(e.offset)}
                   aria-label={'Seek to ' + timestamp(e.offset)}
-                  className={e.risk.level}
-                  style={{ left: (100 * e.offset) / duration + '%' }}
+                  className={e.risk?.level ?? 'Unknown'}
+                  style={{ left: (100 * e.offset) / duration! + '%' }}
                   onClick={() => seek(e.offset)}
                 />
               ))}
@@ -188,14 +213,19 @@ export default function Analysis() {
           <Panel title="Analysis summary">
             <div className="pad stack">
               <p>
-                {clock(duration)} ·{' '}
-                {prefs.sim ? 'Simulated events only' : 'Upload to configured API'}
+                {clock(duration)} · {complete ? 'Analysis complete' : 'Local recording'}
               </p>
               {busy ? (
                 <>
-                  <progress aria-label="Analysis progress" max="1" value={job?.progress} />
+                  <progress
+                    aria-label="Analysis progress"
+                    max="1"
+                    value={job?.progress ?? undefined}
+                  />
                   <span role="status">
-                    {job ? Math.round(job.progress * 100) + '%' : 'Preparing video…'}
+                    {job?.progress != null
+                      ? Math.round(job.progress * 100) + '%'
+                      : (job?.status ?? 'Submitting…')}
                   </span>
                   <button
                     className="btn"
@@ -203,30 +233,33 @@ export default function Analysis() {
                       cancel()
                       working(false)
                       set(undefined)
-                      fail('Analysis cancelled.')
+                      fail('Local analysis stopped.')
                     }}
                   >
                     Cancel
                   </button>
                 </>
               ) : (
-                <button className="btn primary" disabled={!duration || !data} onClick={analyze}>
+                <button className="btn primary" disabled={!duration || !ready} onClick={analyze}>
                   <ScanLine />
-                  {prefs.sim ? 'Simulate analysis' : 'Upload and analyze'}
+                  Upload and analyze
                 </button>
               )}
               {job?.status === 'cancelled' && <p>Analysis cancelled.</p>}
               {complete && (
                 <>
-                  <b>{events.length} events above threshold</b>
-                  <Export name="analysis" data={{ duration, events }} />
+                  <b>{events.length} matching events</b>
+                  <Export
+                    name="analysis"
+                    data={{ ...job, duration, events, displayThreshold: prefs.confidence }}
+                  />
                 </>
               )}
             </div>
             {events.map((e) => (
               <button className="between line" key={e.id} onClick={() => seek(e.offset)}>
                 {timestamp(e.offset)} · Pothole
-                <Risk level={e.risk.level} />
+                <Risk level={e.risk?.level} />
               </button>
             ))}
           </Panel>
@@ -237,11 +270,6 @@ export default function Analysis() {
           {error}
         </p>
       )}
-      <p className="muted">
-        {prefs.sim
-          ? 'Simulation stays in this tab. Timeline events and boxes are synthetic.'
-          : 'Playback is local. Analysis sends the selected video to ' + prefs.origin + '.'}
-      </p>
     </div>
   )
 }

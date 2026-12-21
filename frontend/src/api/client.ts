@@ -1,25 +1,20 @@
 import { z } from 'zod'
 import {
+  health,
   job,
-  session,
-  snapshot,
-  type Snapshot,
-  type Job,
-  type Session,
-  type Trip,
+  overview,
+  settings,
+  settingsReceipt,
+  notificationChange,
+  id,
 } from '../domain/contracts'
-
-export interface Gateway {
-  read(signal: AbortSignal): Promise<Snapshot>
-  acknowledge(id: string): Promise<void>
-  configure(address: string | null, buzzer: boolean): Promise<void>
-  analyze(file: File, seconds: number, signal: AbortSignal): Promise<Job>
-  poll(id: string, signal: AbortSignal): Promise<Job>
-  cancel(id: string): Promise<void>
-  start(device: string, signal: AbortSignal): Promise<Session>
-  control(id: string, state: Session['state']): Promise<Session>
-  record?(trip: Trip): void
-  sample?(time: number): Trip['events']
+export type Failure = 'unavailable' | 'failed' | 'stale'
+export class ServiceError extends Error {
+  readonly kind: Failure
+  constructor(kind: Failure) {
+    super(kind)
+    this.kind = kind
+  }
 }
 export function validOrigin(value: string) {
   try {
@@ -33,7 +28,12 @@ export function validOrigin(value: string) {
     return false
   }
 }
-export function rest(origin: string): Gateway {
+export const expiresMs = 60_000
+export function isFresh(asOf: string, now = Date.now()) {
+  const age = now - Date.parse(asOf)
+  return age >= -5000 && age < expiresMs
+}
+export function rest(origin: string) {
   async function send<T>(
     path: string,
     schema: z.ZodType<T>,
@@ -41,39 +41,68 @@ export function rest(origin: string): Gateway {
     data?: unknown,
     signal?: AbortSignal,
   ) {
-    if (!validOrigin(origin)) throw Error('Invalid API origin')
+    if (!validOrigin(origin)) throw new ServiceError('unavailable')
     const limit = AbortSignal.timeout(data instanceof FormData ? 120000 : 8000)
-    const response = await fetch(origin + '/api/v1/' + path, {
-      method,
-      signal: signal ? AbortSignal.any([signal, limit]) : limit,
-      cache: 'no-store',
-      redirect: 'error',
-      referrerPolicy: 'no-referrer',
-      headers:
-        data && !(data instanceof FormData) ? { 'Content-Type': 'application/json' } : undefined,
-      body: data instanceof FormData ? data : JSON.stringify(data),
-    })
-    if (!response.ok) throw Error('API request failed')
-    return schema.parse(response.status === 204 ? null : await response.json())
+    let response: Response
+    try {
+      response = await fetch(origin + '/api/v1/' + path, {
+        method,
+        signal: signal ? AbortSignal.any([signal, limit]) : limit,
+        cache: 'no-store',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        headers: {
+          Accept: 'application/json',
+          ...(data && !(data instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: data instanceof FormData ? data : JSON.stringify(data),
+      })
+    } catch (cause) {
+      if (signal?.aborted) throw cause
+      throw new ServiceError('unavailable')
+    }
+    if ([404, 501, 503].includes(response.status)) throw new ServiceError('unavailable')
+    if (!response.ok) throw new ServiceError('failed')
+    if (
+      response.status !== 204 &&
+      !response.headers.get('content-type')?.includes('application/json')
+    )
+      throw new ServiceError('failed')
+    const parsed = schema.safeParse(response.status === 204 ? null : await response.json())
+    if (!parsed.success) throw new ServiceError('failed')
+    const value = parsed.data
+    if (
+      value &&
+      typeof value === 'object' &&
+      'asOf' in value &&
+      typeof value.asOf === 'string' &&
+      !isFresh(value.asOf)
+    )
+      throw new ServiceError('stale')
+    return value
   }
   return {
-    read: (s) => send('overview', snapshot, 'GET', undefined, s),
-    async acknowledge(id) {
-      await send('alerts/' + id + '/ack', z.null(), 'POST')
+    health: (s: AbortSignal) => send('health', health, 'GET', undefined, s),
+    overview: (s: AbortSignal) => send('overview', overview, 'GET', undefined, s),
+    settings: (s: AbortSignal) => send('settings', settings, 'GET', undefined, s),
+    async acknowledge(alertId: string) {
+      await send('alerts/' + id.parse(alertId) + '/ack', z.null(), 'POST')
     },
-    async configure(address, buzzer) {
-      await send('notifications', z.null(), 'PUT', { address, buzzer })
-    },
-    analyze(file, _, s) {
+    configure: (change: z.infer<typeof notificationChange>) =>
+      send('settings/notifications', settingsReceipt, 'PATCH', notificationChange.parse(change)),
+    analyze(file: File, s: AbortSignal) {
       const data = new FormData()
       data.append('video', file, 'clip.' + (file.type === 'video/mp4' ? 'mp4' : 'webm'))
       return send('jobs', job, 'POST', data, s)
     },
-    poll: (id, s) => send('jobs/' + id, job, 'GET', undefined, s),
-    async cancel(id) {
-      await send('jobs/' + id, z.null(), 'DELETE')
+    async poll(jobId: string, s: AbortSignal) {
+      const value = await send('jobs/' + id.parse(jobId), job, 'GET', undefined, s)
+      if (value.id !== jobId) throw new ServiceError('failed')
+      return value
     },
-    start: (device, s) => send('sessions', session, 'POST', { device }, s),
-    control: (id, state) => send('sessions/' + id, session, 'PATCH', { state }),
+    async cancel(jobId: string) {
+      await send('jobs/' + id.parse(jobId), z.null(), 'DELETE')
+    },
   }
 }
+export type Gateway = ReturnType<typeof rest>

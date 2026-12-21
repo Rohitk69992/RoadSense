@@ -7,7 +7,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import type { EventData, Point } from '../domain/contracts'
 import { Empty } from './ui'
-import { useApp } from '../app/state'
+import { title } from './format'
 
 export default function Geo({
   events,
@@ -23,11 +23,11 @@ export default function Geo({
   const node = useRef<HTMLDivElement>(null)
   const [error, setError] = useState(false)
   const navigate = useNavigate()
-  const { prefs } = useApp()
-  const [consent, allow] = useState(prefs.sim)
-  const available = events.some((e) => e.gps) || !!center
+  const [consent, allow] = useState(false)
+  const available = events.some((e) => e.gps?.verified) || !!center
   useEffect(() => {
     if (!consent || !node.current || !available) return
+    setError(false)
     const map = L.map(node.current, {
       zoomControl: !mini,
       scrollWheelZoom: !mini,
@@ -43,7 +43,7 @@ export default function Geo({
     })
     layer
       .on('tileerror', () => setError(true))
-      .on('tileload', () => setError(false))
+
       .addTo(map)
     const points: L.LatLngExpression[] = []
     const group = L.markerClusterGroup({
@@ -52,11 +52,15 @@ export default function Geo({
       showCoverageOnHover: false,
     })
     events.forEach((e) => {
-      if (!e.gps) return
+      if (!e.gps?.verified) return
       points.push(e.gps)
-      const level = e.risk.level
-      const icon = L.divIcon({ className: 'pin ' + level, html: level[0], iconSize: [26, 26] })
-      const marker = L.marker(e.gps, { icon, title: level + ' risk · ' + e.location })
+      const level = e.risk?.level ?? 'Unknown'
+      const icon = L.divIcon({
+        className: 'pin ' + level,
+        html: level === 'Unknown' ? '?' : level[0],
+        iconSize: [26, 26],
+      })
+      const marker = L.marker(e.gps, { icon, title: level + ' risk · ' + title(e) })
       marker.on('click', () => (select ? select(e.id) : navigate('/map?id=' + e.id)))
       group.addLayer(marker)
     })
@@ -70,7 +74,7 @@ export default function Geo({
       map.remove()
     }
   }, [events, available, mini, select, center, navigate, consent])
-  if (!available) return <Empty>No GPS coordinates to display.</Empty>
+  if (!available) return <Empty>No verified hazard coordinates available.</Empty>
   if (!consent)
     return (
       <div className="empty stack">
@@ -83,7 +87,6 @@ export default function Geo({
   return (
     <div className={'geo ' + (mini ? 'mini' : '')}>
       <div ref={node} role="region" aria-label="Hazard locations" />
-      {prefs.sim && <span className="map-label">Simulated GPS</span>}
       {error && (
         <span className="map-error" role="status">
           Map tiles unavailable

@@ -1,8 +1,9 @@
 import { useRef, useState, useLayoutEffect } from 'react'
+import { confidence } from './format'
 import type { EventData } from '../domain/contracts'
 // Use CSS pixels throughout. The browser rasterizes vector borders at screen density.
 export function transform(
-  b: EventData['box'],
+  b: NonNullable<EventData['box']>,
   width: number,
   height: number,
   sourceW: number,
@@ -30,18 +31,19 @@ export function Overlay({ events, w, h }: { events: EventData[]; w: number; h: n
     <div ref={ref} className="overlay">
       {!!(size[0] && size[1] && w && h) &&
         events.map((e) => {
+          if (!e.box) return null
           const rect = transform(e.box, size[0], size[1], w, h)
           return (
-            <div key={e.id} className={'box ' + e.risk.level} style={rect}>
+            <div key={e.id} className={'box ' + (e.risk?.level ?? 'Unknown')} style={rect}>
               <span
                 style={{
                   top: rect.top > 28 ? -26 : 0,
                   left: Math.min(0, Math.max(-rect.left, size[0] - rect.left - 195)),
                 }}
               >
-                {e.risk.level} · {e.tracking ? '#' + e.tracking.id + ' · ' : ''}
-                {Math.round(e.confidence * 100)}%
-                {e.depth && ' · ' + (e.depth.calibrated ? '' : '~') + e.depth.meters + ' m'}
+                {e.risk?.level ?? 'Unknown'} · {e.tracking ? '#' + e.tracking.id + ' · ' : ''}
+                {confidence(e.confidence)}
+                {e.depth?.calibration === 'validated' && ' · ' + e.depth.meters + ' m'}
               </span>
             </div>
           )

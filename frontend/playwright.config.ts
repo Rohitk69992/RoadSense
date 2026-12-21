@@ -3,8 +3,6 @@ const production = process.env.PREVIEW === '1'
 const baseURL = 'http://127.0.0.1:' + (production ? 4182 : 5182)
 export default defineConfig({
   testDir: 'e2e',
-  grep: production ? /production fails closed/ : undefined,
-  grepInvert: production ? undefined : /production fails closed/,
   outputDir: production ? 'test-results/production' : 'test-results/dev',
   workers: 1,
   fullyParallel: false,
@@ -22,7 +20,7 @@ export default defineConfig({
       'npm run ' +
       (production ? 'preview' : 'dev') +
       ' -- --host 127.0.0.1 --strictPort --port ' +
-      (production ? 4182 : 5182),
+      (production ? '4182' : '5182 --mode verification --bypass-lock'),
     url: baseURL,
     timeout: 60000,
   },

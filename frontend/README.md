@@ -1,18 +1,33 @@
-# RoadSense web client
+# RoadSense frontend
 
-Run from this directory with Node 24 and npm.
+From this directory, use Node 24 and npm.
 
 ```powershell
 npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Development opens in **Simulation**. Try Live Drive with the simulated road, then stop to inspect the resulting trip. Browser camera preview stays local. Switch to a trusted FastAPI origin in Settings.
+Open the URL printed by Vite. With dependencies already installed, only the second command is needed. No environment file is required.
 
-Production builds use the API and display a disconnected state when unavailable. Run `npm run build` to generate dist. No environment file is needed.
+Video Analysis validates and previews MP4 and WebM files in the browser. Upload requires an explicit action and a connected, ready service. In Settings, enter a trusted API origin only when the proposed FastAPI contracts are implemented. Preferences and the connection last until reload.
 
-- [Setup, verification and deployment](../reports/frontend/10_BACKEND_INTEGRATION_HANDOFF.md)
-- [API contracts](../reports/frontend/05_API_CONTRACTS.md)
-- [Simulation and evaluation provenance](../reports/frontend/06_SIMULATION_MODE.md)
-- [Test report](../reports/frontend/08_TEST_EXECUTION_REPORT.md)
-- [Security review](../reports/frontend/09_SECURITY_VERIFICATION.md)
+This app contains Command Center, Video Analysis, Hazard Map, Trip History, Alert Center and Settings. The production build uses only the public entry point and its imports. It does not require Git, ML files, environment variables or a backend. Serve only the audited contents of dist. Keep the development server on loopback.
+
+## Verification
+
+```powershell
+npx playwright install chromium --only-shell
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run e2e
+$env:PREVIEW = '1'
+try { npm run e2e } finally { Remove-Item Env:PREVIEW }
+```
+
+Run browser tests sequentially on loopback. Only test code intercepts requests. Deploy static dist with an SPA history fallback.
+
+[Current API changes and boundaries](../reports/workspace_separation/01_WORKSPACE_ARCHITECTURE.md) · [Verification](../reports/workspace_separation/06_TEST_EXECUTION_REPORT.md)
+
+The earlier reports describe previous phases. The workspace separation contract supersedes their readiness, registry and inference fields.
