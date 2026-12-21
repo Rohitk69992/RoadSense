@@ -1,3 +1,4 @@
+import { tempo, useQuality } from '../../src/app/motion'
 import { useState } from 'react'
 import { BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { archive, registry, comparable, metrics, type MetricKey, type Model } from './models'
@@ -32,6 +33,7 @@ const fields: Record<string, (m: Model) => string | number | null | undefined> =
       : null,
 }
 export default function Analytics({ source }: { source: AnalyticsSource }) {
+  const still = useQuality() === 'reduced'
   const remote = source.kind === 'service' ? registry.safeParse(source.payload).data : undefined
   const snapshot = source.kind === 'snapshot' ? archive.safeParse(source.payload).data : undefined
   const [key, choose] = useState<MetricKey>('map50')
@@ -47,7 +49,7 @@ export default function Analytics({ source }: { source: AnalyticsSource }) {
     return [{ label: m.name, experiment: m.experimentId, value }]
   })
   return (
-    <div className="stack">
+    <div className={still ? 'stack owner-grid' : 'stack owner-grid owner-build'}>
       {remote ? (
         <p>
           Model registry · {date(remote.asOf)} ·{' '}
@@ -103,46 +105,52 @@ export default function Analytics({ source }: { source: AnalyticsSource }) {
                 and hardware.
               </p>
               {results.length ? (
-                <ResponsiveContainer width="100%" height={Math.max(145, results.length * 70)}>
-                  <BarChart data={results} layout="vertical" margin={{ right: 66 }}>
-                    <CartesianGrid horizontal={false} stroke="var(--line)" />
-                    <XAxis
-                      type="number"
-                      domain={[
-                        0,
-                        ['latency', 'fps', 'size', 'peakMemory', 'trainingSeconds'].includes(key)
-                          ? 'auto'
-                          : 1,
-                      ]}
-                      tick={{ fill: 'var(--muted)' }}
-                    />
-                    <YAxis
-                      dataKey="label"
-                      type="category"
-                      width={98}
-                      tick={{ fill: 'var(--ink)', fontSize: 12 }}
-                    />
-                    <Tooltip
-                      labelFormatter={(label, payload) =>
-                        String(label) + ' · ' + String(payload[0]?.payload.experiment ?? '')
-                      }
-                      contentStyle={{ background: 'var(--surface)' }}
-                    />
-                    <Bar
-                      dataKey="value"
-                      name={metrics[key]}
-                      fill="#ff7038"
-                      barSize={24}
-                      isAnimationActive={false}
-                      label={{
-                        position: 'right',
-                        fill: 'var(--ink)',
-                        fontSize: 12,
-                        formatter: (v: unknown) => String(Number(Number(v).toPrecision(5))),
-                      }}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
+                <div
+                  className={still ? undefined : 'owner-chart'}
+                  key={key + reference.id}
+                  style={{ '--chart-duration': tempo.chart + 'ms' } as React.CSSProperties}
+                >
+                  <ResponsiveContainer width="100%" height={Math.max(145, results.length * 70)}>
+                    <BarChart data={results} layout="vertical" margin={{ right: 66 }}>
+                      <CartesianGrid horizontal={false} stroke="var(--line)" />
+                      <XAxis
+                        type="number"
+                        domain={[
+                          0,
+                          ['latency', 'fps', 'size', 'peakMemory', 'trainingSeconds'].includes(key)
+                            ? 'auto'
+                            : 1,
+                        ]}
+                        tick={{ fill: 'var(--muted)' }}
+                      />
+                      <YAxis
+                        dataKey="label"
+                        type="category"
+                        width={98}
+                        tick={{ fill: 'var(--ink)', fontSize: 12 }}
+                      />
+                      <Tooltip
+                        labelFormatter={(label, payload) =>
+                          String(label) + ' · ' + String(payload[0]?.payload.experiment ?? '')
+                        }
+                        contentStyle={{ background: 'var(--surface)' }}
+                      />
+                      <Bar
+                        dataKey="value"
+                        name={metrics[key]}
+                        fill="var(--ink)"
+                        barSize={24}
+                        isAnimationActive={false}
+                        label={{
+                          position: 'right',
+                          fill: 'var(--ink)',
+                          fontSize: 12,
+                          formatter: (v: unknown) => String(Number(Number(v).toPrecision(5))),
+                        }}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
               ) : (
                 <p className="empty" role="status">
                   No measured {metrics[key]} for this selection.

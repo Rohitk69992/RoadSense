@@ -8,7 +8,7 @@ const forbidden = [
   /__REGISTRY_ARCHIVE__|09_EXPERIMENT|reports[/\\](local_training|model_training)|repository snapshot|experiment comparison|model (registry|analytics)|\/analytics\b|\/owner\b|\/models\b/i,
   /experiment_?id|model_architecture|dataset_version|map5095|mAP50|trainingSeconds|adapterId|peakMemory|deployment candidate|recharts|best_checkpoint_path/i,
   /YOLO(?:11|26)|RF[-_ ]?DETR|D[-_ ]?FINE Large|EXP[-_]\d+|roadsense_pothole|revision["']?\s*:\s*["'][\da-f]{40}|\.onnx\b|\.pt\b/i,
-  /Analytics-[\w-]+\.js|sourceMappingURL|__fixtures__|test-only|Legacy test street|createSimulation|Live Drive|Bengaluru|MG Road/i,
+  /owner-build|owner-grid|internal-test|test-detector|Test extension seven|Legacy test street|Analytics-[\w-]+\.js|sourceMappingURL|__fixtures__|test-only|createSimulation|Live Drive|Bengaluru|MG Road/i,
 ]
 const entries = readdirSync(root, { recursive: true, withFileTypes: true })
 let count = 0

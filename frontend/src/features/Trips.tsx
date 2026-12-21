@@ -33,7 +33,7 @@ export default function Trips() {
     )
   const current = list.find((t) => t.id === id) ?? list[0]
   return (
-    <div className="stack">
+    <div className="history stack">
       <div className="row">
         <input
           type="search"
@@ -53,7 +53,7 @@ export default function Trips() {
           <option>Longest</option>
         </select>
       </div>
-      <div className="columns even">
+      <div className={current ? 'columns even' : 'archive'}>
         <Panel title="Driving sessions">
           {list.length ? (
             list.map((t) => (
@@ -72,7 +72,12 @@ export default function Trips() {
               </button>
             ))
           ) : (
-            <Empty available={!!data?.trips}>No matching sessions.</Empty>
+            <div className="archive-empty">
+              <Empty available={!!data?.trips}>No matching sessions.</Empty>
+              {!data?.trips && (
+                <p>Connect a service in Settings to browse recorded trips and export a session.</p>
+              )}
+            </div>
           )}
         </Panel>
         {current && (

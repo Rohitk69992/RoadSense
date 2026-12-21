@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
-import { UploadCloud, ScanLine, X } from 'lucide-react'
+import { FileVideo, ScanLine, X } from 'lucide-react'
 import { useApp } from '../app/state'
 import { Overlay } from '../shared/Overlay'
 import { clock } from '../shared/format'
@@ -117,7 +117,7 @@ export default function Analysis() {
     [job, duration, prefs.confidence],
   )
   return (
-    <div className="stack">
+    <div className="analysis stack">
       <p role="status" className="muted">
         {ready
           ? 'Playback is local. Upload and analyze sends the selected video to ' +
@@ -139,7 +139,9 @@ export default function Analysis() {
             load(e.dataTransfer.files[0])
           }}
         >
-          <UploadCloud />
+          <div className="film-mark">
+            <FileVideo />
+          </div>
           <h2>Drop a road video here</h2>
           <p>MP4 or WebM · Up to 500 MB</p>
           <button className="btn primary" onClick={() => input.current?.click()}>
@@ -196,6 +198,10 @@ export default function Analysis() {
                 w={video.current?.videoWidth ?? 0}
                 h={video.current?.videoHeight ?? 0}
               />
+            </div>
+            <div className="between playtime">
+              <span>{timestamp(time)}</span>
+              <span>{clock(duration)}</span>
             </div>
             <div className="timeline">
               {events.map((e) => (
@@ -263,6 +269,24 @@ export default function Analysis() {
               </button>
             ))}
           </Panel>
+        </div>
+      )}
+      {!file && (
+        <div className="video-guide">
+          <div>
+            <h3>Local playback</h3>
+            <p>
+              Choose a recording to inspect it on this device. Selecting a file keeps it in your
+              browser.
+            </p>
+          </div>
+          <div>
+            <h3>Service analysis</h3>
+            <p>
+              When video processing is available, use Upload and analyze to send the clip. Review
+              returned events on the timeline.
+            </p>
+          </div>
         </div>
       )}
       {error && (

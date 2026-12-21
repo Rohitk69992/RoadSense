@@ -35,7 +35,7 @@ test.afterEach(() => expect(errors).toEqual([]))
 
 test('clean startup and removed route do not load any provider', async ({ page }) => {
   await page.goto('/drive')
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/workspace$/)
   await expect(page.getByRole('heading', { name: 'Command Center' })).toBeVisible()
   await expect(page.getByText('Backend not configured').first()).toBeVisible()
   await expect(page.locator('.event,.trip,.notice,.pin,.geo,a[href="/drive"]')).toHaveCount(0)
@@ -82,7 +82,7 @@ test('retired routes and browser role claims cannot reveal owner navigation', as
     '/model-analytics',
   ]) {
     await page.goto(url)
-    await expect(page).toHaveURL(/\/$/)
+    await expect(page).toHaveURL(/\/workspace$/)
     await expect(page.locator('h1')).toHaveText('Command Center')
     await expect(page.getByText('Open video analysis')).toBeVisible()
     await expect(
@@ -126,7 +126,8 @@ test('source and retired assets never serve engineering content', async ({ reque
   }
 })
 test('navigation, responsive bounds and accessibility', async ({ page }) => {
-  await page.goto('/')
+  test.setTimeout(130000)
+  await page.goto('/workspace')
   for (const title of routes) {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.getByRole('navigation').getByRole('link', { name: title, exact: true }).click()
@@ -142,7 +143,7 @@ test('navigation, responsive bounds and accessibility', async ({ page }) => {
     await page.waitForTimeout(300)
     await page.screenshot({ path: 'test-results/' + title + '.png' })
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze()
     expect
       .soft(
@@ -153,12 +154,17 @@ test('navigation, responsive bounds and accessibility', async ({ page }) => {
         title,
       )
       .toEqual([])
-    for (const width of [820, 360, 320]) {
+    for (const width of [1920, 1440, 1280, 1024, 820, 768, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 760 })
       await page.waitForTimeout(120)
       expect
         .soft(await page.evaluate(() => document.documentElement.scrollWidth), title)
         .toBeLessThanOrEqual(width)
+      if (width === 390 || width === 1024)
+        await page.screenshot({
+          path: 'test-results/creative/' + title + '-' + width + '.png',
+          fullPage: true,
+        })
       if (width === 360 && title === 'Command Center')
         await page.screenshot({ path: 'test-results/mobile.png', fullPage: true })
     }

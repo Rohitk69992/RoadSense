@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useApp } from '../app/state'
 import Geo from '../shared/Geo'
 import { Severity, Panel, Detail, Empty, Risk } from '../shared/ui'
@@ -16,19 +16,37 @@ export default function MapPage() {
     [events, filter],
   )
   const current = list.find((e) => e.id === id)
-  return (
-    <div className="stack">
-      <div className="columns">
-        <div className="panel">
-          {events ? (
-            <Geo
-              events={list}
-              select={select}
-              center={current?.gps?.verified ? current.gps : undefined}
-            />
-          ) : (
+  if (!events)
+    return (
+      <div className="map-view columns">
+        <div className="map-sheet">
+          <div className="no-map">
+            <h2>Hazard locations</h2>
             <Empty available={false} />
-          )}
+          </div>
+        </div>
+        <Panel title="Map access">
+          <div className="stack pad">
+            <p>
+              The map needs a hazard record with verified coordinates. You choose when to load tiles
+              from OpenStreetMap.
+            </p>
+            <Link className="text-link" to="/settings">
+              Connection settings ↗
+            </Link>
+          </div>
+        </Panel>
+      </div>
+    )
+  return (
+    <div className="map-view stack">
+      <div className="columns">
+        <div className="map-sheet">
+          <Geo
+            events={list}
+            select={select}
+            center={current?.gps?.verified ? current.gps : undefined}
+          />
         </div>
         <Panel title="Selected hazard">
           {current ? (

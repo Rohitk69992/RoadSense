@@ -11,7 +11,7 @@ Open the URL printed by Vite. With dependencies already installed, only the seco
 
 Video Analysis validates and previews MP4 and WebM files in the browser. Upload requires an explicit action and a connected, ready service. In Settings, enter a trusted API origin only when the proposed FastAPI contracts are implemented. Preferences and the connection last until reload.
 
-This app contains Command Center, Video Analysis, Hazard Map, Trip History, Alert Center and Settings. The production build uses only the public entry point and its imports. It does not require Git, ML files, environment variables or a backend. Serve only the audited contents of dist. Keep the development server on loopback.
+Open / for the editorial landing. Command Center has moved to /workspace. Video Analysis, Hazard Map, Trip History, Alert Center and Settings remain at /video, /map, /trips, /alerts and /settings. Click the wordmark to return to the story. The production build uses only the public entry point and its imports. It does not require Git, ML files, environment variables or a backend. Serve only the audited contents of dist. Keep the development server on loopback.
 
 ## Verification
 
@@ -28,6 +28,6 @@ try { npm run e2e } finally { Remove-Item Env:PREVIEW }
 
 Run browser tests sequentially on loopback. Only test code intercepts requests. Deploy static dist with an SPA history fallback.
 
-[Current API changes and boundaries](../reports/workspace_separation/01_WORKSPACE_ARCHITECTURE.md) · [Verification](../reports/workspace_separation/06_TEST_EXECUTION_REPORT.md)
+[Current API changes and boundaries](../reports/workspace_separation/01_WORKSPACE_ARCHITECTURE.md) · [Redesign verification](../reports/frontend_creative_redesign/14_TEST_EXECUTION_REPORT.md)
 
 The earlier reports describe previous phases. The workspace separation contract supersedes their readiness, registry and inference fields.

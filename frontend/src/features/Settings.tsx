@@ -10,7 +10,7 @@ export default function Settings() {
   const [origin, set] = useState(prefs.origin)
   const [error, fail] = useState('')
   return (
-    <div className="stack">
+    <div className="settings stack">
       <p className="muted">
         Browser preferences last until reload. Service settings require a connection.
       </p>
