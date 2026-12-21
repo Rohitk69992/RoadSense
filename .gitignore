@@ -64,6 +64,7 @@ events.out.tfevents*
 *.xlsx
 *.dump
 *.sql
+!/backend/db/migrations/*.sql
 token*.json
 oauth*
 client_secret*

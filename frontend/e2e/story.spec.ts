@@ -12,7 +12,7 @@ test('landing print controls, horizontal reading and keyboard workspace access',
   })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  await expect(page.locator('.surface')).toHaveAttribute('data-ready', 'true')
+  await expect(page.locator('.scene')).toBeVisible()
   await expect(page.locator('h1')).toContainText('Read the road.')
   await page.waitForTimeout(1150)
   await page.screenshot({ path: 'test-results/creative/hero.png' })
@@ -27,31 +27,27 @@ test('landing print controls, horizontal reading and keyboard workspace access',
       ]),
     )
     .toEqual([])
-  await page.getByRole('button', { name: 'Next illustration' }).click()
+  await page.getByRole('button', { name: 'Next 3D study' }).click()
   await expect(page.locator('.studies')).toContainText('Wireframe')
-  await page.getByRole('button', { name: 'Previous illustration' }).click()
-  await expect(page.locator('.studies')).toContainText('Terrain')
-  await page.locator('.mast').getByText('How it works').click()
-  await expect(page).toHaveURL(/#workflow$/)
-  await expect(page.getByText('Choose a clip.')).toBeInViewport()
-  const y = await page
-    .locator('.workflow')
-    .evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
-  for (const [i, title] of [
-    'Choose a clip.',
-    'Inspect the surface.',
-    'Keep the context.',
-  ].entries()) {
-    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y + 900 * i)
-    await expect(page.getByText(title)).toBeInViewport({ ratio: 0.95 })
-    await page.waitForTimeout(180)
-    await page.screenshot({ path: 'test-results/creative/step-' + i + '.png' })
-  }
+  await page.getByRole('button', { name: 'Next 3D study' }).click()
+  await expect(page.locator('.studies')).toContainText('Point cloud')
+  await page.getByRole('button', { name: 'Previous 3D study' }).click()
+  await expect(page.locator('.studies')).toContainText('Wireframe')
+  await page.locator('.mast').getByText('Pipeline').click()
+  await expect(page).toHaveURL(/#pipeline$/)
+  await expect(page.getByText('Camera acquisition')).toBeVisible()
+  await page.locator('#technology').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: 'test-results/creative/technology.png' })
+  await page.getByRole('button', { name: 'Detection bounds' }).click()
+  await expect(page.getByRole('button', { name: 'Detection bounds' })).toHaveAttribute('aria-pressed', 'true')
   await page.locator('.mapping').scrollIntoViewIfNeeded()
-  await expect(page.locator('.sphere canvas')).toHaveAttribute('data-ready', 'true')
-  await page.locator('.mast').getByText('Open workspace').press('Enter')
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: 'test-results/creative/mapping.png' })
+  await page.locator('.lead').getByRole('link', { name: /Command center/i }).click()
   await expect(page).toHaveURL(/\/workspace$/)
-  await expect(page.getByText('Open video analysis')).toBeVisible()
+  await expect(page.locator('h1')).toHaveText('Command Center')
+  await expect(page.locator('.video-entry')).toBeVisible()
   await expect(page.locator('canvas')).toHaveCount(0)
   await expect(page.locator('main')).toBeFocused()
   expect(failures).toEqual([])
@@ -59,7 +55,7 @@ test('landing print controls, horizontal reading and keyboard workspace access',
 
 test('responsive landing, native mobile reading and working menu', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.surface')).toHaveAttribute('data-ready', 'true')
+  await expect(page.locator('.scene')).toBeVisible()
   for (const width of sizes) {
     await page.setViewportSize({ width, height: width > 900 ? 960 : 840 })
     await page.waitForTimeout(160)
@@ -76,7 +72,7 @@ test('responsive landing, native mobile reading and working menu', async ({ page
     expect.soft(edges, String(width)).toBe(true)
     if (width <= 768) await expect(page.locator('.track')).toHaveCSS('display', 'block')
     if (width === 390 || width === 768) {
-      await page.waitForTimeout(1100)
+      await page.waitForTimeout(700)
       await page.screenshot({ path: 'test-results/creative/landing-' + width + '.png' })
     }
   }
@@ -86,7 +82,8 @@ test('responsive landing, native mobile reading and working menu', async ({ page
   await expect(page).toHaveURL(/#mapping$/)
   await expect(page.locator('.mapping')).toBeInViewport()
   await page.locator('.lead .launch').click()
-  await expect(page.getByText(/Local preview only/)).toBeVisible()
+  await expect(page).toHaveURL(/\/live$/)
+  await expect(page.getByText(/Research prototype/i)).toBeVisible()
 })
 test('static narrative respects user preferences and absent canvas APIs', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

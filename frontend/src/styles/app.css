@@ -210,9 +210,10 @@ dialog::backdrop {
   margin-bottom: clamp(32px, 4vw, 64px);
 }
 .page-title h1 {
+  font-family: var(--display-font);
   font-size: var(--display);
-  line-height: 1.05;
-  letter-spacing: -0.064em;
+  line-height: 1.03;
+  letter-spacing: -0.056em;
   font-weight: 510;
   margin-top: 14px;
 }
