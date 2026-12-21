@@ -1,0 +1,9 @@
+# Security gate
+
+**Public repository exposure remains open.** GitHub metadata reported public visibility. Both remote trees already contain experiment registries, training results and evaluation materials. The remote phase2-webapp tree now also includes frontend/owner/model-analytics source. Public distribution checks cannot restrict access to the repository or historical copies. Review visibility, historical content and private source hosting separately with explicit authorization. No visibility, remote or history changes were made here.
+
+- Gitleaks 8.30.1 with full redaction reported no findings in the tracked and non-ignored working files, all nine reachable Git commits and the built distribution. No ignored local secrets were opened for reporting. Filename review matched the scripts/data directory, with 28 Python sources and sources.json. These are existing acquisition and quality tooling and source metadata.
+- 42 of 42 git check-ignore probes matched. Coverage includes local environment and credential files, private material, media, GPS, weights, raw and processed datasets, artifacts, PostgreSQL and other database state, logs, exports, backups, environments, browser capture output and caches. No new patterns were needed. git diff --check passed.
+- Static review of .dockerignore confirmed a distribution-only context with additional exclusions. Docker was unavailable. No image build was attempted.
+- npm audit reported zero known vulnerabilities. No package or lockfile changes. Client environment projection, source maps and arbitrary static copying remain disabled. No new authentication, tracking, persistence or third-party requests on landing.
+- The public asset audit and offline comparison are recorded in report 10. Only frontend/dist should be deployed after a successful build. No external deployment or cache eviction was performed. Pattern scans do not guarantee absence of every secret or personal record.

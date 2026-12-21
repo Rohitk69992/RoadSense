@@ -6,6 +6,7 @@ import { motion } from 'motion/react'
 import { Brand } from '../shared/Brand'
 import { reveal, useQuality } from './motion'
 
+import { hosted } from '../api/session'
 const Landing = lazy(() => import('../story/Landing'))
 const pages = [
   ['/workspace', 'Command Center', lazy(() => import('../features/Home'))],
@@ -14,6 +15,7 @@ const pages = [
   ['/trips', 'Trip History', lazy(() => import('../features/Trips'))],
   ['/alerts', 'Alert Center', lazy(() => import('../features/Alerts'))],
   ['/settings', 'Settings', lazy(() => import('../features/Settings'))],
+  ...(hosted ? [['/live', 'Live camera', lazy(() => import('../features/Live'))] as const] : []),
 ] as const
 class Boundary extends Component<{ children: ReactNode }> {
   state = { error: false }

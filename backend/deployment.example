@@ -1,0 +1,5 @@
+# Copy to .local/compose.env. Supply independent URL-safe random values.
+RS_ORIGIN=
+RS_REGISTRATION=false
+CLUSTER_PASSWORD=
+SERVICE_PASSWORD=

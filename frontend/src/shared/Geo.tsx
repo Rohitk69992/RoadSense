@@ -24,7 +24,8 @@ export default function Geo({
   const [error, setError] = useState(false)
   const navigate = useNavigate()
   const [consent, allow] = useState(false)
-  const available = events.some((e) => e.gps?.verified) || !!center
+  const available =
+    events.some((e) => e.gps?.verified) || events.some((e) => e.observer) || !!center
   useEffect(() => {
     if (!consent || !node.current || !available) return
     setError(false)
@@ -52,6 +53,15 @@ export default function Geo({
       showCoverageOnHover: false,
     })
     events.forEach((e) => {
+      if (e.observer) {
+        points.push(e.observer)
+        const pin = L.circleMarker(e.observer, { radius: 7, color: '#137bc0' }).bindTooltip(
+          'Observer · accuracy ±' + Math.round(e.observer.accuracyMeters ?? 0) + ' m',
+        )
+        pin.on('click', () => select?.(e.id))
+        group.addLayer(pin)
+        return
+      }
       if (!e.gps?.verified) return
       points.push(e.gps)
       const level = e.risk?.level ?? 'Unknown'
@@ -64,8 +74,13 @@ export default function Geo({
       marker.on('click', () => (select ? select(e.id) : navigate('/map?id=' + e.id)))
       group.addLayer(marker)
     })
-    if (center) map.setView(center, 15)
-    else map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 16 })
+    if (center) {
+      map.setView(center, 15)
+      if (!center.verified)
+        L.circle(center, { radius: center.accuracyMeters ?? 0 })
+          .bindTooltip('Device accuracy')
+          .addTo(map)
+    } else map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 16 })
     map.addLayer(group)
     const observer = new ResizeObserver(() => map.invalidateSize())
     observer.observe(node.current)

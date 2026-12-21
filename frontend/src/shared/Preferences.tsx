@@ -1,13 +1,22 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useApp, useResource } from '../app/state'
 import { notificationChange } from '../domain/contracts'
 import { Toggle, Panel } from './ui'
 
+import { hosted, call } from '../api/session'
 export function Preferences() {
   const { prefs, update, api, health } = useApp()
-  const enabled = health.data?.status === 'online' && health.data.capabilities.notifications
+  const enabled = health.data?.capabilities.notifications === true
   const resource = useResource(prefs.origin, 'settings', api.settings, enabled)
   const config = resource.data?.notifications
+  const [token, code] = useState('')
+  const [smtp, available] = useState(false)
+  useEffect(() => {
+    if (hosted)
+      call('auth/me')
+        .then((v) => available(v.smtp))
+        .catch(() => available(false))
+  }, [])
   const [address, set] = useState('')
   const [message, notify] = useState('')
   const [busy, saving] = useState(false)
@@ -69,29 +78,83 @@ export function Preferences() {
               {config.buzzer ? 'enabled' : 'disabled'}
             </p>
             <Toggle
-              label="External buzzer"
+              label={hosted ? 'Audible live advisories' : 'External buzzer'}
               checked={buzzer ?? config.buzzer}
               onChange={(v) => {
                 change(v)
                 notify('')
               }}
             />
-            <label className="field">
-              New notification email
-              <input
-                type="email"
-                autoComplete="off"
-                value={address}
-                maxLength={254}
-                onChange={(e) => {
-                  set(e.target.value)
-                  notify('')
-                }}
-              />
-            </label>
-            <p className="muted">
-              Leave blank to keep the current address. Applying preferences does not send a message.
-            </p>
+            {(!hosted || smtp) && (
+              <>
+                {hosted && (
+                  <details>
+                    <summary>Verify account email before enabling alerts</summary>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() =>
+                        call('auth/challenge', 'POST')
+                          .then(() => notify('Verification submitted. Check your account inbox.'))
+                          .catch(() => notify('Verification unavailable.'))
+                      }
+                    >
+                      Send verification code
+                    </button>
+                    <label className="field">
+                      Code
+                      <input value={token} onChange={(e) => code(e.target.value)} />
+                    </label>
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={!token}
+                      onClick={() =>
+                        call('auth/confirm', 'POST', { token })
+                          .then(() => {
+                            notify('Address verified. Apply your account email below.')
+                            code('')
+                          })
+                          .catch(() => notify('Code could not be verified.'))
+                      }
+                    >
+                      Verify code
+                    </button>
+                  </details>
+                )}
+                <label className="field">
+                  {hosted ? 'Verified account email' : 'New notification email'}
+                  <input
+                    type="email"
+                    autoComplete="off"
+                    value={address}
+                    maxLength={254}
+                    onChange={(e) => {
+                      set(e.target.value)
+                      notify('')
+                    }}
+                  />
+                </label>
+                <p className="muted">
+                  Leave blank to keep the current address. Applying preferences does not send a
+                  message.
+                </p>
+                {config.emailConfigured && (
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() =>
+                      api
+                        .configure({ address: null })
+                        .then(() => resource.refresh())
+                        .catch(() => notify('Could not disable email'))
+                    }
+                  >
+                    Disable email
+                  </button>
+                )}
+              </>
+            )}
             <button disabled={busy || (!address && buzzer === undefined)} className="btn">
               Apply preferences
             </button>

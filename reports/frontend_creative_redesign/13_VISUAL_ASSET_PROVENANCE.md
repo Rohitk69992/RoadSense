@@ -1,0 +1,6 @@
+# Visual sources
+
+- Original RoadSense stripe mark in src/mark.svg. Original terrain equations, particle positions, parametric SVG prints, circle engraving and grid treatments in story, shared/Overview and CSS. These assets represent decorative geometry.
+- The globe uses [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) under the [public domain terms](https://www.naturalearthdata.com/about/terms-of-use/). A one-time conversion intersected the 127 polygon features from [ne_110m_land.geojson](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) with integer latitude rows from −89 to 89 degrees. Sorted longitude intersections rounded to whole degrees form src/story/land.ts. The browser projects those intervals onto a sphere. No operational marker, IP lookup or remote dataset request.
+- Existing @fontsource-variable/inter supplies Inter under SIL OFL 1.1. The local system supplies monospace. Existing Lucide React icons retain package licensing. No stock photos, tracking pixels or outside font loaders.
+- The functional Leaflet surface keeps the [OpenStreetMap contributors attribution](https://www.openstreetmap.org/copyright) and explicit tile consent. The story globe does not request tiles. Test images and browser captures are local ignored outputs.

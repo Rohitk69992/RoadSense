@@ -40,6 +40,12 @@ export default function MapPage() {
     )
   return (
     <div className="map-view stack">
+      {events.some((e) => e.observer) && (
+        <p>
+          Blue circles mark observer positions at detection time. Exact pothole coordinates are
+          unknown.
+        </p>
+      )}
       <div className="columns">
         <div className="map-sheet">
           <Geo

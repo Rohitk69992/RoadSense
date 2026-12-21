@@ -1,0 +1,27 @@
+.access {
+  max-width: 34rem;
+  margin: 8vh auto;
+  padding: 1.5rem;
+}
+.access .row {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.access h1 {
+  font-size: 2rem;
+}
+.live-view canvas {
+  display: block;
+  width: 100%;
+  background: #10191e;
+  border-radius: 12px;
+}
+.live-view canvas[hidden] {
+  display: none;
+}
+.live-view .row {
+  flex-wrap: wrap;
+}
+.live-view select {
+  max-width: 100%;
+}

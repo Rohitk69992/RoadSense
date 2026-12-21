@@ -1,0 +1,48 @@
+name: Validate RoadSense
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Secret scan
+        run: docker run --rm -v "$PWD:/source:ro" zricethezav/gitleaks:v8.28.0 git /source --redact=100 --log-opts=--all
+      - name: API and persistence
+        working-directory: backend
+        run: |
+          python -m pip install uv==0.12.2
+          export PATH="$(pg_config --bindir):$PATH"
+          uv sync --locked
+          uv run ruff format --check .
+          uv run ruff check .
+          uv run mypy .
+          uv run pip-audit --local
+          uv run python local.py init
+          trap 'uv run python local.py stop' EXIT
+          uv run python verify.py
+          uv run python backup.py
+      - name: Public client
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          PREVIEW=1 npm run e2e
+      - name: Build only
+        run: docker build -f backend/Dockerfile -t roadsense-check .

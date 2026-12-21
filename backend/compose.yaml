@@ -1,0 +1,65 @@
+name: roadsense
+x-runtime: &runtime
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+  environment: &app
+    RS_DB: postgresql://service:${SERVICE_PASSWORD:?set service password}@db/roadsense
+    RS_ORIGIN: ${RS_ORIGIN:?set canonical origin}
+    RS_REGISTRATION: ${RS_REGISTRATION:-false}
+  volumes:
+    - artifacts:/var/roadsense
+  read_only: true
+  tmpfs:
+    - /tmp:size=134217728,mode=1777
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  stop_grace_period: 35s
+  mem_limit: 1536m
+  cpus: 2
+  pids_limit: 128
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: roadsense
+      POSTGRES_PASSWORD: ${CLUSTER_PASSWORD:?set database password}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","roadsense"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    mem_limit: 1024m
+  migrate:
+    <<: *runtime
+    environment:
+      <<: *app
+      RS_ADMIN: postgresql://postgres:${CLUSTER_PASSWORD}@db/roadsense
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python","bootstrap.py"]
+  api:
+    <<: *runtime
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8123:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request,os;from urllib.parse import urlsplit;urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/health/live',headers={'Host':urlsplit(os.environ['RS_ORIGIN']).netloc}),timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *runtime
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python","worker.py"]
+volumes:
+  artifacts:
+  pg:

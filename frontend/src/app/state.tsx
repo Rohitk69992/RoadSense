@@ -4,13 +4,14 @@ import { MotionConfig } from 'motion/react'
 import { rest, isFresh, expiresMs, ServiceError, type Gateway } from '../api/client'
 import type { Overview, Health } from '../domain/contracts'
 
+import { hosted } from '../api/session'
 const initial = {
   dark: false,
   reduced: false,
   large: false,
   visual: true,
   confidence: 0,
-  origin: '',
+  origin: hosted ? location.origin : '',
 }
 type Preferences = typeof initial
 const labels = {

@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import { useApp } from '../app/state'
 import { clock, date } from '../shared/format'
 import { Panel, Export, Empty, EventRow } from '../shared/ui'
+import { hosted, call } from '../api/session'
 export default function Trips() {
   const {
     overview: { data },
@@ -34,6 +35,24 @@ export default function Trips() {
   const current = list.find((t) => t.id === id) ?? list[0]
   return (
     <div className="history stack">
+      {hosted && current && (
+        <div className="row">
+          <a className="btn" download="trip.json" href={'/api/v1/trips/' + current.id + '/export'}>
+            Export selected trip with locations
+          </a>
+          <button
+            className="btn"
+            onClick={() => {
+              if (confirm('Delete this trip and associated observations?'))
+                call('trips/' + current.id, 'DELETE')
+                  .then(() => location.reload())
+                  .catch(() => alert('Deletion failed'))
+            }}
+          >
+            Delete selected trip
+          </button>
+        </div>
+      )}
       <div className="row">
         <input
           type="search"

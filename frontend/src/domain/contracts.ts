@@ -25,6 +25,7 @@ export const detection = record
     at: timestamp.nullish(),
     location: label.nullish(),
     gps: gps.nullish(),
+    observer: gps.nullish(),
     box: box.nullish(),
     confidence: ratio.nullish(),
     tracking: z.strictObject({ id, ageFrames: z.number().int().positive().nullish() }).nullish(),

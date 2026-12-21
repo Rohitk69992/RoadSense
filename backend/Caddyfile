@@ -1,0 +1,10 @@
+{$RS_DOMAIN} {
+  request_body {
+    max_size 68157440
+  }
+  reverse_proxy 127.0.0.1:8123 {
+    transport http {
+      response_header_timeout 125s
+    }
+  }
+}

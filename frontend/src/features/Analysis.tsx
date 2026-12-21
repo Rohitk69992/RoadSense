@@ -10,6 +10,7 @@ import { canAnalyze, type Job } from '../domain/contracts'
 function timestamp(seconds: number) {
   return clock(seconds) + '.' + String(Math.floor((seconds % 1) * 1000)).padStart(3, '0')
 }
+import { hosted } from '../api/session'
 export default function Analysis() {
   const { prefs, api, health } = useApp()
   const ready = canAnalyze(health.data)
@@ -255,6 +256,11 @@ export default function Analysis() {
               {complete && (
                 <>
                   <b>{events.length} matching events</b>
+                  {hosted && job && (
+                    <a className="btn" href={'/api/v1/jobs/' + job.id + '/download'}>
+                      Download annotated video
+                    </a>
+                  )}
                   <Export
                     name="analysis"
                     data={{ ...job, duration, events, displayThreshold: prefs.confidence }}

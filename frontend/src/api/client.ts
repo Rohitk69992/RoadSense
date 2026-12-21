@@ -1,3 +1,4 @@
+import { hosted, expired } from './session'
 import { z } from 'zod'
 import {
   health,
@@ -53,6 +54,12 @@ export function rest(origin: string) {
         referrerPolicy: 'no-referrer',
         headers: {
           Accept: 'application/json',
+          ...(hosted
+            ? {
+                'X-RoadSense': '1',
+                ...(data instanceof FormData ? { 'Idempotency-Key': crypto.randomUUID() } : {}),
+              }
+            : {}),
           ...(data && !(data instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
         },
         body: data instanceof FormData ? data : JSON.stringify(data),
@@ -61,6 +68,7 @@ export function rest(origin: string) {
       if (signal?.aborted) throw cause
       throw new ServiceError('unavailable')
     }
+    if (hosted && response.status === 401) expired()
     if ([404, 501, 503].includes(response.status)) throw new ServiceError('unavailable')
     if (!response.ok) throw new ServiceError('failed')
     if (

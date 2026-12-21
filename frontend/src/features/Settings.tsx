@@ -5,6 +5,8 @@ import { validOrigin } from '../api/client'
 import { Toggle, Panel } from '../shared/ui'
 import { Preferences } from '../shared/Preferences'
 import { Locate } from '../services/location'
+import { AccountPanel } from '../app/Access'
+import { hosted } from '../api/session'
 export default function Settings() {
   const { prefs, update, health, overview, refresh } = useApp()
   const [origin, set] = useState(prefs.origin)
@@ -54,38 +56,42 @@ export default function Settings() {
           <Preferences />
         </div>
         <div className="stack">
-          <Panel title="API connection">
-            <div className="pad stack">
-              <label className="field">
-                FastAPI origin
-                <input value={origin} onChange={(e) => set(e.target.value)} type="url" />
-              </label>
-              <p className="muted">
-                Use a trusted HTTPS origin or local development server. Analysis uploads and
-                notification settings go to this address.
-              </p>
-              <button
-                className="btn"
-                onClick={() => {
-                  if (!validOrigin(origin)) {
-                    fail('Enter an origin without a path, credentials or query.')
-                    return
-                  }
-                  fail('')
-                  update({ origin })
-                  if (origin === prefs.origin) refresh()
-                }}
-              >
-                Connect to API
-              </button>
-              {prefs.origin && (
-                <button className="btn" onClick={() => update({ origin: '' })}>
-                  Disconnect API
+          {hosted ? (
+            <AccountPanel />
+          ) : (
+            <Panel title="API connection">
+              <div className="pad stack">
+                <label className="field">
+                  FastAPI origin
+                  <input value={origin} onChange={(e) => set(e.target.value)} type="url" />
+                </label>
+                <p className="muted">
+                  Use a trusted HTTPS origin or local development server. Analysis uploads and
+                  notification settings go to this address.
+                </p>
+                <button
+                  className="btn"
+                  onClick={() => {
+                    if (!validOrigin(origin)) {
+                      fail('Enter an origin without a path, credentials or query.')
+                      return
+                    }
+                    fail('')
+                    update({ origin })
+                    if (origin === prefs.origin) refresh()
+                  }}
+                >
+                  Connect to API
                 </button>
-              )}
-              {error && <p role="alert">{error}</p>}
-            </div>
-          </Panel>
+                {prefs.origin && (
+                  <button className="btn" onClick={() => update({ origin: '' })}>
+                    Disconnect API
+                  </button>
+                )}
+                {error && <p role="alert">{error}</p>}
+              </div>
+            </Panel>
+          )}
           <Panel title="System diagnostics">
             <div className="pad stack">
               <dl>

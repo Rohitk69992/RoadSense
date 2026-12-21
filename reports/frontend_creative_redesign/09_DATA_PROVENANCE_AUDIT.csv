@@ -1,0 +1,13 @@
+Surface,Source,Validation,Missing or disabled state
+Service label and upload,health response,Envelope freshness and online capability plus processingRef,Distinct service label and disabled upload
+Command Center and previews,Shared components and overview,No data fixture or automatic API origin,Directory or resource status
+Clip file and elapsed time,User file and HTML video metadata,MP4 or WebM plus extension size and positive duration,No player or decoded duration until selected
+Job status and progress,User initiated REST operation,Current response identity and cancellation signal,No invented job or percent
+Results and boxes,Completed job events,Processing reference and source match plus video bounds and containment transform,No event or box without evidence
+Severity confidence and depth,Event record,Explicit severity and bounded confidence plus calibration validation,Unknown or unavailable
+Location and map,Verified record GPS and explicit tile request,Source plus coordinate bounds and verified flag,No marker or external tiles
+Trips and downloads,Validated session records,Identity and event association plus user selection,Unavailable or empty and no export
+Notifications and unread,Validated alerts,Explicit acknowledgement false and visual preference,No synthetic indicators
+Settings and device check,Local preferences or service receipt or permission response,Explicit action and confirmed configuration,Connection or permission status
+Owner comparisons,Private typed payload only,Registry archive and comparison rules,No placeholder values
+Landing geometry and numerals,Design geometry and editorial ordering,Illustration only with no event input or API origin,Static fallback

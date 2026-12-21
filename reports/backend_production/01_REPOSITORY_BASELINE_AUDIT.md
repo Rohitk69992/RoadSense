@@ -1,0 +1,7 @@
+# Inspected baseline before implementation
+
+Web phase2-webapp at cfd91ca tracked origin. Existing untracked frontend_creative_redesign reports excluded from edits. ML main b52942a has local training and report changes, kept read-only. Other worktrees left alone. Public repository requires private deployment assets to remain external.
+
+React Router landing, workspace, video, map, trips, alerts and settings had standalone navigation, local playback and presentation, strict Zod contracts and a REST client. No server implementation or default origin. Health, jobs, map records, acknowledgements and settings depended on an external server. Owner source and build audit already separated. No evidence of functioning identity, durable inference or authorization. No live camera page, trip capture or persistent service. No invented records needed to preserve empty states. Keep public build audit, existing visual system and standalone regressions.
+
+Local PostgreSQL 14 and 18 services pre-existing, no PostGIS control file. Docker missing. Python 3.11, uv, FFmpeg and PostgreSQL 18 tools present. RTX 3050 4 GiB shared with training environment, limited available RAM. Prefer bounded CPU tests. Local registry contained completed YOLO11n continuation with best checkpoint and validation metrics. Interrupted YOLO11x was ineligible. No evidence supporting release of YOLO26x, RF-DETR Large or 2XL or D-FINE Large. No verified live SMTP, external storage, TLS endpoint or real device authorization. Scans at baseline in progress ledger.
