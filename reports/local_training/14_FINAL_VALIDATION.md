@@ -1,6 +1,6 @@
 # RoadSense — Local Training Final Validation Gates
 
-**Status: LOCAL INFRASTRUCTURE READY · LOCAL GPU VERIFIED · LOCAL SMOKE TRAINING COMPLETE · CLOUD CHECKPOINT RECOVERED · LOCAL TRAINING RUNNING**
+**Status: LOCAL INFRASTRUCTURE READY · LOCAL GPU VERIFIED · LOCAL SMOKE TRAINING COMPLETE · CLOUD CHECKPOINT RECOVERED · LOCAL BASELINE COMPLETE**
 
 Date: `2026-12-20` | Base commit: `9cc3f3411c592715f8202ec857902901a12bd013` | Branch: `main`
 
@@ -22,7 +22,7 @@ Date: `2026-12-20` | Base commit: `9cc3f3411c592715f8202ec857902901a12bd013` | B
 | Real optimizer step executed | PASS | Verified AdamW step in profiler, smoke train, and live run |
 | Real smoke training executed | PASS | `EXP-001_SMOKE` 2 epochs (`2.11 GiB` peak VRAM, `208.5s` ep2, `mAP50=0.1404`) |
 | Real interruption recovery verified | PASS | `STOP.request` graceful stop ep0 -> real GPU `resume=True` ep1 -> `COMPLETE` |
-| Local full training started | PASS | `EXP-001-LOCAL-CONT` running live (PID `17100`, epoch 38 -> 100, `batch=16`, `nbs=64`, `workers=1`) |
+| Local full training started | PASS | `EXP-001-LOCAL-CONT` **COMPLETE** (100/100 epochs, `18,948.8s`, `2.13 GiB` peak VRAM, 0 persist errors) |
 | All six architecture candidates retained | PASS | EXP-001..EXP-006 all preserved in configs, feasibility CSV, and registry |
 | Architecture-specific feasibility measured | PASS (YOLO) / BLOCKED (Transformers) | EXP-001/002/003 `TRAINABLE_OPTIMIZED`; EXP-004/005/006 `BLOCKED_PENDING_COMPATIBILITY` (venvs not yet provisioned) |
 | Resource monitoring verified | PASS | `telemetry.jsonl` caught RAM drop to `0.38 GiB` during `workers=2` smoke -> switched live run to `workers=1` |
@@ -30,4 +30,4 @@ Date: `2026-12-20` | Base commit: `9cc3f3411c592715f8202ec857902901a12bd013` | B
 | Automated tests executed | PASS | 44/44 passed (Py 3.11) + 25/25 `tests/model_training` passed (`.venv_yolo`) |
 | Repository security verified | PASS | `gitleaks` exit=0 on history + 7 dirs; 0 tracked `data/` or `artifacts/` |
 | Licensing limitations documented | PASS | CC BY-NC 3.0 (RDD2020), AGPL-3.0 (YOLO), Apache 2.0 (RF-DETR L / D-FINE L), PML 1.0 (RF-DETR 2XL) |
-| Actual evaluation metrics recorded when available | PENDING | Awaiting `EXP-001-LOCAL-CONT` completion (cloud snapshot at ep37: `mAP50=0.3545`, `mAP50-95=0.15954`) |
+| Actual evaluation metrics recorded when available | PASS (Baseline) / PENDING (Others) | `EXP-001-LOCAL-CONT` val: `mAP50=0.4241` (`Ultra 0.4264`), `mAP50-95=0.1974` (`Ultra 0.1977`), `AP_small=0.0134`, `neg_FPR=0.0733`, `63.18 FPS` (`test` & external sealed) |

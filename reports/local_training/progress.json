@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "phase": "local_migration_and_training",
-  "status": "LOCAL_TRAINING_RUNNING",
-  "updated_at": "2026-12-20T17:03:30+00:00",
+  "status": "LOCAL_BASELINE_COMPLETE",
+  "updated_at": "2026-12-20T22:26:00+00:00",
   "repository": "https://github.com/Rohitk69992/RoadSense",
   "branch": "main",
   "commit": "9cc3f3411c592715f8202ec857902901a12bd013",
@@ -19,8 +19,26 @@
     "ultralytics_version": "8.4.250",
     "internal_torch_inspection": "PASS"
   },
-  "running_process_pid": 17100,
-  "active_experiment": "EXP-001-LOCAL-CONT",
+  "completed_baseline": {
+    "experiment_id": "EXP-001-LOCAL-CONT",
+    "epochs_completed": 100,
+    "duration_sec": 18948.8,
+    "peak_vram_gib": 2.13,
+    "best_pt_sha256": "ce704526b6ef044caaecf3feb612ff8c50a70e096a191379b97c565fe048f7ec",
+    "latest_pt_sha256": "c39707d4af82720b7596196025ed02dde9389bd15988ca03f8370e5f8c5ba33a",
+    "val_ultralytics_map50": 0.42642,
+    "val_ultralytics_map50_95": 0.19768,
+    "val_common_map50": 0.42411,
+    "val_common_map50_95": 0.19735,
+    "val_ap_small": 0.01338,
+    "val_ap_medium": 0.12622,
+    "val_ap_large": 0.18886,
+    "val_neg_image_fpr": 0.07333,
+    "latency_batch1_ms": 15.827,
+    "fps_batch1": 63.18
+  },
+  "running_process_pid": null,
+  "active_experiment": null,
   "stages": {
     "00": { "name": "Repository inspection and security preflight", "state": "COMPLETE" },
     "01": { "name": "Local hardware detection", "state": "COMPLETE" },
@@ -34,17 +52,17 @@
     "09": { "name": "Real local YOLO11n smoke training", "state": "COMPLETE" },
     "10": { "name": "Real interruption and checkpoint recovery validation", "state": "COMPLETE" },
     "11": { "name": "Import and continue existing YOLO11n checkpoint", "state": "COMPLETE" },
-    "12": { "name": "Start actual local YOLO11n training", "state": "IN_PROGRESS", "pid": 17100 },
+    "12": { "name": "Start actual local YOLO11n training", "state": "COMPLETE" },
     "13": { "name": "Profile remaining architectures", "state": "PARTIAL", "note": "EXP-002 & EXP-003 profiled TRAINABLE_OPTIMIZED; EXP-004..006 BLOCKED_PENDING_COMPATIBILITY pending venv setup" },
     "14": { "name": "Implement justified architecture-specific memory optimizations", "state": "COMPLETE" },
     "15": { "name": "Execute remaining feasible architecture experiments", "state": "PENDING" },
     "16": { "name": "Hyperparameter optimization", "state": "PENDING" },
-    "17": { "name": "Comparative evaluation", "state": "PENDING" },
+    "17": { "name": "Comparative evaluation", "state": "PARTIAL", "note": "EXP-001-LOCAL-CONT val complete; others pending" },
     "18": { "name": "Ensemble investigation", "state": "PENDING" },
     "19": { "name": "Final model selection", "state": "PENDING" },
     "20": { "name": "Model export", "state": "PENDING" },
     "21": { "name": "Video inference validation", "state": "PENDING" },
     "22": { "name": "Final testing and security verification", "state": "COMPLETE" }
   },
-  "continuation_instructions": "EXP-001-LOCAL-CONT is running on RTX 3050 (PID 17100, epochs 38->100). Monitor via .\\tools\\monitor_training.ps1 -Experiment EXP-001-LOCAL-CONT. Stop gracefully via .\\tools\\stop_training.ps1 -Experiment EXP-001-LOCAL-CONT. If stopped or rebooted, resume via .\\tools\\resume_local.ps1 -Experiment EXP-001-LOCAL-CONT -Detached -Batch 16 -Workers 1."
+  "continuation_instructions": "EXP-001-LOCAL-CONT (YOLO11n 640px) is COMPLETE (best.pt in artifacts/checkpoints/EXP-001-LOCAL-CONT/best.pt). Next: choose EXP-002 (YOLO11x @ 768px b=2, ~24.8 hrs est.), EXP-003 (YOLO26x @ 768px b=2, ~27.4 hrs est.), high-res YOLO11n @ 960/1280px, or provision .venv_rfdetr / .venv_dfine / .venv_rfdetr_plus via .\\tools\\setup_local.ps1."
 }

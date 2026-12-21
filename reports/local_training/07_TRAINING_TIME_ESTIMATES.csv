@@ -1,5 +1,5 @@
 experiment_id,architecture,resolution,physical_batch_size,epochs_target,epochs_remaining,batches_per_epoch,step_duration_ms,measured_vs_estimated,epoch_sec,total_hours,feasibility_band,notes
-EXP-001-LOCAL-CONT,YOLO11n,640,16,100,63,350,158.39,MEASURED_REAL_EPOCH,208.54,3.65,PRACTICALLY_FEASIBLE,"Real Epoch 2 smoke measured 208.54s (workers=2); 1.64x faster than Colab T4 (342s). Remaining 63 epochs ~3.65-4.4 hrs (workers=1)."
+EXP-001-LOCAL-CONT,YOLO11n,640,16,100,0,350,158.39,MEASURED_COMPLETE,272.1,5.26,COMPLETE,"Completed epochs 38->100 in 18948.8s (5.26 hrs, ~272s/epoch w/ workers=1; 1.26x faster than Colab T4's 342s/epoch). Peak 2.13 GiB VRAM, 58-59C."
 EXP-002,YOLO11x,960,1,100,100,5586,246.99,COMPUTE_PROFILE_ESTIMATE,1485.08,41.25,TECHNICALLY_FEASIBLE_SLOW,"GPU compute only; real 4K JPEG I/O may overlap well because GPU step >> decode."
 EXP-002,YOLO11x,768,2,100,100,2793,295.97,COMPUTE_PROFILE_ESTIMATE,891.0,24.75,TECHNICALLY_FEASIBLE_SLOW,"Recommended BatchNorm-safe YOLO11x option (~1.0 day)."
 EXP-002,YOLO11x,640,2,100,100,2793,229.06,COMPUTE_PROFILE_ESTIMATE,690.0,19.17,TECHNICALLY_FEASIBLE_SLOW,"Comparable 640px vs YOLO11n (<1 day)."

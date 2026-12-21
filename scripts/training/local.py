@@ -433,7 +433,15 @@ def _cmd_evaluate(rt: LocalWindowsRuntime, args: argparse.Namespace) -> int:
 
     data_yaml = resolve_yolo_data_yaml(rt.prepare_dataset_layout("yolo"), rt.evaluation_dir() / eid)
     model = YOLO(str(weights))
-    metrics = model.val(data=str(data_yaml), split=args.split, imgsz=args.imgsz or int(exp_cfg["training"]["imgsz"]), batch=args.batch or 4)
+    metrics = model.val(
+        data=str(data_yaml),
+        split=args.split,
+        imgsz=args.imgsz or int(exp_cfg["training"]["imgsz"]),
+        batch=args.batch or 4,
+        project=str(rt.evaluation_dir() / eid),
+        name=f"ultralytics_{args.split}",
+        exist_ok=True,
+    )
     rd = dict(getattr(metrics, "results_dict", {}))
     out_path = rt.evaluation_dir() / eid / f"val_metrics_{args.split}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
