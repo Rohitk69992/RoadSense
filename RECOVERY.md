@@ -1,121 +1,123 @@
-# RoadSense recovery
+# RoadSense — Complete Recovery & Archival Guide (`main`)
 
-RoadSense combines pothole dataset preparation and detector training with FastAPI inference, per-session ByteTrack association, hazard events and a Vite client.
+**Archival date:** 2026-12-23
+**Repository URL:** https://github.com/Rohitk69992/RoadSense
+**Default branch:** `main`
+**Recoverable source commit (prior to archival doc/script update):** `1f962e5f02949c885ba2e06b658081d3f26c637f` (code parent `e1d34efa80e2e098f7cebf1ac026c99561f82115`, PR #2 merge)
+**Recovery script:** [`scripts/recover_roadsense.ps1`](scripts/recover_roadsense.ps1) (PowerShell 5.1 & 7+, non-destructive, idempotent)
 
-## Source record for 2026-12-23
+## 1. Branch & Archival Map
 
-[RoadSense](https://github.com/Rohitk69992/RoadSense) on `main` at `e1d34efa80e2e098f7cebf1ac026c99561f82115` is the inspected source before this guide. Source date 2026-12-21T17:30:52+05:30. A commit identifies source, not a last known passing build.
+Do **not** treat a single branch as holding every workstream. Unfinished local work was preserved on dedicated archival branches without rewriting or overwriting `main`:
 
-Branch tips at inspection
+| Branch | Purpose | Source Commit / Base |
+|---|---|---|
+| `main` | Integrated web app + backend + training scripts (PR #1 + PR #2 merged) | `e1d34efa80e2e098f7cebf1ac026c99561f82115` |
+| `archive/local-training-exp002` | Preserves all 12 uncommitted local training WIP files (`resolution_and_tiling.py`, updated infra test, EXP-001 100/100 & EXP-002 24/100 reports) | `ba24be2745b7b61531096bbd46822dd562ed787d` (from `b52942a88aab802514903df99ca19742ad7a411b`) |
+| `archive/phase2-webapp-wip` | Preserves all 46 uncommitted Phase 2 webapp WIP files (7 backend security/IDOR fixes + 39 `reports/backend_production/00-39` docs) | `6dbd2138896271eda2daa427aa1d7d306f7b4e81` (from `2abde08fb9766ffdc166b5c56bfe3f0010af2dd8`) |
+| `phase2-webapp` | Original Phase 2 web app branch (PostgreSQL 18 + FastAPI + React) | `2abde08fb9766ffdc166b5c56bfe3f0010af2dd8` (docs at `ce854bcc647e88c2a02b93016120eba369ea096f`) |
+| `advanced_3d_frontend_roadsense` | 3D WebGL frontend + Live Detection + FastAPI inference backend | `951c88d55c88d260f32f71cbdcbf579cbf055162` |
 
-- `advanced_3d_frontend_roadsense` at `951c88d55c88d260f32f71cbdcbf579cbf055162`
-- `main` at `e1d34efa80e2e098f7cebf1ac026c99561f82115`
-- `phase2-webapp` at `2abde08fb9766ffdc166b5c56bfe3f0010af2dd8`
+## 2. Current Implementation State
 
-Observed checkout pins. To continue one of these snapshots, substitute its hash for the source below. Keep each working directory separate.
+- **Completed:**
+  - Dataset curation & frozen split `roadsense_pothole_v1` (fingerprint `85e713a682206fd40f269ce6e5b7e5b75268115d69d84ad7af52abbea2885948`: 5,586 train / 1,196 val / 1,196 test; 11,179 boxes; seed 42; 4,188 external eval images).
+  - **EXP-001-LOCAL-CONT (YOLO11n, 640px, b=16, FP16):** Completed **100/100** epochs (`mAP50=0.42477`, `mAP50-95=0.19749`, official re-val `mAP50=0.4264`, `mAP50-95=0.1977`, 63.18 FPS on RTX 3050 Laptop 4 GB).
+  - Resolution sensitivity (640/768/960/1280px) and tiled inference evaluation (`archive/local-training-exp002`).
+  - FastAPI inference backend, ByteTrack session tracking, hazard event deduplication, 3D WebGL frontend, Phase 2 PostgreSQL backend & security hardening WIP (`archive/phase2-webapp-wip`).
+- **Pending / In Progress:**
+  - **EXP-002 (YOLO11x, 640px, b=2, FP16):** Gracefully stopped via `STOP.request` at **epoch 24/100** (0-based `epoch: 23`, `mAP50=0.25692`, `mAP50-95=0.10663`, `best_fitness=0.10957`, 22,468.36 s). Resumable checkpoint preserved locally (`artifacts/checkpoints/EXP-002/latest.pt`), **pending approved Google Drive upload**.
+  - `EXP-003` (YOLO26x), `EXP-004` (RF-DETR Large), `EXP-005` (D-FINE Large), `EXP-006` (RF-DETR 2XL) not yet trained.
+  - Full Google Drive backup of checkpoints, external eval tar, manifests, and Phase 2 backend `.local` secrets pending user approval.
+- **Known Issues:**
+  - Clean checkouts lack the external dataset and ignored `.vscode/{tasks,launch,settings}.json` files, so 2 tests in `tests/model_training/test_local_training_infra.py` fail without restored data/editor JSON.
+  - `EXP-002/args.yaml` and `data_resolved.yaml` contain original Windows paths (`C:\final_year_project\...`). Always pass `--adapt-resume` when resuming in a new directory.
+  - Installed Ultralytics trainer reconstructs the LR schedule from saved args and epoch; a separate standalone scheduler state and exact RNG stream replay are not serialized.
+  - `artifacts/experiments/EXP-002/weights/last.pt` (114,368,921 B) is **stripped/inference-only**. Only `artifacts/checkpoints/EXP-002/latest.pt` (341,955,758 B) is resumable.
+- **Next Development Task:**
+  1. Complete approved transfer of RoadSense checkpoints + `roadsense_external_eval_v1.tar` + manifests to Google Drive.
+  2. Verify uploaded sizes and SHA-256 checksums.
+  3. On a GPU host, validate `EXP-002` in a copy and decide whether to resume epochs 25–100 or pivot to `EXP-003` / `RF-DETR`.
 
-- `main` at `b52942a88aab802514903df99ca19742ad7a411b`
-- `phase2-webapp` at `2abde08fb9766ffdc166b5c56bfe3f0010af2dd8`
+## 3. Software & Hardware Requirements
 
-A local checkout was inspected. Git cannot reconstruct private settings, ignored state or unsaved changes. Preserve the index, working files, local refs and any stashes in an encrypted snapshot before changing branch.
+- **OS / Shell:** Windows 10/11, Windows PowerShell 5.1 or PowerShell 7.2+
+- **Tools:** Git for Windows, Python 3.11.9 (`py -3.11`), Node.js LTS (24.x audited) + npm, PostgreSQL 18 (for `phase2-webapp`)
+- **Training GPU baseline:** NVIDIA RTX 3050 Laptop GPU (4 GiB VRAM, driver 617.14), `torch 2.14.1+cu126`, `torchvision 0.29.1+cu126`, `ultralytics 8.4.250` (`requirements/yolo_windows_lock.txt`).
 
-## Fresh Windows checkout
+## 4. External Artifact Status (Google Drive)
 
-Install Git for Windows and PowerShell. Authenticate with an authorized account using Git Credential Manager. Install Python with the Windows launcher. Use 3.11 as a reconstruction baseline unless the project manifest specifies otherwise. Install Node.js and npm. Follow the package engine constraints and lockfile. Start in a new parent directory. Review storage and network requirements before fetching a full clone. Stop after any failed command.
+Existing Google Drive folder: `RoadSense` (`1R6KwmcESU_6ZzXBF9ZCR3dh07LUT1lVm`)
+
+| Artifact | Size (B) | SHA-256 | Drive Status |
+|---|---|---|---|
+| `data/cloud_packages/roadsense_pothole_v1.tar` | `13243187200` | `03a6b7610233e4ebc589714ea6cbfbd145008137d0fd042476b02877eb4ef756` | **Present on Drive** (ID `19CB-f0fTIzSgin5xvfWjtSmW1x2T4CFB`, size + `.sha256` sidecar match; full 13.2 GB read-back hash not performed) |
+| `data/cloud_packages/roadsense_external_eval_v1.tar` | `1959444480` | `b9717c54442e326f731a7362cf096f5bd7fa30dff4fefa533d22ced83679e313` | Pending approved upload |
+| `artifacts/checkpoints/EXP-001-LOCAL-CONT/best.pt` | `5516058` | `ce704526b6ef044caaecf3feb612ff8c50a70e096a191379b97c565fe048f7ec` | Pending approved upload (inference-only) |
+| `artifacts/checkpoints/EXP-001-LOCAL-CONT/latest.pt` | `26605795` | `c39707d4af82720b7596196025ed02dde9389bd15988ca03f8370e5f8c5ba33a` | Pending approved upload (full state, ep 99) |
+| `artifacts/checkpoints/EXP-001-LOCAL-CONT/cloud_best.pt` | `26593699` | `dd26c360bf5b1236295422fb16be7ebbdb7f79a341978b82dccb70ed0da2dcb2` | Pending approved upload (Colab ep 36) |
+| `artifacts/checkpoints/EXP-002/best.pt` | `114368921` | `4028724400668ed361589d1f52aeff4d1392a02ab19dc7419536867ec2a29da1` | Pending approved upload (inference-only) |
+| `artifacts/checkpoints/EXP-002/latest.pt` | `341955758` | `c0e90adb17734f98817676ddbfe958c999eddfdc6615366de46d35b0e7134a6a` | Pending approved upload (**resumable**, ep 23 = 24/100, optimizer+EMA+scaler) |
+| `artifacts/checkpoints/EXP-002/latest.prev.pt` | `341955566` | `e82cfcd57a75dd942ba1755efde41b25a424b7e03787d5bbe0720cc5ba10f45c` | Pending approved upload (fallback ep 22) |
+| `artifacts/pretrained/{yolo11n,yolo11x,yolo26x}.pt` | 238.9 MB total | verified locally | Pending approved upload (or re-download official Ultralytics weights) |
+| `artifacts/experiments/`, `artifacts/logs/`, `artifacts/profiling/`, `artifacts/evaluation/`, `data/manifests/` | ~3.05 GiB | in hub manifests | Pending approved upload |
+
+## 5. Fresh Windows Recovery Workflow
 
 ```powershell
-$source = "e1d34efa80e2e098f7cebf1ac026c99561f82115"
-git clone --branch main https://github.com/Rohitk69992/RoadSense.git RoadSense
-if ($LASTEXITCODE) { throw "Clone failed" }
-Set-Location RoadSense
-git switch -c recovery-$($source.Substring(0,8)) $source
-if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $source) { throw "Source check failed" }
-git status --short
+$TargetDir = Read-Host "Parent directory for RoadSense checkout"
+git clone https://github.com/Rohitk69992/RoadSense.git (Join-Path $TargetDir "RoadSense")
+Set-Location (Join-Path $TargetDir "RoadSense")
+
+# Select the branch matching your task:
+git switch main                              # Integrated web app + backend + training
+# OR: git switch archive/local-training-exp002   # Exact local training WIP
+# OR: git switch archive/phase2-webapp-wip       # Exact Phase 2 backend WIP
+# OR: git switch advanced_3d_frontend_roadsense  # 3D WebGL + Live Detection
+
+# 1. Preflight check (read-only)
+.\scripts\recover_roadsense.ps1 -Mode Check
+
+# 2. Restore external dataset/checkpoints into this checkout (or set -ExternalArtifactsRoot)
+# 3. Bootstrap environments (explicitly opt-in)
+.\scripts\recover_roadsense.ps1 -Mode Bootstrap -ApproveInstall
+
+# 4. Verify checksums and tests
+.\scripts\recover_roadsense.ps1 -Mode Verify -ExternalArtifactsRoot "<PATH_TO_RESTORED_DATA>"
 ```
 
-## Dependencies and private inputs
+## 6. Model Resumption & Evaluation Commands
 
-GitHub language inventory includes Python, TypeScript, Jupyter Notebook, CSS, PowerShell, JavaScript, HTML. Inspect `backend/requirements.txt`, `frontend/package-lock.json`, `frontend/package.json` for versions and build requirements. Do not commit recovered settings or data. Use a separate encrypted store for irreplaceable inputs. No external backup ID or validated restore was established.
-
-`frontend/package.json` declares `@fontsource-variable/inter ^5.3.2`, `@fontsource-variable/space-grotesk ^5.3.1`, `@fontsource/ibm-plex-mono ^5.3.2`, `@react-three/drei ^10.7.9`, `@react-three/fiber ^9.8.2`, `@tanstack/react-query ^5.108.9`, `gsap ^3.15.1`, `leaflet ^1.9.4`, `leaflet.markercluster ^1.5.3`, `lucide-react ^1.94.0`, `maplibre-gl ^6.23.0`, `motion ^15.0.3`, `react ^19.3.1`, `react-dom ^19.3.1`, `react-router-dom ^7.18.8`, `three ^0.188.0`, `zod ^4.6.7`.
-
-Selected version constraints include `fastapi>=0.115,<1.0`, `uvicorn[standard]>=0.30,<1.0`, `pydantic[email]>=2.8,<3.0`, `sqlalchemy>=2.0,<3.0`, `psycopg[binary]>=3.2,<4.0`, `numpy>=1.26`, `ultralytics>=8.3`, `pytest>=8.0`.
-
-Configuration names found in settings or examples include `ROADSENSE_ALLOWED_ORIGINS`, `ROADSENSE_ALLOW_CPU_FALLBACK`, `ROADSENSE_AUTOLOAD_MODEL`, `ROADSENSE_DATABASE_URL`, `ROADSENSE_DEFAULT_CONF`, `ROADSENSE_EVENT_DEDUP_METERS`, `ROADSENSE_EVENT_MIN_CONF`, `ROADSENSE_EVENT_MIN_HITS`, `ROADSENSE_GPS_MAX_AGE_SEC`, `ROADSENSE_HOST`, `ROADSENSE_INFERENCE_DEVICE`, `ROADSENSE_INFERENCE_IMGSZ`, `ROADSENSE_MAX_IMAGE_DIM`, `ROADSENSE_MAX_VIDEO_BYTES`, `ROADSENSE_MAX_WS_FRAME_BYTES`, `ROADSENSE_MAX_WS_SESSIONS`, `ROADSENSE_MAX_WS_TEXT_BYTES`, `ROADSENSE_MIN_FREE_VRAM_MIB`, `ROADSENSE_ML_ARTIFACTS_ROOT`, `ROADSENSE_OWNER_API_ENABLED`, `ROADSENSE_OWNER_API_TOKEN`, `ROADSENSE_PERSIST_EVIDENCE_FRAMES`, `ROADSENSE_PERSIST_RAW_VIDEO`, `ROADSENSE_PORT`, `ROADSENSE_PROCESSING_SALT`, `ROADSENSE_RATE_LIMIT_RPM`, `ROADSENSE_REGISTRY_JSON`, `ROADSENSE_SMTP_HOST`, `ROADSENSE_WS_MIN_INTERVAL_MS`, `ROADSENSE_YOLO11N_EVAL`, `ROADSENSE_YOLO11N_META`, `ROADSENSE_YOLO11N_WEIGHTS`. Check defaults and required fields for your selected services.
-
-Keep three baselines separate. The audited main snapshot includes backend and frontend. The earlier training checkout and phase2-webapp both had local edits. Do not assume this guide restores those missing edits. Restore each private overlay on its own source commit before attempting integration. The advanced 3D branch is a separate candidate. Check its history before adopting it.
-
-## Training state and dataset
-
-Restore the immutable raw inputs, labels, split manifests, data/processed/roadsense_pothole_v1, artifacts/experiments, artifacts/checkpoints, checkpoint_imports under artifacts, runs and reports as a matched set. Retain the experiment registry, trial configurations, per-epoch CSVs, exported models and logs. Compare the dataset fingerprint with reports/local_training/09_EXPERIMENT_REGISTRY.csv. Review configs/dataset_training.yaml and scripts/data/prepare_training_dataset.py before rebuilding. A new download cannot establish the original split. Keep the held-out set frozen.
-
-Use an approved wheel source matching the CUDA build, for example a validated local wheelhouse via PIP_FIND_LINKS. The Windows lock includes PyTorch 2.14.1+cu126, torchvision 0.29.1+cu126 and Ultralytics 8.4.250. Confirm wheel access and CUDA compatibility before provisioning. Use a separate shell at the training checkout with Python 3.11.9. The recorded hardware profile is configs/hardware_profiles/rtx3050_4gb.yaml. Run one GPU task at a time.
+Do **not** restart training automatically. Run only on an approved GPU host after verifying checksums:
 
 ```powershell
-py -3.11 -m venv .venv_yolo
 $y = ".\.venv_yolo\Scripts\python.exe"
-& $y -m pip install -r requirements/yolo_windows_lock.txt
 & $y -m scripts.training.local doctor
 & $y -m scripts.training.local status
-& $y -m pytest -q tests/model_training/test_local_training_infra.py
-```
 
-The local YOLO11n continuation log reaches epoch 100. Do not restart that run by default. EXP-002 is the YOLO11x continuation candidate. Its log reaches epoch 24 and the latest checkpoint records zero-based epoch 23. Confirm the run did not terminate by early stopping. Compare latest.pt and latest.prev.pt with a trusted manifest. Require optimizer, epoch, EMA and compatible schedule state before resuming. A best weight or export alone supports no such guarantee. On an isolated copy only, after the resume checks pass and compute is approved, use
-
-```powershell
-& $y -m scripts.training.local resume --experiment EXP-002
-```
-
-Before resuming, preserve the original full checkpoint, previous generation, matching metadata, args.yaml, results.csv and split manifest. The inspected local EXP-002 latest checkpoint passed verify_resume_with_fallback and archive CRC checks. Its metadata identifies optimizer, EMA and scaler state. The installed trainer constructs the learning-rate schedule from the saved arguments and epoch. A distinct scheduler state and exact random-number continuation were not demonstrated. No training was launched. The saved run used image size 640, batch 2 and one worker. The experiment YAML alone has different defaults. Check the original paths and arguments before calling the command. For a changed workspace, inspect prepare_adapted_ultralytics_checkpoint in scripts/training/recovery/checkpoint_import.py and validate all overrides on a copy.
-
-In the inspected local training tree, the dataset and queue/configuration checks both passed. The clean source lacked the external dataset and the private .vscode task, launch and settings files. Preserve these outside Git. Their absence explains why a fresh checkout alone is insufficient.
-
-For a completed baseline, use the validation command separately.
-
-```powershell
+# Evaluate completed YOLO11n baseline:
 & $y -m scripts.training.local evaluate --experiment EXP-001-LOCAL-CONT --split val
+
+# Resume YOLO11x EXP-002 from epoch 24/100 in a relocated workspace (use --adapt-resume):
+& $y -m scripts.training.local resume --experiment EXP-002 --batch 2 --workers 1 --imgsz 640 --adapt-resume
 ```
 
-## Web service
-
-Restore the private SQLite snapshot and upload storage together. backend/config.py defaults to .local/roadsense.sqlite3. Review backend/db/migrations/001_initial_sqlite.sql or the PostGIS counterpart for the chosen engine. Do not apply both. Supply ROADSENSE_DATABASE_URL and the model root, registry, metadata, evaluation and weight locations privately. Override machine-specific defaults in backend/config.py. For the packaged inference path, point ROADSENSE_YOLO11N_WEIGHTS to the restored EXP-001-LOCAL-CONT best.pt. Check backend/tracking/bytetrack.py and the event handling in backend/main.py. Tracking and hazard logic are present. Calibrated depth and real-world risk accuracy remain unverified.
-
-## Rebuild the environment
-
-Work in a new checkout. Review package scripts before installation. Use the same PowerShell session for the checks below.
+## 7. Application Startup & Verification
 
 ```powershell
-py -3.11 -m venv .recovery-venv
-. .\.recovery-venv\Scripts\Activate.ps1
-python -m pip install -r backend/requirements.txt
-```
+# Backend (FastAPI)
+.\.venv_backend\Scripts\python.exe -m pytest -q backend/tests
+.\.venv_backend\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
-In a second terminal at the repository root, prepare the client. Start it after the API is ready.
-
-```powershell
+# Frontend (second terminal)
 Set-Location frontend
-npm ci
+npm test
 npm run dev
 ```
 
-## Checks and startup
+Required environment variable names (supply values privately, never commit): `ROADSENSE_DATABASE_URL`, `ROADSENSE_ALLOWED_ORIGINS`, `ROADSENSE_ML_ARTIFACTS_ROOT`, `ROADSENSE_REGISTRY_JSON`, `ROADSENSE_YOLO11N_WEIGHTS`, `ROADSENSE_YOLO11N_META`, `ROADSENSE_YOLO11N_EVAL`, `ROADSENSE_PROCESSING_SALT`, `ROADSENSE_OWNER_API_TOKEN` (optional).
 
-Run schema changes and tests only after confirming a disposable target and a verified restore point. Run checks first.
+## 8. Verification Status (2026-12-23)
 
-```powershell
-python -m pytest -q backend/tests
-```
-
-Continue with the following commands after resolving the prerequisites above.
-
-```powershell
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
-
-## Next development task
-
-Check GET /api/v1/health and run npm test in frontend. Resolve dataset discovery and queue/config failures before GPU work. Review the private resolution, tiling and backend changes before syncing branches.
-
-## Verification and troubleshooting
-
-PARTIALLY VERIFIED. The default branch, source object, tracked paths and available implementation were inspected. FAILED in an isolated checkout with the existing training environment. The training infrastructure file passed 9 tests and failed test_local_dataset_discovery_and_fingerprint and test_sequential_queue_and_vscode_configs_valid twice. The dataset was not copied. No training resume was attempted. All other installation, service, data recovery and test steps are DOCUMENTED BUT NOT EXECUTED. If a file is missing, compare git ls-tree -r --name-only HEAD with the expected path and check the private manifest. On version conflicts, compare the active runtime and dependency pins before changing any lockfile. Preserve the failing copy and diagnostic output privately.
+- **VERIFIED:** Source branches/commits pushed & scanned (`gitleaks`: 0 leaks), checkpoint SHA-256 hashes verified locally, Google Drive `roadsense_pothole_v1.tar` byte size (`13,243,187,200`) and `.sha256` sidecar match local manifest, `scripts/recover_roadsense.ps1` AST-parsed and dry-run checked.
+- **DOCUMENTED BUT NOT EXECUTED:** Fresh full venv/npm reinstall from scratch, Google Drive upload of pending artifacts, full 13.2 GB Drive read-back hash, and live GPU resume of `EXP-002` (deliberately not restarted).
