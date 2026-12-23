@@ -34,6 +34,11 @@ from scripts.training.recovery.checkpoint_import import (
 )
 from scripts.training.recovery.recovery_manager import RecoveryManager, atomic_update_progress
 from scripts.training.registry import VALID_STATES, ExperimentRegistry
+from scripts.training.evaluation.resolution_and_tiling import (
+    compute_tile_windows,
+    nms_xyxy,
+    transform_tile_boxes,
+)
 from scripts.training.runtime import ColabRuntime, LocalWindowsRuntime, build_runtime
 
 
@@ -244,3 +249,63 @@ def test_sequential_queue_and_vscode_configs_valid() -> None:
         assert "C:\\final_year_project" not in raw
         assert "C:/final_year_project" not in raw
         assert "rohit" not in raw.lower()
+
+
+def test_tiling_windows_coord_transform_and_nms() -> None:
+    import numpy as np
+
+    # Small image stays single window
+    assert compute_tile_windows(640, 640, tile_size=1280, overlap=0.25) == [(0, 0, 640, 640)]
+    # 4K image covers full frame flush to edges
+    wins = compute_tile_windows(3840, 2160, tile_size=1280, overlap=0.25)
+    assert len(wins) >= 6
+    assert min(w[0] for w in wins) == 0 and min(w[1] for w in wins) == 0
+    assert max(w[2] for w in wins) == 3840 and max(w[3] for w in wins) == 2160
+    # Coordinate mapping & clipping
+    local_b = np.array([[10, 20, 110, 120], [1200, 1200, 1400, 1400]], dtype=np.float64)
+    mapped = transform_tile_boxes(local_b, x_offset=960, y_offset=880, full_w=3840, full_h=2160)
+    assert mapped.shape == (2, 4)
+    assert np.allclose(mapped[0], [970, 900, 1070, 1000])
+    assert mapped[1, 2] == 2360 and mapped[1, 3] == 2160
+    # Greedy NMS suppresses overlapping duplicate from adjacent tile
+    kept_b, kept_s = nms_xyxy(
+        np.array([[100, 100, 200, 200], [105, 102, 205, 202], [500, 500, 600, 600]], dtype=np.float64),
+        np.array([0.9, 0.7, 0.8], dtype=np.float64),
+        iou_thr=0.55,
+    )
+    assert kept_b.shape == (2, 4) and np.allclose(kept_s, [0.9, 0.8])
+
+
+def test_prepare_adapted_checkpoint_normalizes_nhwc_optimizer_state(tmp_path: Path) -> None:
+    torch = pytest.importorskip("torch")
+    from scripts.training.recovery.checkpoint_import import prepare_adapted_ultralytics_checkpoint
+
+    src = tmp_path / "cloud_latest.pt"
+    dst = tmp_path / "local_resume.pt"
+    nhwc = torch.randn(16, 3, 3, 3).to(memory_format=torch.channels_last)
+    assert not nhwc.is_contiguous()
+    ckpt = {
+        "epoch": 36,
+        "best_fitness": 0.16,
+        "optimizer": {"state": {0: {"step": torch.tensor(10.0), "exp_avg": nhwc, "exp_avg_sq": nhwc.abs()}}, "param_groups": []},
+        "scaler": {"scale": 16.0},
+        "ema": None,
+        "train_args": {"batch": 32, "workers": 2, "data": "/content/runs/data.yaml", "device": ""},
+    }
+    torch.save(ckpt, str(src))
+    info = prepare_adapted_ultralytics_checkpoint(
+        src, dst,
+        data_yaml=tmp_path / "data_resolved.yaml",
+        project_dir=tmp_path / "runs",
+        run_name="exp_cont",
+        batch_size=16, workers=1, device=0, amp=True,
+    )
+    assert info["optimizer_state_tensors_normalized"] == 2
+    loaded = torch.load(str(dst), map_location="cpu", weights_only=False)
+    for k in ("exp_avg", "exp_avg_sq"):
+        assert loaded["optimizer"]["state"][0][k].is_contiguous()
+    assert torch.allclose(loaded["optimizer"]["state"][0]["exp_avg"], nhwc.contiguous())
+    assert loaded["train_args"]["batch"] == 16
+    assert loaded["train_args"]["workers"] == 1
+
+
