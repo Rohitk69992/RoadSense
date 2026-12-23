@@ -1,0 +1,11 @@
+metric,samples,p50,p95,p99,unit,notes
+overview_sequential,20,17.59,52.69,63.94,ms,"GET /api/v1/overview (TestClient, PG 18.4)"
+overview_4_threads,20,45.90,62.13,72.03,ms,"GET /api/v1/overview 4 concurrent threads"
+sessions_db_query,25,0.31,0.57,0.99,ms,"SELECT count(*) FROM sessions WHERE expires>now()"
+live_onnx_inference_cpu,20,159.55,161.41,162.30,ms,"YOLO11n ONNX 640px CPUExecutionProvider"
+live_frame_api_end_to_end,20,183.34,188.04,195.36,ms,"POST /api/v1/live/{sid}/frame full round-trip"
+live_throughput,20,5.53,5.53,5.53,fps,"Sequential live frame throughput (process CPU 191.8%)"
+rss_warm,1,182886400,182886400,182886400,bytes,"After model warmup (GPU 0%, 0/4096 MiB)"
+rss_final,1,222777344,222777344,222777344,bytes,"After 20 live frames + stop (active sources after stop: 0)"
+browser_sample_frame5,1,109.00,145.00,4.90,ms_ms_fps,"Chromium integration.mjs: 109 ms inf, 145 ms total, 4.9 FPS"
+backup_restore_roundtrip,1,1800,1800,1800,ms,"18 tables, 12 rows, 41472 dump bytes"
