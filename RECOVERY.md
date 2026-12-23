@@ -66,6 +66,10 @@ The local YOLO11n continuation log reaches epoch 100. Do not restart that run by
 & $y -m scripts.training.local resume --experiment EXP-002
 ```
 
+Before resuming, preserve the original full checkpoint, previous generation, matching metadata, args.yaml, results.csv and split manifest. The inspected local EXP-002 latest checkpoint passed verify_resume_with_fallback and archive CRC checks. Its metadata identifies optimizer, EMA and scaler state. The installed trainer constructs the learning-rate schedule from the saved arguments and epoch. A distinct scheduler state and exact random-number continuation were not demonstrated. No training was launched. The saved run used image size 640, batch 2 and one worker. The experiment YAML alone has different defaults. Check the original paths and arguments before calling the command. For a changed workspace, inspect prepare_adapted_ultralytics_checkpoint in scripts/training/recovery/checkpoint_import.py and validate all overrides on a copy.
+
+In the inspected local training tree, the dataset and queue/configuration checks both passed. The clean source lacked the external dataset and the private .vscode task, launch and settings files. Preserve these outside Git. Their absence explains why a fresh checkout alone is insufficient.
+
 For a completed baseline, use the validation command separately.
 
 ```powershell
