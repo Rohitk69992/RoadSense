@@ -1,17 +1,17 @@
-# RoadSense — Test Execution Report
+# RoadSense — Test & Security Execution Report (Stages 1–5)
 
-| Test Suite | Interpreter | Test Category | Result |
+| Test / Check | Environment | Category | Result |
 | --- | --- | --- | --- |
-| Full repo suite (`tests/data_quality` + `tests/model_training`) | System Python 3.11.9 | Unit + mocked integration + dataset integrity + notebooks | **44 passed / 0 failed** (`37.12s`) |
-| Model training suite (`tests/model_training`) | `.venv_yolo` (`torch 2.14.1+cu126`, `ultralytics 8.4.250`) | Unit + mocked integration + dataset + local infra | **25 passed / 0 failed** (`13.35s`) |
-| CUDA FP16 forward/backward smoke | `.venv_yolo` (RTX 3050 4 GB) | **Real GPU test** | **PASS** (`30.25 MiB` peak) |
-| `EXP-001` YOLO11n GPU memory profile | `.venv_yolo` (isolated subprocess) | **Real GPU forward + loss + backward + AdamW step** | **PASS** (`2,055.2 MiB`, `158.39 ms/step`) |
-| `EXP-002` YOLO11x GPU memory profile | `.venv_yolo` (isolated subprocess) | **Real GPU forward + loss + backward + AdamW step** | **PASS** (`960@b1: 2,360.4 MiB`, `768@b2: 2,880.7 MiB`, `640@b2: 2,100.2 MiB`; `960@b2` rejected due to WDDM spillover) |
-| `EXP-003` YOLO26x GPU memory profile | `.venv_yolo` (isolated subprocess) | **Real GPU forward + loss + backward + AdamW step** | **PASS** (`960@b1: 2,590.6 MiB`, `768@b2: 3,160.9 MiB`, `640@b2: 2,291.6 MiB`; `960@b2` rejected due to WDDM spillover) |
-| `EXP-001_SMOKE` epoch 0 -> `STOP.request` -> resume epoch 1/2 | `.venv_yolo` (RTX 3050 4 GB) | **Real GPU smoke + real interruption + real stateful resume** | **PASS** (`254.0s` ep0, `208.5s` ep1, `2.11 GiB` peak VRAM, `mAP50=0.1404`, `mAP50-95=0.0451`) |
-| `scheduler.py` detached launcher probe | `.venv_yolo` (Win32) | **Real process launch + stdout capture** | **PASS** (`stdout='123\n456\n'`, `stderr=''`) |
-| `EXP-001-LOCAL-CONT` full continuation (ep38->100) | `.venv_yolo` (RTX 3050 4 GB, PID `27868`) | **Real GPU full training + val + checkpointing** | **PASS / COMPLETE** (`18,948.8s`, `2.13 GiB` peak VRAM, `58–59°C`, 19 best / 42 latest saves, 0 errors, `mAP50=0.4264`, `mAP50-95=0.1977`) |
-| `EXP-001-LOCAL-CONT` common evaluator + latency | `.venv_yolo` (RTX 3050 4 GB) | **Real val evaluation (`instances_val.json`)** | **PASS** (`mAP50=0.4241`, `mAP50-95=0.1974`, `AP_small=0.0134`, `neg_FPR=0.0733`, `15.83 ms` / `63.18 FPS`) |
-| Cross-GPU NHWC->NCHW `_fused_adam` state normalization | `.venv_yolo` (RTX 3050 4 GB) | **Real CUDA optimizer step test** | **PASS** (70 tensors normalized, `opt.step()` succeeded) |
-
-**Note:** `tests/data_quality/test_quality_pipeline.py` requires `scikit-image`, which is present in system Python 3.11.9 (not added to `.venv_yolo` to avoid unnecessary bloat). Mocked unit tests are strictly separated from real GPU tests above.
+| Full repo suite (`tests/data_quality` + `tests/model_training`) | System Python 3.11.9 | Unit + mocked integration + dataset + notebooks | **45 passed, 1 skipped (torch-gated), 0 failed** (`30.43s`) |
+| Model training suite (`tests/model_training`) | `.venv_yolo` (`torch 2.14.1+cu126`) | Unit + real `torch` NHWC→NCHW + tiling/NMS + infra | **27 passed / 0 failed** (`10.80s`) |
+| Stage 1 CUDA smoke | `.venv_yolo` (RTX 3050 4 GB) | **Real GPU test** | **PASS** (`17.13 MiB` peak) |
+| Stage 2 resolution sensitivity (`640/768/960/1280px`) | `.venv_yolo` (frozen `EXP-001-LOCAL-CONT/best.pt`) | **Real GPU val eval** | **PASS** (`960px` best unsliced: `mAP50=0.4416`, `mAP50-95=0.2095`) |
+| Stage 2 tiled inference (`1280px`, w/ & w/o global `640px`) | `.venv_yolo` (frozen `EXP-001-LOCAL-CONT/best.pt`) | **Real GPU val eval** | **PASS** (`Tiled+global`: `mAP50=0.4468`, `mAP50-95=0.2165`, `FNR=0.5058`) |
+| Stage 3 `EXP-002_SMOKE` (`768px, b=2, AdamW, 2 ep`) | `.venv_yolo` (RTX 3050 4 GB) | **Real GPU smoke test** | **REJECTED** (`3,917 MiB` / `49 MiB` free, `81°C`, ep2 `2,178s` 2.3× spillover) |
+| Stage 3 `EXP-002` probes (`SGD` / `704px` / `640px`) | `.venv_yolo` (isolated subprocesses) | **Real GPU fwd+loss+bwd+step** | **PASS** (`640px b=2`: `2,100.2 MiB` alloc, `225.95 ms/step`) |
+| Stage 3 `EXP-002_SMOKE` (`640px, b=2, AdamW, 1 ep`) | `.venv_yolo` (RTX 3050 4 GB) | **Real GPU smoke + val + persist** | **PASS** (`2.93 GiB` / `817 MiB` free, `76°C`, `708.6s` ep1, 0 errors) |
+| Stage 4 `EXP-002` live production launch | `.venv_yolo` (PID `13244` / lock PID `7656`) | **Real GPU full training (100 ep)** | **RUNNING** (verified batch `195/2,793`, `2.92G` VRAM / `859 MiB` free, `78°C`, `box=2.397`, `cls=5.485`, `dfl=1.743`) |
+| `gitleaks detect` (8 commits, redacted) | Host CLI | Secret scan | **`exit=0`** (0 leaks) |
+| `gitleaks dir` (`scripts`, `tests`, `reports/local_training`, `configs`, `tools`) | Host CLI | Working-tree secret scan | **`exit=0`** on all 5 dirs (0 leaks) |
+| Tracked `data/` or `artifacts/` files | Git | Hygiene check | **`0`** |
+| `.dockerignore` | Repo | Check | N/A (no Dockerfile in repository) |
