@@ -20,12 +20,12 @@ guard = threading.Lock()
 
 @routes.get("/private")
 def dashboard():
-    return FileResponse(Path("private.html"))
+    return FileResponse(Path(__file__).resolve().parent / "private.html")
 
 
 @routes.get("/private/app.js")
 def script():
-    return FileResponse(Path("private.js"), media_type="text/javascript")
+    return FileResponse(Path(__file__).resolve().parent / "private.js", media_type="text/javascript")
 
 
 @routes.get("/api/v1/owner/openapi")

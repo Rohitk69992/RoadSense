@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     smtp_host: str | None = None
     smtp_user: str | None = None
     smtp_password: SecretStr | None = None
-    smtp_port: int = 465
+    smtp_port: int = Field(465, ge=1, le=65535)
     gpu: bool = False
 
     @model_validator(mode="after")

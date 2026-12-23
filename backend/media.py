@@ -84,9 +84,14 @@ def submit(
                 >= 2
             ):
                 fail(429, "Finish pending jobs first")
+            max_bytes = cfg.upload_mb * 1024**2
+            written = len(head)
             with target.open("xb") as f:
                 f.write(head)
                 while block := video.file.read(65536):
+                    written += len(block)
+                    if written > max_bytes:
+                        fail(413, "Clip too large")
                     f.write(block)
                 f.flush()
                 os.fsync(f.fileno())

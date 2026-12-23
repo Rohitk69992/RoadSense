@@ -56,7 +56,7 @@ def install(c, registry, experiment, checksum, graph):
     if (
         hashlib.sha256(Path(row["best_checkpoint_path"]).read_bytes()).hexdigest() != checksum
         or len(graph) != 64
-        or not graph.isalnum()
+        or not all(ch in "0123456789abcdef" for ch in graph.lower())
     ):
         raise ValueError("Check approval inputs")
     n = int(row["image_resolution"])

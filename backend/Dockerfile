@@ -14,7 +14,7 @@ RUN uv sync --frozen --no-dev --no-install-project --no-cache
 
 FROM python:3.11-slim-bookworm
 WORKDIR /opt/backend
-ENV PATH="/opt/backend/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 RS_STORAGE=/var/roadsense
+ENV PATH="/opt/backend/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 RS_STORAGE=/var/roadsense RS_DIST=/opt/frontend/dist
 RUN useradd -u 10001 --create-home app && mkdir /var/roadsense && chown app /var/roadsense
 COPY --from=build /opt/backend/.venv .venv
 COPY --from=web /build/frontend/dist /opt/frontend/dist

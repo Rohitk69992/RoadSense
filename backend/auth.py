@@ -129,7 +129,12 @@ def revoke(sid: UUID, user: User = Depends(current)):
 @routes.post("/auth/logout", status_code=204)
 def logout(res: Response, user: User = Depends(current)):
     revoke(user.sid, user)
-    res.delete_cookie("rs")
+    res.delete_cookie(
+        "rs",
+        httponly=True,
+        secure=cfg.origin.startswith("https:"),
+        samesite="strict",
+    )
 
 
 def confirm(c, user, data):

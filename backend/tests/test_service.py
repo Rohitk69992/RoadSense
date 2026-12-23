@@ -167,3 +167,36 @@ def test_expiry_and_throttle():
     for _ in range(9):
         assert x.post(api + "/auth/login", json=data).status_code == 401
     assert x.post(api + "/auth/login", json=data).status_code == 429
+
+
+def test_security_idor_and_contract_boundaries():
+    # Previous tests consumed the 6/10m per-IP registration budget (proving throttle works).
+    with pool.connection() as c:
+        c.execute("delete from limits")
+    x, _ = account()
+    y, _ = account()
+    # Cross-user session revocation must fail closed with 404
+    xsid = x.get(api + "/sessions").json()[0]["id"]
+    assert y.delete(api + "/sessions/" + xsid).status_code == 404
+    # Cross-user trip export must fail closed with 404
+    tid = x.post(api + "/trips").json()["id"]
+    assert y.get(api + "/trips/" + tid + "/export").status_code == 404
+    assert x.get(api + "/trips/" + tid + "/export").status_code == 200
+    # Unconfigured SMTP refuses email notification enrollment honestly
+    assert x.patch(api + "/settings/notifications", json={"address": "a@example.org"}).status_code == 503
+    # Notifications list returns honest empty array
+    assert x.get(api + "/notifications").json() == []
+    # Reject forged MIME MP4 with non-ftyp bytes and WebM mismatch
+    assert (
+        x.post(
+            api + "/jobs", files={"video": ("clip.webm", b"not-webm-header", "video/webm")}
+        ).status_code
+        == 415
+    )
+    # Verify private owner route stays forbidden to regular user
+    assert x.get("/private/app.js").status_code == 403
+    # Logout clears session cookie with matching security attributes
+    out = x.post(api + "/auth/logout")
+    assert out.status_code == 204
+    cookie_hdr = out.headers.get("set-cookie", "").lower()
+    assert "httponly" in cookie_hdr and "samesite=strict" in cookie_hdr
